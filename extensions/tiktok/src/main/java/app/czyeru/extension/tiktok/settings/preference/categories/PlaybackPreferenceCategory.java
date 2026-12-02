@@ -12,6 +12,10 @@ import app.czyeru.extension.tiktok.settings.preference.NumberInputPreference;
 import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
 import app.czyeru.extension.tiktok.settings.L10n;
 import app.czyeru.extension.tiktok.playback.PlaybackQuality;
+import app.czyeru.extension.tiktok.settings.preference.SwitchListPreference;
+import app.czyeru.extension.tiktok.settings.preference.InputTextPreference;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Playback settings of the patches ported from Hushfeed
@@ -38,7 +42,9 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.fullScreenHoldEnabled
                 || SettingsStatus.fullScreenNextVideosEnabled
                 || SettingsStatus.playbackQualityEnabled
-                || SettingsStatus.storyControlsEnabled;
+                || SettingsStatus.storyControlsEnabled
+                || SettingsStatus.liveControlsEnabled
+                || SettingsStatus.pictureInPictureEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -65,6 +71,29 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if ((SettingsStatus.fullScreenNextVideosEnabled) && Settings.FULL_SCREEN_NEXT_VIDEOS.get()) on++;
         if ((SettingsStatus.storyControlsEnabled) && Settings.STORY_LOOP.get()) on++;
         if ((SettingsStatus.storyControlsEnabled) && Settings.STORY_PHOTO_HOLD.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.STOP_LIVE_AUTO_ENTER.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.HIDE_LIVE_SERVICE_PLUS.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.HIDE_LIVE_AI_SUMMARY.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.SHOW_EXACT_LIVE_VIEWERS.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.SHOW_EXACT_BATTLE_SCORES.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_ROOM_INFO.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_RUNNING_TIME.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_FOLLOWING_ROW_ORDER.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.OFFER_LIVE_QUALITY.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.REMEMBER_LIVE_QUALITY.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_AUDIO_ONLY.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.OFFER_LIVE_CLEAR_SCREEN.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.KEEP_LIVE_CLEAR_SCREEN.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.HIDE_LIVE_CHAT.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.OFFER_LIVE_FULL_SCREEN.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.DARK_LIVE_PANELS.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.RECORD_LIVE.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.AUTO_RECORD_LIVE.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_AUTO_TAP.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_BUTTONS_IN_MENU.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_NAME_ALERTS.get()) on++;
+        if ((SettingsStatus.liveControlsEnabled) && Settings.LIVE_NAME_ALERTS_LISTEN.get()) on++;
+        if ((SettingsStatus.pictureInPictureEnabled) && Settings.PICTURE_IN_PICTURE.get()) on++;
         return on;
     }
 
@@ -269,6 +298,177 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Keep a photo story on screen until you tap or swipe, instead of moving on "
                             + "after a few seconds.",
                     Settings.STORY_PHOTO_HOLD));
+        }
+        if (SettingsStatus.liveControlsEnabled || SettingsStatus.pictureInPictureEnabled) {
+            addPreference(group(context, "LIVE and small window"));
+        }
+
+        if (SettingsStatus.liveControlsEnabled) {
+            addPreference(new TogglePreference(context, "Stop LIVE previews opening by themselves",
+                    "A LIVE in the feed can count down and take you into the room on its own. "
+                            + "This keeps you in the feed until you tap it.",
+                    Settings.STOP_LIVE_AUTO_ENTER));
+            addPreference(new TogglePreference(context, "Hide the Service+ row under LIVE previews",
+                    "A LIVE in the feed can show a Service+ line under the creator's name, such as "
+                            + "Ask me anything. This keeps it hidden.",
+                    Settings.HIDE_LIVE_SERVICE_PLUS));
+            addPreference(new TogglePreference(context, "Hide the summary on LIVE previews",
+                    "A LIVE in the feed can show a Summary card that sums up the stream. This keeps "
+                            + "it hidden.",
+                    Settings.HIDE_LIVE_AI_SUMMARY));
+            addPreference(new TogglePreference(context, "Show exact LIVE viewer counts",
+                    "A LIVE room shows how many people are watching as a rounded number like 1.2K. "
+                            + "This shows the exact count instead.",
+                    Settings.SHOW_EXACT_LIVE_VIEWERS));
+            addPreference(new TogglePreference(context, "Show exact LIVE battle scores",
+                    "In a LIVE battle, TikTok caps the big scores viewers see while the host sees the "
+                            + "whole number. This shows the whole score in the battle bar and the co-host windows.",
+                    Settings.SHOW_EXACT_BATTLE_SCORES));
+            addPreference(new TogglePreference(context, "Show the room ID and your connection",
+                    "Adds a small line to LIVE rooms with the room's ID and how your own connection "
+                            + "to the stream is doing, as TikTok's player measures it: ping, latency and "
+                            + "download speed. Tap the line to shrink it to a dot, and tap the dot to bring it "
+                            + "back. Hold the line to copy the room ID.",
+                    Settings.LIVE_ROOM_INFO));
+            List<SwitchListPreference.Item> roomLineParts = new ArrayList<>();
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Room ID"), Settings.HIDE_LIVE_ROOM_ID));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Ping"), Settings.HIDE_LIVE_PING));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Latency"), Settings.HIDE_LIVE_LATENCY));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Download speed"),
+                    Settings.HIDE_LIVE_DOWNLOAD_SPEED));
+            addPreference(new SwitchListPreference(context, "live_room_info_hidden_parts",
+                    "Hide parts of the room line",
+                    "Pick what to leave off the small line with the room ID and your connection. The rest stays on it.",
+                    roomLineParts));
+            addPreference(new TogglePreference(context, "Show how long a LIVE has been on",
+                    "Adds a small line to LIVE rooms with how long the host has been live, counted from "
+                            + "when the room started. With the room ID on too, it goes under that. Tap the "
+                            + "line to shrink it to a dot.",
+                    Settings.LIVE_RUNNING_TIME));
+            addPreference(new TogglePreference(context, "Swipe LIVEs in your Following row's order",
+                    "After a LIVE you open from the row at the top of Following, swiping takes you "
+                            + "through the row's other LIVEs in the order they sit there, starting with the "
+                            + "next one. TikTok's own picks come after them.",
+                    Settings.LIVE_FOLLOWING_ROW_ORDER));
+            addPreference(new TogglePreference(context, "Offer LIVE quality in more rooms",
+                    "TikTok lets you pick a LIVE's quality only in some rooms. This adds Video "
+                            + "quality to the menu in most of the others, and the next room opens at the quality "
+                            + "you picked last.",
+                    Settings.OFFER_LIVE_QUALITY));
+            addPreference(new TogglePreference(context, "Keep the LIVE quality after TikTok restarts",
+                    "TikTok forgets the LIVE quality you picked when it closes. This starts rooms at "
+                            + "that quality again after a restart. A room whose stream doesn't have it "
+                            + "opens at TikTok's choice.",
+                    Settings.REMEMBER_LIVE_QUALITY));
+            addPreference(new ChoicePreference(context, "Start LIVEs at", Settings.LIVE_START_QUALITY,
+                    app.czyeru.extension.tiktok.live.LiveControls.START_QUALITY_LABELS,
+                    app.czyeru.extension.tiktok.live.LiveControls.START_QUALITY_VALUES));
+            addPreference(new TogglePreference(context, "Offer Audio only in LIVE quality",
+                    "Adds Audio only to a LIVE's Video quality list. The room plays its sound without "
+                            + "the picture, which uses much less data, until you pick another quality or "
+                            + "leave. Recording from the stream still saves the video.",
+                    Settings.LIVE_AUDIO_ONLY));
+            addPreference(new TogglePreference(context, "Offer clear screen in every LIVE room",
+                    "Clear screen hides a LIVE's chat, gifts and buttons so only the stream shows. "
+                            + "TikTok puts it in the menu of only some rooms. This adds it to the others.",
+                    Settings.OFFER_LIVE_CLEAR_SCREEN));
+            addPreference(new TogglePreference(context, "Keep clear screen in the next LIVE",
+                    "A LIVE you swipe to comes back with its chat, gifts and buttons showing. This "
+                            + "keeps clear screen on from room to room until you turn it off.",
+                    Settings.KEEP_LIVE_CLEAR_SCREEN));
+            addPreference(new TogglePreference(context, "Hide LIVE chat",
+                    "Hides the chat messages that scroll over a LIVE's video. The comment box and "
+                            + "the room's buttons stay.",
+                    Settings.HIDE_LIVE_CHAT));
+            addPreference(new TogglePreference(context, "Offer full screen in more LIVEs",
+                    "TikTok shows its full screen button only in LIVEs streamed from a computer or "
+                            + "a shared screen. This shows it in every other LIVE with a wide video.",
+                    Settings.OFFER_LIVE_FULL_SCREEN));
+            addPreference(new TogglePreference(context, "Dark LIVE panels in dark mode",
+                    "With TikTok in dark mode, a LIVE room still opens its share menu, fan club "
+                            + "and other panels in light colors. This opens them dark.",
+                    Settings.DARK_LIVE_PANELS));
+            // The card a tap on a name opens in a room (#487).
+            addPreference(new ChoicePreference(context, "LIVE profile card background", Settings.LIVE_CARD_BACKGROUND,
+                    new String[]{"TikTok's color", "Black", "Dark gray", "Light gray", "White"},
+                    new String[]{"off", "black", "dark_gray", "light_gray", "white"}));
+            addPreference(new ChoicePreference(context, "LIVE profile card text", Settings.LIVE_CARD_TEXT,
+                    new String[]{"Automatic", "White", "Light gray", "Black", "Yellow"},
+                    new String[]{"off", "white", "light_gray", "black", "yellow"}));
+            List<SwitchListPreference.Item> cardRows = new ArrayList<>();
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Upcoming LIVE events"), Settings.HIDE_LIVE_CARD_EVENTS));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Products in the LIVE"), Settings.HIDE_LIVE_CARD_PRODUCTS));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Shop"), Settings.HIDE_LIVE_CARD_SHOP));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Shop rating"), Settings.HIDE_LIVE_CARD_SHOP_RATING));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Group chat"), Settings.HIDE_LIVE_CARD_GROUP_CHAT));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Bulletin board"), Settings.HIDE_LIVE_CARD_BULLETIN_BOARD));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Gift gallery"), Settings.HIDE_LIVE_CARD_GIFT_GALLERY));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Festival honors"), Settings.HIDE_LIVE_CARD_FEST_HONORS));
+            addPreference(new SwitchListPreference(context, "live_card_hidden_rows",
+                    "Hide rows on LIVE profile cards",
+                    "Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.",
+                    cardRows));
+            addPreference(new TogglePreference(context, "Record LIVEs you watch",
+                    "Adds a Record button to LIVE rooms. Tap it to start or stop recording. Leaving the room also stops a recording.",
+                    Settings.RECORD_LIVE));
+            addPreference(new TogglePreference(context, "Automatically record LIVEs you enter",
+                    "Start recording a LIVE's stream when you enter the room. Stop won't restart it "
+                            + "until you leave and enter again. Screen recordings still need a tap "
+                            + "and Android's permission.",
+                    Settings.AUTO_RECORD_LIVE));
+            addPreference(new ChoicePreference(context, "LIVE recording quality", Settings.LIVE_RECORD_QUALITY,
+                    app.czyeru.extension.tiktok.live.LiveRecordQuality.LABELS,
+                    app.czyeru.extension.tiktok.live.LiveRecordQuality.VALUES));
+            addPreference(new ChoicePreference(context, "LIVE recording source", Settings.LIVE_RECORD_SOURCE,
+                    app.czyeru.extension.tiktok.live.LiveRecordSource.LABELS,
+                    app.czyeru.extension.tiktok.live.LiveRecordSource.VALUES));
+            addPreference(new TogglePreference(context, "Auto tap in LIVE rooms",
+                    "Adds an Auto tap button to LIVE rooms. Tap it to send taps to the stream at a steady "
+                            + "pace, and tap it again to stop. It also stops when you leave or swipe to "
+                            + "another room, leave TikTok or lock the screen.",
+                    Settings.LIVE_AUTO_TAP));
+            addPreference(new ChoicePreference(context, "Auto tap speed", Settings.LIVE_AUTO_TAP_RATE,
+                    app.czyeru.extension.tiktok.live.LiveAutoTap.RATE_LABELS,
+                    app.czyeru.extension.tiktok.live.LiveAutoTap.RATE_VALUES));
+            // #359: Record, Auto tap, Block and the eye can cover the room's own buttons on small screens.
+            addPreference(new ChoicePreference(context, "Size of the LIVE buttons", Settings.LIVE_BUTTON_SIZE,
+                    new String[]{"Smallest", "Small", "Normal"},
+                    new String[]{"32", "40", "48"}));
+            addPreference(new TogglePreference(context, "LIVE buttons in the long-press menu",
+                    "Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts "
+                            + "them in the menu you get by holding the middle of a LIVE.",
+                    Settings.LIVE_BUTTONS_IN_MENU));
+            addPreference(new TogglePreference(context, "LIVE name alerts",
+                    "Tells you when your name comes up in a LIVE, in the chat or said out loud in a room "
+                            + "with captions on. You get a notification when TikTok's notifications are on, "
+                            + "and a banner in the room when they're off.",
+                    Settings.LIVE_NAME_ALERTS));
+            InputTextPreference alertNames = new InputTextPreference(context, "Names to listen for",
+                    "Your handle and TikTok name are on the list already. Add other names people call "
+                            + "you, separated by commas.",
+                    Settings.LIVE_NAME_ALERT_NAMES);
+            addPreference(alertNames);
+            TogglePreference listen = new TogglePreference(context, "Listen for your name",
+                    "Also listens to the LIVE's sound, so your name counts when it's said out loud in "
+                            + "rooms without captions. Your phone's own speech recognition does the "
+                            + "listening, with TikTok's microphone permission. It hears only the LIVE, "
+                            + "though Android shows its microphone dot, and it uses a little more data.",
+                    Settings.LIVE_NAME_ALERTS_LISTEN);
+            listen.setOnPreferenceChangeListener((preference, value) -> {
+                boolean on = Boolean.TRUE.equals(value);
+                app.czyeru.extension.shared.Utils.runOnMainThread(() -> app.czyeru.extension.tiktok.live.LiveListen.settingChanged(context, on));
+                return true;
+            });
+            addPreference(listen);
+        }
+        if (SettingsStatus.pictureInPictureEnabled) {
+            addPreference(new TogglePreference(context, "Keep watching in a small window",
+                    "When you leave TikTok while a video plays, it keeps playing in a small window "
+                            + "over your other apps, with buttons to pause it and to go to the previous "
+                            + "or next video. Works in the feed, in LIVEs and "
+                            + "on videos you open from a profile, search or a sound. Needs Android 8 "
+                            + "or later.",
+                    Settings.PICTURE_IN_PICTURE));
         }
     }
 }

@@ -133,4 +133,18 @@ public final class SignedInUser {
             return null;
         }
     }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** The signed-in account's TikTok name, the one shown above the handle, or null. */
+    public static String nickname() {
+        if (idForTests != null) {
+            String forTests = nicknameForTests;
+            return forTests == null || forTests.isEmpty() ? null : forTests;
+        }
+        return curUserString("getNickname");
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** The TikTok name a test stands in with, read while {@link #idForTests} is set. */
+    public static volatile String nicknameForTests;
 }

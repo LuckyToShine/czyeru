@@ -837,4 +837,229 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting STORY_LOOP = new BooleanSetting("story_loop", FALSE, true);
     /** Keeps a photo story on screen until you tap or swipe; the Story controls patch. */
     public static final BooleanSetting STORY_PHOTO_HOLD = new BooleanSetting("story_photo_hold", FALSE, true);
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * Puts a Record button in LIVE rooms (#37); the LIVE controls patch. A recording starts when the
+     * button is tapped and ends at Stop or when the room is left. Read as a room resumes and on the
+     * chip's once-a-second check, so no restart.
+     */
+    public static final BooleanSetting RECORD_LIVE = new BooleanSetting("record_live", FALSE);
+    /**
+     * Starts a stream recording once per visit to a visible LIVE room. Off by default; never
+     * requests screen capture automatically. Read by the LIVE room watcher, so no restart.
+     */
+    public static final BooleanSetting AUTO_RECORD_LIVE = new BooleanSetting(
+            "auto_record_live", FALSE, false, Setting.parent(RECORD_LIVE));
+    /**
+     * Opens LIVE panels in TikTok's dark LIVE theme while TikTok is in dark mode (#159); the LIVE
+     * controls patch. Read as each panel opens, so the next panel follows a change. The provider
+     * answer alone only turned the panels' navigation bar dark on the S25, so each themed
+     * dialog and sheet page also inflates through the dark overlay with force (LivePanelTheme).
+     */
+    public static final BooleanSetting DARK_LIVE_PANELS = new BooleanSetting("dark_live_panels", FALSE);
+    public static final BooleanSetting GHOST_MODE = new BooleanSetting("ghost_mode", FALSE);
+    public static final BooleanSetting GHOST_HIDE_LIVE_VIEWS =
+            new BooleanSetting("ghost_hide_live_views", FALSE, false, Setting.parent(GHOST_MODE));
+    public static final BooleanSetting GHOST_HIDE_ONLINE_STATUS =
+            new BooleanSetting("ghost_hide_online_status", FALSE, false, Setting.parent(GHOST_MODE));
+    public static final BooleanSetting GHOST_HIDE_PROFILE_VISITS =
+            new BooleanSetting("ghost_hide_profile_visits", TRUE, false, Setting.parent(GHOST_MODE));
+    public static final BooleanSetting GHOST_HIDE_STORY_VIEWS =
+            new BooleanSetting("ghost_hide_story_views", TRUE, false, Setting.parent(GHOST_MODE));
+    public static final BooleanSetting GHOST_HIDE_TYPING =
+            new BooleanSetting("ghost_hide_typing", TRUE, false, Setting.parent(GHOST_MODE));
+    public static final BooleanSetting GHOST_LIVE_DOUBLE_TAP =
+            new BooleanSetting("ghost_live_double_tap", FALSE, false, Setting.parent(GHOST_HIDE_LIVE_VIEWS));
+    public static final BooleanSetting GHOST_LOCAL_LIKES =
+            new BooleanSetting("ghost_local_likes", FALSE, false, Setting.parent(GHOST_MODE));
+    /**
+     * Hides the AI Summary card on a LIVE preview in the feed; the LIVE controls patch. Read each
+     * time the card would show, so no restart.
+     */
+    public static final BooleanSetting HIDE_LIVE_AI_SUMMARY = new BooleanSetting("hide_live_ai_summary", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_BULLETIN_BOARD = new BooleanSetting("hide_live_card_bulletin_board", FALSE);
+    /** Each switch takes one module off the LIVE profile card (#487), named for TikTok's module in LiveProfileCard. */
+    public static final BooleanSetting HIDE_LIVE_CARD_EVENTS = new BooleanSetting("hide_live_card_events", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_FEST_HONORS = new BooleanSetting("hide_live_card_fest_honors", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_GIFT_GALLERY = new BooleanSetting("hide_live_card_gift_gallery", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_GROUP_CHAT = new BooleanSetting("hide_live_card_group_chat", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_PRODUCTS = new BooleanSetting("hide_live_card_products", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_SHOP = new BooleanSetting("hide_live_card_shop", FALSE);
+    public static final BooleanSetting HIDE_LIVE_CARD_SHOP_RATING = new BooleanSetting("hide_live_card_shop_rating", FALSE);
+    /**
+     * Keeps a LIVE room's chat, the messages scrolling over the stream, out of sight (#525); the
+     * LIVE controls patch. Read before each frame the chat would draw, so a change shows the next
+     * time the room draws. See LiveChat.
+     */
+    public static final BooleanSetting HIDE_LIVE_CHAT = new BooleanSetting("hide_live_chat", FALSE);
+    public static final BooleanSetting HIDE_LIVE_DOWNLOAD_SPEED = new BooleanSetting("hide_live_download_speed", FALSE);
+    public static final BooleanSetting HIDE_LIVE_LATENCY = new BooleanSetting("hide_live_latency", FALSE);
+    public static final BooleanSetting HIDE_LIVE_PING = new BooleanSetting("hide_live_ping", FALSE);
+    /** Each switch takes one part off the room line (#534). Read every second, so no restart. */
+    public static final BooleanSetting HIDE_LIVE_ROOM_ID = new BooleanSetting("hide_live_room_id", FALSE);
+    /**
+     * Hides the Service+ row under a LIVE preview in the feed; the LIVE controls patch. Read each
+     * time the row would show, so no restart.
+     */
+    public static final BooleanSetting HIDE_LIVE_SERVICE_PLUS = new BooleanSetting("hide_live_service_plus", FALSE);
+    /**
+     * Carries clear screen from one LIVE room to the next one swiped to (#354); the LIVE controls
+     * patch. TikTok keeps the state for the rest of the LIVE session only where its server turns
+     * live_clear_screen_session_persistence on. Read as each room opens and as clear screen
+     * changes, so the next room follows a change.
+     */
+    public static final BooleanSetting KEEP_LIVE_CLEAR_SCREEN = new BooleanSetting("keep_live_clear_screen", FALSE);
+    /**
+     * Adds Audio only to a LIVE room's Video quality list when the room's stream has its sound on
+     * its own (#265); the LIVE controls patch. Read as the list opens and as the player switches,
+     * so no restart. A pick lasts for that room only. See LiveAudioOnly.
+     */
+    public static final BooleanSetting LIVE_AUDIO_ONLY = new BooleanSetting("live_audio_only", FALSE);
+    /**
+     * Keeps Record and Auto tap off the video and offers them in the menu from holding the middle
+     * of a LIVE (#359). Read as a room's buttons are drawn and as the menu opens, so no restart.
+     */
+    public static final BooleanSetting LIVE_BUTTONS_IN_MENU = new BooleanSetting("live_buttons_in_menu", FALSE);
+    /** How big Hushfeed's buttons in a LIVE room are, in dp (#359). Read as a room's buttons are drawn. */
+    public static final StringSetting LIVE_BUTTON_SIZE = new StringSetting("live_button_size", "48");
+    /**
+     * The LIVE profile card's background (#487): off, or one of the colors in LiveProfileCard; the
+     * LIVE controls patch. Read as each card opens. A picked color takes the card over from Dark
+     * LIVE panels.
+     */
+    public static final StringSetting LIVE_CARD_BACKGROUND = new StringSetting("live_card_background", "off");
+    /** The text drawn on the LIVE profile card itself: off (automatic), or one of the colors in LiveProfileCard. */
+    public static final StringSetting LIVE_CARD_TEXT = new StringSetting("live_card_text", "off");
+    /**
+     * A LIVE opened from the row at the top of Following is followed, on a swipe, by the row's
+     * other LIVEs in the row's order (#511); the LIVE controls patch. Read as the room opens.
+     */
+    public static final BooleanSetting LIVE_FOLLOWING_ROW_ORDER = new BooleanSetting("live_following_row_order", FALSE);
+    /**
+     * Alerts you when your name comes up in a LIVE (#424); the LIVE controls patch. Read on each
+     * message the room gets, so no restart.
+     */
+    public static final BooleanSetting LIVE_NAME_ALERTS = new BooleanSetting("live_name_alerts", FALSE);
+    /**
+     * More names for LIVE name alerts to listen for, separated by commas (#424). The handle and
+     * TikTok name are always on the list. Read within seconds of a change, so no restart.
+     */
+    public static final StringSetting LIVE_NAME_ALERT_NAMES = new StringSetting("live_name_alert_names", "");
+    /**
+     * Which of a room's streams a LIVE recording takes (#203): "room" for the quality being
+     * watched, "highest" or "lowest". Read as each recording starts, so no restart.
+     */
+    public static final StringSetting LIVE_RECORD_QUALITY = new StringSetting("live_record_quality", "room");
+    /**
+     * A small line in a LIVE room with the room's ID and your own connection to the stream as
+     * TikTok's player measures it (#487); the LIVE controls patch. Read every second, so no restart.
+     */
+    public static final BooleanSetting LIVE_ROOM_INFO = new BooleanSetting("live_room_info", FALSE);
+    /**
+     * Whether the room line is shrunk to a dot (#534), flipped by a tap on the line or the dot and
+     * kept from room to room. How one phone's screen was left, so it stays out of backups.
+     */
+    public static final BooleanSetting LIVE_ROOM_INFO_COLLAPSED =
+            new BooleanSetting("live_room_info_collapsed", FALSE, false, false);
+    /**
+     * How long the LIVE has been running, on the same line (#494), counted from the room's own
+     * start time; the LIVE controls patch. Read every second, so no restart.
+     */
+    public static final BooleanSetting LIVE_RUNNING_TIME = new BooleanSetting("live_running_time", FALSE);
+    /**
+     * Offers TikTok's quality picker in more LIVE rooms and carries the last pick to the next
+     * room; the LIVE controls patch. Read when a room builds its menu and picks its starting
+     * quality, so the next room follows a change.
+     */
+    public static final BooleanSetting OFFER_LIVE_QUALITY = new BooleanSetting("offer_live_quality", FALSE);
+    /**
+     * The quality every LIVE room starts at until a pick is made this run (#57): "last" keeps
+     * the last pick, otherwise one of TikTok's keys ("origin", "uhd", "hd", "sd", "ld"). The LIVE
+     * controls patch, under {@link #OFFER_LIVE_QUALITY}. Read as each room picks its starting
+     * quality, so no restart.
+     */
+    public static final StringSetting LIVE_START_QUALITY = new StringSetting(
+            "live_start_quality", "last", false, Setting.parent(OFFER_LIVE_QUALITY));
+    /**
+     * Offers clear screen in every LIVE room's menu (#57); the LIVE controls patch. Read as a
+     * room builds its menu, so the next menu follows a change.
+     */
+    public static final BooleanSetting OFFER_LIVE_CLEAR_SCREEN = new BooleanSetting("offer_live_clear_screen", FALSE);
+    /**
+     * Gives every LIVE room TikTok's full screen button, which it attaches only in LIVE Studio
+     * and screen share rooms (#57); the LIVE controls patch. TikTok still shows the button only
+     * while the room's video is wide. Read as each room loads its widgets, so the next room
+     * follows a change.
+     */
+    public static final BooleanSetting OFFER_LIVE_FULL_SCREEN = new BooleanSetting("offer_live_full_screen", FALSE);
+    /**
+     * Keeps the playing video going in a small window when the reader leaves TikTok; the
+     * Picture-in-picture patch. Read as the reader leaves, so no restart.
+     */
+    public static final BooleanSetting PICTURE_IN_PICTURE = new BooleanSetting("picture_in_picture", FALSE);
+    /** TikTok's key for that pick ("hd", "origin" and so on), saved from its picker. Never shown. */
+    public static final StringSetting REMEMBERED_LIVE_QUALITY = new StringSetting("remembered_live_quality", "");
+    /**
+     * Keeps the last LIVE quality picked after TikTok closes, so the first rooms after a cold
+     * start open at it when their stream has it (#57); the LIVE controls patch, under
+     * {@link #OFFER_LIVE_QUALITY}. Read as each room picks its starting quality, so no restart.
+     * A pick is saved from either of TikTok's pickers: the newer one's setter and the older
+     * LiveDefinitionSelectionDialog's applied switch, which Share > Video quality opens in rooms
+     * whose stream asks for a quality button. On by default (#353): it only shows once Offer LIVE
+     * quality is on, and a pick that went back to Auto after a restart read as Offer not working.
+     */
+    public static final BooleanSetting REMEMBER_LIVE_QUALITY = new BooleanSetting(
+            "remember_live_quality", TRUE, false, Setting.parent(OFFER_LIVE_QUALITY));
+    /**
+     * Shows a LIVE battle's scores whole past the server's high score cap ("1M+") in the battle
+     * bar, the co-host windows and the high score notice (#495); the LIVE controls patch. Read
+     * each time a score is written and as a battle takes its cap, so no restart.
+     */
+    public static final BooleanSetting SHOW_EXACT_BATTLE_SCORES = new BooleanSetting("show_exact_battle_scores", FALSE);
+    /**
+     * Shows a LIVE's exact viewer count in its room instead of TikTok's rounded one; the LIVE
+     * controls patch. Read each time the count is drawn, so no restart.
+     */
+    public static final BooleanSetting SHOW_EXACT_LIVE_VIEWERS = new BooleanSetting("show_exact_live_viewers", FALSE);
+    /**
+     * Keeps a LIVE preview in the feed from counting down into the room; the LIVE controls patch.
+     * Read each time a preview would start its countdown, so no restart.
+     */
+    public static final BooleanSetting STOP_LIVE_AUTO_ENTER = new BooleanSetting("stop_live_auto_enter", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * Puts an Auto tap button in LIVE rooms (#335); the LIVE controls patch. Tapping it sends taps
+     * to the stream until it is tapped again or the room is left. Read as a room resumes and on the
+     * chip's once-a-second check, so no restart.
+     */
+    public static final BooleanSetting LIVE_AUTO_TAP = new BooleanSetting("live_auto_tap", FALSE);
+    /**
+     * How many taps a second Auto tap sends (#335), "2" to "8"; anything else reads as 4 and more
+     * than 8 as 8. Read as tapping starts, so no restart.
+     */
+    public static final StringSetting LIVE_AUTO_TAP_RATE = new StringSetting("live_auto_tap_rate", "4");
+    /**
+     * Set when the phone's speech recognition left the LIVE's sound unread, which means it
+     * listens to the microphone instead (#424). Listening stays off until the switch is turned
+     * off and on again. Not a choice, so a backup leaves it out.
+     */
+    public static final BooleanSetting LIVE_LISTEN_SOUND_IGNORED =
+            new BooleanSetting("live_listen_sound_ignored", FALSE, false, false);
+    /**
+     * LIVE name alerts also listen to the room's sound through the phone's speech recognition
+     * (#424). Starts with the next room, so no restart.
+     */
+    public static final BooleanSetting LIVE_NAME_ALERTS_LISTEN =
+            new BooleanSetting("live_name_alerts_listen", FALSE, false, Setting.parent(LIVE_NAME_ALERTS));
+    /**
+     * What a LIVE recording is made from (#37): "stream" saves the room's own video, "screen" records
+     * the phone's screen. Read as each recording starts, so no restart.
+     */
+    public static final StringSetting LIVE_RECORD_SOURCE = new StringSetting("live_record_source", "stream");
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting BIO_MENTION_LINKS = new BooleanSetting("bio_mention_links", TRUE);
+    public static final BooleanSetting BIO_SOCIAL_LINKS = new BooleanSetting("bio_social_links", FALSE);
 }

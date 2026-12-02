@@ -796,4 +796,40 @@ public final class SettingsUi {
             }
         });
     }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** Taller than any bar TikTok draws, so a pill's ends stay round at whatever height it's given. */
+    public static final int RADIUS_ROUND_ENDS = 100;
+
+    /**
+     * Says a control is working, without fading it.
+     *
+     * <p>Alpha on the view multiplies its backdrop as well as its glyph, so a chip drawn over a
+     * video went from a readable disabled control to a smudge over a bright frame. A caller that
+     * wants a visible disabled state mutes its own glyph, which is the one thing on the control
+     * that should lose contrast.
+     */
+    public static void setBusy(View control, boolean busy, String busyLabel) {
+        control.setEnabled(!busy);
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            control.setStateDescription(busy ? busyLabel : null);
+        } else if (busy) {
+            if (!DESCRIPTION_BEFORE_BUSY.containsKey(control)) {
+                DESCRIPTION_BEFORE_BUSY.put(control, control.getContentDescription());
+            }
+            control.setContentDescription(busyLabel);
+        } else if (DESCRIPTION_BEFORE_BUSY.containsKey(control)) {
+            control.setContentDescription(DESCRIPTION_BEFORE_BUSY.remove(control));
+        }
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /**
+     * What each busy control said before it went busy, on Android 10 and older, where there's no
+     * state description to carry the busy word. A view tag can't hold it: a view only takes tag
+     * keys from the app's own resource ids, and the framework id this once used threw on every
+     * busy press there. A control with no description of its own is put back to none. Weak, so
+     * a control that goes away while busy takes its entry with it; main thread only.
+     */
+    private static final java.util.Map<View, CharSequence> DESCRIPTION_BEFORE_BUSY = new java.util.WeakHashMap<>();
 }

@@ -14,6 +14,7 @@ import app.czyeru.extension.tiktok.settings.preference.InputTextPreference;
 import app.czyeru.extension.tiktok.privacy.AccountCleanupSources.Kind;
 import app.czyeru.extension.tiktok.privacy.StoreIdentity;
 import app.czyeru.extension.tiktok.network.NetworkProxy;
+import app.czyeru.extension.tiktok.settings.preference.GhostModePreference;
 
 /**
  * Privacy settings of the patches ported from Hushfeed
@@ -42,7 +43,8 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.appLockEnabled
                 || SettingsStatus.accountCleanupEnabled
                 || SettingsStatus.storeIdentityEnabled
-                || SettingsStatus.networkProxyEnabled;
+                || SettingsStatus.networkProxyEnabled
+                || SettingsStatus.ghostModeEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -67,6 +69,13 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
         if ((SettingsStatus.accountCleanupEnabled) && Settings.TAP_TO_REMOVE.get()) on++;
         if ((SettingsStatus.storeIdentityEnabled) && Settings.STORE_IDENTITY.get()) on++;
         if ((SettingsStatus.networkProxyEnabled) && Settings.NETWORK_PROXY.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_HIDE_STORY_VIEWS.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_HIDE_PROFILE_VISITS.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_HIDE_TYPING.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_HIDE_ONLINE_STATUS.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_HIDE_LIVE_VIEWS.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_LIVE_DOUBLE_TAP.get()) on++;
+        if ((SettingsStatus.ghostModeEnabled) && Settings.GHOST_LOCAL_LIKES.get()) on++;
         return on;
     }
 
@@ -294,6 +303,66 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
             addPreference(new InputTextPreference(context,
                     "Proxy password", "Optional, used with the user name. It isn't shown, logged or put in a backup.",
                     Settings.NETWORK_PROXY_PASSWORD).withSecret());
+        }
+        if (SettingsStatus.ghostModeEnabled) {
+            addPreference(group(context, "Ghost mode"));
+        }
+
+        if (SettingsStatus.ghostModeEnabled) {
+            addPreference(new GhostModePreference(context));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide story views",
+                    "You stay off the viewer list of stories you watch. Needs Ghost mode on.",
+                    Settings.GHOST_HIDE_STORY_VIEWS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide profile visits",
+                    "You stay off the Profile views list of people whose profile you open. Needs "
+                            + "Ghost mode on.",
+                    Settings.GHOST_HIDE_PROFILE_VISITS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide typing",
+                    "People you chat with won't see that you're typing. Needs Ghost mode on.",
+                    Settings.GHOST_HIDE_TYPING
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide online status",
+                    "Friends won't see a green dot or Active now while you're in TikTok. Needs "
+                            + "Ghost mode on. Their status may stop updating for you, and your "
+                            + "last status can linger.",
+                    Settings.GHOST_HIDE_ONLINE_STATUS
+            ));
+            if (SettingsStatus.ghostModeLiveViewsEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Watch LIVEs unseen",
+                        "You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let "
+                                + "that host see you. Needs Ghost mode on.",
+                        Settings.GHOST_HIDE_LIVE_VIEWS
+                ));
+                addPreference(new TogglePreference(
+                        context,
+                        "Double tap to let the host see you",
+                        "No eye on the video. Double tap a LIVE to let that host see you, and the "
+                                + "next LIVE you open hides you again. Needs Watch LIVEs unseen on.",
+                        Settings.GHOST_LIVE_DOUBLE_TAP
+                ));
+            }
+            if (SettingsStatus.ghostModeLocalLikesEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Keep likes on this phone",
+                        "A like you give a video stays on this phone. The heart turns red, but TikTok "
+                                + "isn't told, so the creator never sees it and it isn't on your "
+                                + "profile. Needs Ghost mode on.",
+                        Settings.GHOST_LOCAL_LIKES
+                ));
+            }
         }
     }
 }

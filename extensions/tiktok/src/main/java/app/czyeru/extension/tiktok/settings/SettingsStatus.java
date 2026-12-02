@@ -575,4 +575,29 @@ public class SettingsStatus {
     public static void enableStoryControls() {
         storyControlsEnabled = true;
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean ghostModeEnabled = false;
+    /** Ghost mode held LIVE room enters (#420). TikTok Lite has no LIVE room to hold them in. */
+    public static boolean ghostModeLiveViewsEnabled = false;
+    /** Ghost mode answers likes on the phone. TikTok Lite has no network lancet to answer them in. */
+    public static boolean ghostModeLocalLikesEnabled = false;
+    public static boolean liveControlsEnabled = false;
+    public static boolean pictureInPictureEnabled = false;
+
+    public static void enableGhostMode() {
+        ghostModeEnabled = true;
+    }
+    public static void enableGhostModeLiveViews() {
+        ghostModeLiveViewsEnabled = true;
+    }
+    public static void enableGhostModeLocalLikes() {
+        ghostModeLocalLikesEnabled = true;
+    }
+    public static void enableLiveControls() {
+        liveControlsEnabled = true;
+    }
+    public static void enablePictureInPicture() {
+        pictureInPictureEnabled = true;
+    }
 }
