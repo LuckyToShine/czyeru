@@ -38,7 +38,24 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.appLanguageEnabled
                 || SettingsStatus.passkeySignInEnabled
                 || SettingsStatus.remoteConfigFreezeEnabled
-                || SettingsStatus.skipSplashAdEnabled;
+                || SettingsStatus.skipSplashAdEnabled
+                || SettingsStatus.sensitiveWarningsEnabled
+                || SettingsStatus.checkYourSourcesEnabled
+                || SettingsStatus.unverifiedNoticesEnabled
+                || SettingsStatus.authorRegionEnabled
+                || SettingsStatus.engagementRateEnabled
+                || SettingsStatus.hideSoundPageButtonsEnabled
+                || SettingsStatus.profileShortcutsEnabled
+                || SettingsStatus.profileTabsEnabled
+                || SettingsStatus.profileMenuCellsEnabled
+                || SettingsStatus.profileThoughtsEnabled
+                || SettingsStatus.thoughtsSwitchEnabled
+                || SettingsStatus.addBioEnabled
+                || SettingsStatus.profileTipsEnabled
+                || SettingsStatus.hideCommentEggsEnabled
+                || SettingsStatus.commentsFullHeightEnabled
+                || SettingsStatus.hideSearchSuggestionsEnabled
+                || SettingsStatus.smallerTextSizesEnabled;
     }
 
     /** How many of the ported switches are on, for the menu row. */
@@ -75,6 +92,25 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.passkeySignInEnabled && Settings.SKIP_PASSKEY_SIGN_IN.get()) on++;
         if (SettingsStatus.remoteConfigFreezeEnabled && Settings.FREEZE_REMOTE_CONFIG.get()) on++;
         if (SettingsStatus.skipSplashAdEnabled && Settings.SKIP_SPLASH_AD.get()) on++;
+        if ((SettingsStatus.sensitiveWarningsEnabled) && Settings.HIDE_SENSITIVE_WARNINGS.get()) on++;
+        if ((SettingsStatus.checkYourSourcesEnabled) && Settings.HIDE_CHECK_YOUR_SOURCES.get()) on++;
+        if ((SettingsStatus.unverifiedNoticesEnabled) && Settings.HIDE_UNVERIFIED_NOTICES.get()) on++;
+        if ((SettingsStatus.authorRegionEnabled) && Settings.SHOW_AUTHOR_REGION.get()) on++;
+        if ((SettingsStatus.authorRegionEnabled) && Settings.REGION_AS_FLAG.get()) on++;
+        if ((SettingsStatus.authorRegionEnabled) && Settings.REGION_FLAG_WITH_CODE.get()) on++;
+        if ((SettingsStatus.engagementRateEnabled) && Settings.SHOW_ENGAGEMENT_RATE.get()) on++;
+        if ((SettingsStatus.hideSoundPageButtonsEnabled) && Settings.HIDE_SOUND_PAGE_BUTTONS.get()) on++;
+        if ((SettingsStatus.profileMenuCellsEnabled) && Settings.HIDE_PROFILE_MENU_BALANCE.get()) on++;
+        if ((SettingsStatus.profileMenuCellsEnabled) && Settings.HIDE_PROFILE_MENU_MINIS_ICONS.get()) on++;
+        if ((SettingsStatus.profileThoughtsEnabled) && Settings.HIDE_PROFILE_THOUGHTS.get()) on++;
+        if ((SettingsStatus.thoughtsSwitchEnabled) && Settings.ENABLE_THOUGHTS.get()) on++;
+        if ((SettingsStatus.addBioEnabled || SettingsStatus.profileTipsEnabled) && Settings.HIDE_ADD_BIO.get()) on++;
+        if ((SettingsStatus.hideCommentEggsEnabled) && Settings.HIDE_COMMENT_EGGS.get()) on++;
+        if ((SettingsStatus.commentsFullHeightEnabled) && Settings.COMMENTS_FULL_HEIGHT.get()) on++;
+        if ((SettingsStatus.hideSearchSuggestionsEnabled) && Settings.HIDE_SEARCH_SUGGESTIONS.get()) on++;
+        if ((SettingsStatus.hideSearchSuggestionsEnabled) && Settings.HIDE_SEARCH_REWARDS.get()) on++;
+        if ((SettingsStatus.hideSearchSuggestionsEnabled) && Settings.DISCOVER_SEARCH_BAR_ONLY.get()) on++;
+        if ((SettingsStatus.smallerTextSizesEnabled) && Settings.SMALLER_TEXT_SIZES.get()) on++;
         return on;
     }
 
@@ -404,6 +440,198 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                     "Skip the splash ad",
                     "Stop the full-screen ad TikTok can show while it starts up.",
                     Settings.SKIP_SPLASH_AD
+            ));
+        }
+        if (SettingsStatus.sensitiveWarningsEnabled || SettingsStatus.checkYourSourcesEnabled || SettingsStatus.unverifiedNoticesEnabled || SettingsStatus.authorRegionEnabled || SettingsStatus.engagementRateEnabled || SettingsStatus.hideSoundPageButtonsEnabled) {
+            addPreference(group(context, "Feed screen"));
+        }
+        if (SettingsStatus.sensitiveWarningsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Skip content warnings",
+                    "Plays videos that TikTok covers with a content warning without asking you "
+                            + "to tap through first.",
+                    Settings.HIDE_SENSITIVE_WARNINGS
+            ));
+        }
+        if (SettingsStatus.checkYourSourcesEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide Check your sources warnings",
+                    "Hide the Check your sources banner TikTok puts across the top of some videos, "
+                            + "and the prompt it shows when you share one.",
+                    Settings.HIDE_CHECK_YOUR_SOURCES
+            ));
+        }
+        if (SettingsStatus.unverifiedNoticesEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide unverified content notices",
+                    "Hide the Check sources banner TikTok puts on videos it marks as unverified, "
+                            + "and the warnings it shows when you share one.",
+                    Settings.HIDE_UNVERIFIED_NOTICES
+            ));
+        }
+        if (SettingsStatus.authorRegionEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show where a video was posted",
+                    "Show the country a video was posted from next to the creator's name.",
+                    Settings.SHOW_AUTHOR_REGION
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show the country as a flag",
+                    "Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.",
+                    Settings.REGION_AS_FLAG
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep the letters after the flag",
+                    "Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.",
+                    Settings.REGION_FLAG_WITH_CODE
+            ));
+        }
+        if (SettingsStatus.engagementRateEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show engagement rate",
+                    "Show likes, comments, shares and saves as a percentage of views, next to the creator's name and after the view count on profile grids.",
+                    Settings.SHOW_ENGAGEMENT_RATE
+            ));
+        }
+        if (SettingsStatus.hideSoundPageButtonsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide sound page buttons",
+                    "Hide Jam Sound and Use sound at the bottom of a sound's page, the one the spinning record on a video opens.",
+                    Settings.HIDE_SOUND_PAGE_BUTTONS
+            ));
+        }
+        if (SettingsStatus.profileShortcutsEnabled || SettingsStatus.profileTabsEnabled || SettingsStatus.profileMenuCellsEnabled || SettingsStatus.profileThoughtsEnabled || SettingsStatus.thoughtsSwitchEnabled || SettingsStatus.addBioEnabled || SettingsStatus.profileTipsEnabled) {
+            addPreference(group(context, "Profiles"));
+        }
+        if (SettingsStatus.profileShortcutsEnabled) {
+            // shortcut: Hushfeed's checklist dialogs need its own dialog kit; czyeru offers two
+            // switches and the by-name field instead.
+            addPreference(new TogglePreference(context, "Hide the profile views button",
+                    "Hide the profile views button at the top of your Profile tab.",
+                    Settings.HIDE_PROFILE_VIEWS_BUTTON));
+            addPreference(new TogglePreference(context, "Hide Add friends",
+                    "Hide Add friends at the top of your Profile tab.",
+                    Settings.HIDE_PROFILE_ADD_FRIENDS));
+            addPreference(new InputTextPreference(
+                    context,
+                    "Hide profile shortcuts by name",
+                    "Comma separated names exactly as the row under a profile's bio shows them, "
+                            + "such as TikTok Studio or Your orders. Restart TikTok to apply this.",
+                    Settings.HIDDEN_PROFILE_SHORTCUTS
+            ));
+        }
+        if (SettingsStatus.profileTabsEnabled) {
+            addPreference(new InputTextPreference(context, "Hide profile tabs",
+                    "Comma separated tabs to hide on profiles: videos, sticker, cast, private, "
+                            + "repost, favorite, like, shop, music, effect, series. Restart TikTok to apply this.",
+                    Settings.PROFILE_TAB_PICKS));
+        }
+        if (SettingsStatus.profileMenuCellsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide Balance in the profile menu",
+                    "Hide Balance from the menu your profile's top right button opens. Your coins "
+                            + "and gifts stay as they are.",
+                    Settings.HIDE_PROFILE_MENU_BALANCE
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the TikTok Minis icons in the profile menu",
+                    "Keep the TikTok Minis entry in the menu your profile's top right button opens, "
+                            + "and hide the row of app icons under it so the menu is shorter.",
+                    Settings.HIDE_PROFILE_MENU_MINIS_ICONS
+            ));
+        }
+        if (SettingsStatus.profileThoughtsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide Thoughts on profiles",
+                    "Hide the Thoughts bubble TikTok shows above a profile picture, and the "
+                            + "prompt to share one on your own profile. Restart TikTok to apply this.",
+                    Settings.HIDE_PROFILE_THOUGHTS
+            ));
+        }
+        if (SettingsStatus.thoughtsSwitchEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Turn on Thoughts",
+                    "Show Thoughts on profiles and in your inbox, and the prompt to share one, "
+                            + "for accounts TikTok hasn't turned them on for. TikTok's servers may "
+                            + "still refuse to post one. Restart TikTok to apply this.",
+                    Settings.ENABLE_THOUGHTS
+            ));
+        }
+        if (SettingsStatus.addBioEnabled || SettingsStatus.profileTipsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide tips on your profile",
+                    "Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. "
+                            + "You can still add a bio from Edit profile.",
+                    Settings.HIDE_ADD_BIO
+            ));
+        }
+        if (SettingsStatus.hideCommentEggsEnabled || SettingsStatus.commentsFullHeightEnabled) {
+            addPreference(group(context, "More comments"));
+        }
+        if (SettingsStatus.hideCommentEggsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide comment popup ads",
+                    "Stop the brand animation that plays over the comments when what someone typed matches an advertiser's trigger.",
+                    Settings.HIDE_COMMENT_EGGS
+            ));
+        }
+        if (SettingsStatus.commentsFullHeightEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Open the comments at full height",
+                    "Opens the comment sheet at the full height of the screen instead of part "
+                            + "way up. Drag it down to close it, as before.",
+                    Settings.COMMENTS_FULL_HEIGHT
+            ));
+        }
+        if (SettingsStatus.hideSearchSuggestionsEnabled || SettingsStatus.smallerTextSizesEnabled) {
+            addPreference(group(context, "Search and text"));
+        }
+        if (SettingsStatus.hideSearchSuggestionsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide suggestions on the search page",
+                    "Hide recommended searches before you type on TikTok's search page. Your search history stays. This doesn't hide suggestions above comments.",
+                    Settings.HIDE_SEARCH_SUGGESTIONS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide search rewards",
+                    "Hide the points banner under the search box and the coin counter floating over search results, which TikTok shows in some regions. Searching works as before.",
+                    Settings.HIDE_SEARCH_REWARDS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show only the search bar on Discover",
+                    "On the Discover tab, which TikTok shows in some regions, hide the trending hashtags, "
+                            + "the banners and the tabs under the search box. The search box stays and "
+                            + "works as before.",
+                    Settings.DISCOVER_SEARCH_BAR_ONLY
+            ));
+        }
+        if (SettingsStatus.smallerTextSizesEnabled) {
+            // #476: the stops are on TikTok's own page, so this row only says where they are.
+            addPreference(new TogglePreference(
+                    context,
+                    "Smaller text sizes",
+                    "Adds three stops below the smallest size on TikTok's own Text size slider, in "
+                            + "Settings and privacy > Accessibility. Pick one there, then restart "
+                            + "TikTok.",
+                    Settings.SMALLER_TEXT_SIZES
             ));
         }
     }

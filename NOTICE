@@ -37,6 +37,18 @@ from Hushfeed. Also ported from Hushfeed at b05529fe9 (TikTok 48.0.2): Block P2P
 Remove content credential and card scanner assets, Remove creation tools, Remove LIVE extras,
 Remove unused language packs, Remove voice tools, Trust user certificates, Hide Play Store update
 offer, Change app name, Fix Spotify login, Custom launcher icon, Accent color and AMOLED dark
-theme, with the code they need. Hushfeed also builds on
+theme, with the code they need. From the same commit: Block contact list access, Block installed
+app scanning, Block suggested video notifications, Camera and microphone indicator, Device privacy
+guard, Disable telemetry, In-app browser privacy guard, Location access governor, Resource and
+battery governor, Stop on-device AI profiling, Stop recording watch history, Stop saving search
+history, Hide read receipts, Play SDR instead of HDR, Prefer H.264 playback, Keep pulled sounds,
+Play original audio, Keep the screen's refresh rate, Fit the video to the screen, Turn off
+haptics, Turn off screen transitions, Keep the screen's brightness in the camera, Allow Duet and
+Stitch, Always upload in HD, Hide the launcher shortcuts, Lift text length limits, Stop search
+autoplay, Keep the app language, Skip passkey sign-in, Freeze TikTok's experiments, Skip the
+splash ad, Skip content warnings, Show author region, Show engagement rate, Hide sound page
+buttons, Hide profile shortcuts, Hide comment popup ads, Open the comments at full height, Load
+all saved stickers, Hide search suggestions and Smaller text sizes, with the code they need.
+Hushfeed also builds on
 icysymmetra/tiktok-patches-for-morphe and is GPL-3.0. Its copyright headers are kept in the
 ported files.

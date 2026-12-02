@@ -263,6 +263,8 @@ public class SettingsStatus {
     }
 
     // Ported from Hushfeed at b05529fe9.
+    /** Hushfeed's Advanced downloads is not in czyeru, so this stays false. */
+    public static boolean advancedDownloadsEnabled;
     /** Skip the splash ad put its switch in front of the splash tasks and gates. */
     public static boolean skipSplashAdEnabled = false;
 
@@ -386,5 +388,98 @@ public class SettingsStatus {
     }
     public static void enableWatchHistory() {
         watchHistoryEnabled = true;
+    }
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Hide profile shortcuts found where your profile's header shows its Add bio prompt, and hooked it. */
+    public static boolean addBioEnabled = false;
+    public static boolean authorRegionEnabled = false;
+    /**
+     * Show author region decorates TikTok's own row and caption. TikTok Lite (#502) only adds the
+     * country after the date, so the caption line and handle options stay off its page.
+     */
+    public static boolean authorRegionFullRowEnabled = false;
+    /** Skip content warnings found the Know the facts banner gate and share prompt, so the Check your sources switch works. */
+    public static boolean checkYourSourcesEnabled = false;
+    /** Show commenter handle and region hooked the comment cell's name, reply label and time. */
+    public static boolean commenterDetailsEnabled = false;
+    public static boolean commentsFullHeightEnabled = false;
+    public static boolean engagementRateEnabled = false;
+    public static boolean hideCommentEggsEnabled = false;
+    public static boolean hideSearchSuggestionsEnabled = false;
+    public static boolean hideSoundPageButtonsEnabled = false;
+    /** Hide profile shortcuts found the question your profile's menu asks about each cell, and hooked it. */
+    public static boolean profileMenuCellsEnabled = false;
+    public static boolean profileShortcutsEnabled = false;
+    /** Hide profile shortcuts found the profile pager's tab list and TikTok's tab names, and hooked them. */
+    public static boolean profileTabsEnabled = false;
+    /** Hide profile shortcuts found the profile picture's Thoughts bubble on this build and hooked it. */
+    public static boolean profileThoughtsEnabled = false;
+    /** Hide profile shortcuts hooked TikTok's tip bubbles, so Hide tips on your profile covers them too (#546). */
+    public static boolean profileTipsEnabled = false;
+    public static boolean sensitiveWarningsEnabled = false;
+    public static boolean smallerTextSizesEnabled = false;
+    /** Hide profile shortcuts found TikTok's two Thoughts gates on this build and put the switch in front. */
+    public static boolean thoughtsSwitchEnabled = false;
+    /** Skip content warnings found Aweme's risk model getter, so the unverified notices switch works. */
+    public static boolean unverifiedNoticesEnabled = false;
+    public static boolean videoFitEnabled = false;
+
+    public static void enableAddBio() {
+        addBioEnabled = true;
+    }
+    public static void enableAuthorRegion() {
+        authorRegionEnabled = true;
+    }
+    public static void enableAuthorRegionFullRow() {
+        authorRegionFullRowEnabled = true;
+    }
+    public static void enableCheckYourSources() {
+        checkYourSourcesEnabled = true;
+    }
+    public static void enableCommentsFullHeight() {
+        commentsFullHeightEnabled = true;
+    }
+    public static void enableEngagementRate() {
+        engagementRateEnabled = true;
+    }
+    public static void enableHideCommentEggs() {
+        hideCommentEggsEnabled = true;
+    }
+    public static void enableHideSearchSuggestions() {
+        hideSearchSuggestionsEnabled = true;
+    }
+    public static void enableHideSoundPageButtons() {
+        hideSoundPageButtonsEnabled = true;
+    }
+    public static void enableProfileMenuCells() {
+        profileMenuCellsEnabled = true;
+    }
+    public static void enableProfileShortcuts() {
+        profileShortcutsEnabled = true;
+    }
+    public static void enableProfileTabs() {
+        profileTabsEnabled = true;
+    }
+    public static void enableProfileThoughts() {
+        profileThoughtsEnabled = true;
+    }
+    public static void enableProfileTips() {
+        profileTipsEnabled = true;
+    }
+    public static void enableSensitiveWarnings() {
+        sensitiveWarningsEnabled = true;
+    }
+    public static void enableSmallerTextSizes() {
+        smallerTextSizesEnabled = true;
+    }
+    public static void enableThoughtsSwitch() {
+        thoughtsSwitchEnabled = true;
+    }
+    public static void enableUnverifiedNotices() {
+        unverifiedNoticesEnabled = true;
+    }
+    public static void enableVideoFit() {
+        videoFitEnabled = true;
     }
 }

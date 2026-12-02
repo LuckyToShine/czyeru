@@ -1,8 +1,10 @@
 package app.czyeru.extension.tiktok.settings.preference.categories;
 
 import android.content.Context;
+import android.os.Build;
 import android.preference.PreferenceScreen;
 
+import app.czyeru.extension.shared.settings.BooleanSetting;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
@@ -24,7 +26,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.h264PlaybackEnabled
                 || SettingsStatus.keepPulledSoundsEnabled
                 || SettingsStatus.originalAudioEnabled
-                || SettingsStatus.refreshRateEnabled;
+                || SettingsStatus.refreshRateEnabled
+                || SettingsStatus.videoFitEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -35,6 +38,11 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.keepPulledSoundsEnabled && Settings.KEEP_PULLED_SOUNDS.get()) on++;
         if (SettingsStatus.originalAudioEnabled && Settings.ORIGINAL_AUDIO.get()) on++;
         if (SettingsStatus.refreshRateEnabled && Settings.UNCAP_REFRESH_RATE.get()) on++;
+        if (SettingsStatus.videoFitEnabled && Settings.FIT_VIDEO_TO_SCREEN.get()) on++;
+        if (SettingsStatus.videoFitEnabled && Settings.FILL_VIDEO_TO_SCREEN.get()) on++;
+        if (SettingsStatus.videoFitEnabled && Settings.STRETCH_VIDEO_TO_SCREEN.get()) on++;
+        if (SettingsStatus.videoFitEnabled && Settings.BLEND_VIDEO_TO_SCREEN.get()) on++;
+        if (SettingsStatus.videoFitEnabled && Settings.KEEP_MIDDLE_VIDEO_TO_SCREEN.get()) on++;
         return on;
     }
 
@@ -81,6 +89,75 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "scrolling too, run slower.",
                     Settings.UNCAP_REFRESH_RATE
             ));
+        }
+        if (SettingsStatus.videoFitEnabled) {
+            TogglePreference fit = new TogglePreference(context, "Fit the video to the screen",
+                    "Show the whole video instead of cropping it to the window. Nothing changes "
+                            + "on a tall phone, where it already fits. On a folding phone opened "
+                            + "up, a squarer screen or a split view the sides or the ends stop "
+                            + "being cut off. Photo slideshows get the same treatment on a squarer screen.",
+                    Settings.FIT_VIDEO_TO_SCREEN);
+            TogglePreference fill = new TogglePreference(context, "Fill the screen with the video",
+                    "Crop the video until it covers the whole window. On a tall phone the black "
+                            + "strip TikTok leaves under a video goes and so does a little of each side.",
+                    Settings.FILL_VIDEO_TO_SCREEN);
+            TogglePreference stretch = new TogglePreference(context, "Stretch the video to the screen",
+                    "Cover the whole window without cropping anything. The video gets a little "
+                            + "taller or wider to do it. A video far from the screen's shape keeps "
+                            + "TikTok's size.",
+                    Settings.STRETCH_VIDEO_TO_SCREEN);
+            TogglePreference blend = new TogglePreference(context, "Crop and stretch to fill the screen",
+                    "Cover the whole window with half the crop of Fill and half the stretch of "
+                            + "Stretch, so neither is easy to spot. A video far from the screen's "
+                            + "shape keeps TikTok's size.",
+                    Settings.BLEND_VIDEO_TO_SCREEN);
+            // Drawn with a shader Android 13 brought in (#421). Below that it would only crop
+            // and stretch like the row above, so it isn't offered.
+            TogglePreference middle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    ? new TogglePreference(context, "Keep the middle unstretched",
+                    "Cover the whole window and keep the middle of the video at its own shape. "
+                            + "A little comes off the sides, and only the top and bottom are "
+                            + "stretched. A video far from the screen's shape keeps TikTok's size.",
+                    Settings.KEEP_MIDDLE_VIDEO_TO_SCREEN)
+                    : null;
+            // One at a time: each sizes the video its own way, so turning one on turns the rest off.
+            TogglePreference[] rows = middle == null
+                    ? new TogglePreference[]{fit, fill, stretch, blend}
+                    : new TogglePreference[]{fit, fill, stretch, blend, middle};
+            BooleanSetting[] switches = {Settings.FIT_VIDEO_TO_SCREEN, Settings.FILL_VIDEO_TO_SCREEN,
+                    Settings.STRETCH_VIDEO_TO_SCREEN, Settings.BLEND_VIDEO_TO_SCREEN,
+                    Settings.KEEP_MIDDLE_VIDEO_TO_SCREEN};
+            for (int index = 0; index < rows.length; index++) {
+                int chosen = index;
+                rows[index].setOnPreferenceChangeListener((preference, value) -> {
+                    if (Boolean.TRUE.equals(value)) {
+                        // Every other switch, the one not offered below Android 13 included, so
+                        // a backup that carried it can't take over once this goes off again.
+                        for (int other = 0; other < switches.length; other++) {
+                            if (other == chosen) continue;
+                            switches[other].save(false);
+                            if (other < rows.length) rows[other].setChecked(false);
+                        }
+                    }
+                    return true;
+                });
+            }
+            addPreference(fit);
+            // #345: Fit for a folding phone's opened screen, Fill for its tall front one.
+            addPreference(new TogglePreference(context, "Fill a tall screen instead",
+                    "With the switch above on, the video is cropped to fill a tall screen like a "
+                            + "folding phone's front screen. A squarer one, like the big screen "
+                            + "opened up, still shows the whole video.",
+                    Settings.FIT_FILLS_TALL_SCREEN));
+            addPreference(fill);
+            // #505: Fill leaves wide and square videos whole (#394); this crops them too.
+            addPreference(new TogglePreference(context, "Fill wide videos too",
+                    "With the switch above on, landscape and square videos are cropped to cover "
+                            + "the screen too, so only their middle shows. Off, they stay whole.",
+                    Settings.FILL_WIDE_VIDEOS));
+            addPreference(stretch);
+            addPreference(blend);
+            if (middle != null) addPreference(middle);
         }
     }
 }

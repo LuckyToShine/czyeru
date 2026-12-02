@@ -363,4 +363,119 @@ public class Settings extends BaseSettings {
             new BooleanSetting("turn_off_screen_transitions", FALSE);
     public static final BooleanSetting UNCAP_REFRESH_RATE =
             new BooleanSetting("uncap_refresh_rate", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Cover the window with half the crop of fill and half the stretch of stretch (#421). */
+    public static final BooleanSetting BLEND_VIDEO_TO_SCREEN =
+            new BooleanSetting("blend_video_to_screen", FALSE);
+    public static final BooleanSetting CHECK_SAVED_VIDEOS = new BooleanSetting("check_saved_videos", FALSE);
+    public static final BooleanSetting COMMENTS_FULL_HEIGHT = new BooleanSetting("comments_full_height", FALSE);
+    public static final BooleanSetting DISCOVER_SEARCH_BAR_ONLY = new BooleanSetting("discover_search_bar_only", FALSE);
+    /** TikTok's two Thoughts gates answer yes (#186). A restart, since TikTok keeps what it built. */
+    public static final BooleanSetting ENABLE_THOUGHTS = new BooleanSetting("enable_thoughts", FALSE, true);
+    /** The opposite: crop the video until it covers the window (issue #29). Fit wins when both are on. */
+    public static final BooleanSetting FILL_VIDEO_TO_SCREEN =
+            new BooleanSetting("fill_video_to_screen", FALSE);
+    /** With Fill on, wide and square videos are cropped to cover the window too (#505, after #394). */
+    public static final BooleanSetting FILL_WIDE_VIDEOS =
+            new BooleanSetting("fill_wide_videos", FALSE, false, Setting.parent(FILL_VIDEO_TO_SCREEN));
+    public static final BooleanSetting FIT_VIDEO_TO_SCREEN =
+            new BooleanSetting("fit_video_to_screen", FALSE);
+    /** With Fit on, a tall window like a folded phone's front screen is filled instead (#345). */
+    public static final BooleanSetting FIT_FILLS_TALL_SCREEN =
+            new BooleanSetting("fit_fills_tall_screen", FALSE, false, Setting.parent(FIT_VIDEO_TO_SCREEN));
+    public static final StringSetting HIDDEN_PROFILE_SHORTCUTS = new StringSetting("hidden_profile_shortcuts", "");
+    /**
+     * The "+ Add bio" prompt on your own profile when it has no bio (#466), and the tip bubbles
+     * TikTok points at things there (#546). Read whenever the header binds or a tip opens.
+     */
+    public static final BooleanSetting HIDE_ADD_BIO = new BooleanSetting("hide_add_bio", FALSE);
+    /** The Check your sources banner across the top of a video (TikTok's Know the facts), and the prompt it raises when you share one. */
+    public static final BooleanSetting HIDE_CHECK_YOUR_SOURCES = new BooleanSetting("hide_check_your_sources", FALSE);
+    public static final BooleanSetting HIDE_GRID_VIEW_COUNT = new BooleanSetting("hide_grid_view_count", FALSE);
+    /** The Balance cell in your profile's menu (#194). Read each time the menu is built. */
+    public static final BooleanSetting HIDE_PROFILE_MENU_BALANCE = new BooleanSetting("hide_profile_menu_balance", FALSE);
+    /** The row of app icons under TikTok Minis in your profile's menu (#230). Read each time the menu is built. */
+    public static final BooleanSetting HIDE_PROFILE_MENU_MINIS_ICONS = new BooleanSetting("hide_profile_menu_minis_icons", FALSE);
+    /** The Thoughts bubble above a profile picture (#122). Read when a profile's picture is built. */
+    public static final BooleanSetting HIDE_PROFILE_THOUGHTS = new BooleanSetting("hide_profile_thoughts", FALSE, true);
+    public static final BooleanSetting HIDE_SEARCH_REWARDS = new BooleanSetting("hide_search_rewards", FALSE, true);
+    public static final BooleanSetting HIDE_SEARCH_SUGGESTIONS = new BooleanSetting("hide_search_suggestions", FALSE);
+    public static final BooleanSetting HIDE_SENSITIVE_WARNINGS = new BooleanSetting("hide_sensitive_warnings", FALSE);
+    /** Jam Sound and Use sound at the bottom of a sound's page (#535). */
+    public static final BooleanSetting HIDE_SOUND_PAGE_BUTTONS =
+            new BooleanSetting("hide_sound_page_buttons", FALSE);
+    /** The Check sources banner on a video TikTok flags as unverified, and the share warnings that read it. */
+    public static final BooleanSetting HIDE_UNVERIFIED_NOTICES = new BooleanSetting("hide_unverified_notices", FALSE);
+    /**
+     * Cover the window with the middle of the video kept at its own shape (#421). TikTok picks
+     * the view it plays into as the player starts, so it takes a restart.
+     */
+    public static final BooleanSetting KEEP_MIDDLE_VIDEO_TO_SCREEN =
+            new BooleanSetting("keep_middle_video_to_screen", FALSE, true);
+    /** A check mark on profile grids for videos in the record the check above keeps. */
+    public static final BooleanSetting MARK_SAVED_VIDEOS = new BooleanSetting(
+            "mark_saved_videos", FALSE, false, Setting.parent(CHECK_SAVED_VIDEOS));
+    public static final StringSetting PROFILE_SHORTCUT_PICKS = new StringSetting("profile_shortcut_picks", "");
+    public static final StringSetting PROFILE_TAB_ORDER = new StringSetting("profile_tab_order", "");
+    public static final StringSetting PROFILE_TAB_PICKS = new StringSetting("profile_tab_picks", "");
+    public static final BooleanSetting PUBLISH_DATE_ON_GRID = new BooleanSetting("publish_date_on_grid", FALSE);
+    /** Where the grid's date goes against the view count: under, beside or above (#546). */
+    public static final StringSetting PUBLISH_DATE_GRID_SPOT = new StringSetting("publish_date_grid_spot", "under",
+            false, Setting.parent(PUBLISH_DATE_ON_GRID));
+    /** The country as its flag in place of its two letters, by the creator's name and a comment's time (#157). */
+    public static final BooleanSetting REGION_AS_FLAG = new BooleanSetting("region_as_flag", FALSE);
+    /** The two letters kept after the flag, so a flag nobody knows still names its country (#547). */
+    public static final BooleanSetting REGION_FLAG_WITH_CODE = new BooleanSetting("region_flag_with_code", FALSE,
+            false, Setting.parent(REGION_AS_FLAG));
+    /**
+     * Lets the video draw down behind TikTok's bottom tab bar and takes the bar's own background
+     * away, so the tabs sit over the picture (#145). VideoOverlayHider collapses the spacer under
+     * each video and swaps the bar's background for a clear one, and puts both back when this goes
+     * off or Hushfeed is paused.
+     */
+    public static final BooleanSetting SEE_THROUGH_BOTTOM_BAR = new BooleanSetting("see_through_bottom_bar", FALSE);
+    /**
+     * With See-through bottom bar, has TikTok draw feed video into its own window instead of on a
+     * layer of its own (#232), which some phones (an Honor X9c) blink when the video slides under
+     * the clear bar. SeeThroughVideoLayer answers the player's view gate; TikTok reads it as the
+     * player starts, so it takes a restart.
+     */
+    public static final BooleanSetting SEE_THROUGH_VIDEO_IN_WINDOW = new BooleanSetting(
+            "see_through_video_in_window", FALSE, true, Setting.parent(SEE_THROUGH_BOTTOM_BAR));
+    public static final BooleanSetting SHOW_AUTHOR_HANDLE = new BooleanSetting("show_author_handle", FALSE);
+    public static final BooleanSetting SHOW_AUTHOR_REGION = new BooleanSetting("show_author_region", FALSE);
+    /** The country a commenter's account is set to, after the comment's time. Read on each bind. */
+    public static final BooleanSetting SHOW_COMMENTER_REGION = new BooleanSetting("show_commenter_region", FALSE);
+    /** Cover the window with the whole video by stretching it instead of cropping (#406). */
+    public static final BooleanSetting STRETCH_VIDEO_TO_SCREEN =
+            new BooleanSetting("stretch_video_to_screen", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Three stops below the smallest size on TikTok's own Text size slider (#476). */
+    public static final BooleanSetting SMALLER_TEXT_SIZES = new BooleanSetting("smaller_text_sizes", FALSE, true);
+    /**
+     * Which of those stops the slider was last confirmed on: 0 for none of them, 1 to 3 from the
+     * one next to TikTok's smallest down. No row: the slider writes it (SmallerTextSizes).
+     */
+    public static final IntegerSetting SMALLER_TEXT_SIZE_LEVEL =
+            new IntegerSetting("smaller_text_size_level", 0); // shortcut: no withRange in czyeru; only the slider code writes 0 to 3
+
+    // Ported from Hushfeed at b05529fe9.
+    /** The country and the post time on a line of their own under the caption, off the creator's row (#410). */
+    public static final BooleanSetting COUNTRY_DATE_UNDER_CAPTION = new BooleanSetting("country_date_under_caption", FALSE);
+    /** How solid that line is drawn, as a percentage of the name's color (#500). */
+    public static final IntegerSetting COUNTRY_DATE_OPACITY = new IntegerSetting("country_date_opacity", 100,
+            Setting.parent(COUNTRY_DATE_UNDER_CAPTION)); // shortcut: Hushfeed clamps this to 10..100 (withRange); czyeru's IntegerSetting can't
+    /** A dark shadow under that line's letters, so it reads on a bright video (#500). */
+    public static final BooleanSetting COUNTRY_DATE_SHADOW = new BooleanSetting("country_date_shadow", FALSE,
+            Setting.parent(COUNTRY_DATE_UNDER_CAPTION));
+    /** That line's own text size in points; 0 keeps the size of the post time it carries (#500). */
+    public static final IntegerSetting COUNTRY_DATE_TEXT_SIZE = new IntegerSetting("country_date_text_size", 0,
+            Setting.parent(COUNTRY_DATE_UNDER_CAPTION)); // shortcut: Hushfeed clamps this to 0..48 (withRange); czyeru's IntegerSetting can't
+    public static final BooleanSetting HIDE_PROFILE_ADD_FRIENDS = new BooleanSetting("hide_profile_add_friends", FALSE);
+    /** The profile views button and Add friends at the top of your Profile tab (#158). Read on each layout. */
+    public static final BooleanSetting HIDE_PROFILE_VIEWS_BUTTON = new BooleanSetting("hide_profile_views_button", FALSE);
+    public static final StringSetting PROFILE_SHORTCUT_CATALOG = new StringSetting("profile_shortcut_catalog", "");
+    public static final BooleanSetting SHOW_ENGAGEMENT_RATE = new BooleanSetting("show_engagement_rate", FALSE);
 }
