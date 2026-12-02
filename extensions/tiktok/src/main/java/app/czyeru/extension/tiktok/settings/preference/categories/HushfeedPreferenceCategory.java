@@ -9,6 +9,12 @@ import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
 import app.czyeru.extension.tiktok.settings.preference.InputTextPreference;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import app.czyeru.extension.tiktok.settings.L10n;
+import app.czyeru.extension.tiktok.interaction.TapConfirmation;
+import app.czyeru.extension.tiktok.settings.preference.NumberInputPreference;
 
 /** Settings of the patches ported from Hushfeed (https://github.com/SysAdminDoc/hushfeed). */
 @SuppressWarnings("deprecation")
@@ -55,7 +61,14 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.hideCommentEggsEnabled
                 || SettingsStatus.commentsFullHeightEnabled
                 || SettingsStatus.hideSearchSuggestionsEnabled
-                || SettingsStatus.smallerTextSizesEnabled;
+                || SettingsStatus.smallerTextSizesEnabled
+                || SettingsStatus.confirmInteractionsEnabled
+                || SettingsStatus.longPressEnabled
+                || SettingsStatus.swipeLeftEnabled
+                || SettingsStatus.seenVideoFilterEnabled
+                || SettingsStatus.soundPageBlockEnabled
+                || SettingsStatus.screenCaptureEnabled
+                || SettingsStatus.commenterDetailsEnabled;
     }
 
     /** How many of the ported switches are on, for the menu row. */
@@ -111,6 +124,25 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
         if ((SettingsStatus.hideSearchSuggestionsEnabled) && Settings.HIDE_SEARCH_REWARDS.get()) on++;
         if ((SettingsStatus.hideSearchSuggestionsEnabled) && Settings.DISCOVER_SEARCH_BAR_ONLY.get()) on++;
         if ((SettingsStatus.smallerTextSizesEnabled) && Settings.SMALLER_TEXT_SIZES.get()) on++;
+        if ((SettingsStatus.confirmInteractionsEnabled) && Settings.CONFIRM_FOLLOW.get()) on++;
+        if ((SettingsStatus.confirmInteractionsEnabled) && Settings.CONFIRM_LIKE.get()) on++;
+        if ((SettingsStatus.confirmInteractionsEnabled) && Settings.CONFIRM_COMMENT_LIKE.get()) on++;
+        if ((SettingsStatus.confirmInteractionsEnabled) && Settings.CONFIRM_STORY_LIKE.get()) on++;
+        if ((SettingsStatus.confirmInteractionsEnabled) && Settings.CONFIRM_QUICK_REPOST.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.LONG_PRESS_SIDES_ONLY.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.LONG_PRESS_FULL_MENU_ON_PROFILES.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.LONG_PRESS_FULL_MENU_IN_SEARCH.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.LONG_PRESS_COMPACT_MENU.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.EDGE_SEEK.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.RAIL_HOLD_COMMENT.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.RAIL_HOLD_SHARE.get()) on++;
+        if ((SettingsStatus.longPressEnabled) && Settings.RAIL_HOLD_FAVORITES.get()) on++;
+        if ((SettingsStatus.seenVideoFilterEnabled) && Settings.HIDE_SEEN_VIDEOS.get()) on++;
+        if ((SettingsStatus.soundPageBlockEnabled && SettingsStatus.feedFilterEnabled) && Settings.SOUND_PAGE_BLOCK_BUTTON.get()) on++;
+        if ((SettingsStatus.screenCaptureEnabled) && Settings.ALLOW_SCREEN_CAPTURE.get()) on++;
+        if ((SettingsStatus.commenterDetailsEnabled) && Settings.SHOW_COMMENTER_HANDLE.get()) on++;
+        if ((SettingsStatus.commenterDetailsEnabled) && Settings.SHOW_COMMENTER_REGION.get()) on++;
+        if ((SettingsStatus.commenterDetailsEnabled) && Settings.COLOR_COMMENTER_NAMES.get()) on++;
         return on;
     }
 
@@ -632,6 +664,142 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                             + "Settings and privacy > Accessibility. Pick one there, then restart "
                             + "TikTok.",
                     Settings.SMALLER_TEXT_SIZES
+            ));
+        }
+        if (SettingsStatus.confirmInteractionsEnabled || SettingsStatus.longPressEnabled || SettingsStatus.swipeLeftEnabled || SettingsStatus.seenVideoFilterEnabled || SettingsStatus.soundPageBlockEnabled || SettingsStatus.screenCaptureEnabled || SettingsStatus.commenterDetailsEnabled) {
+            addPreference(group(context, "Gestures and more"));
+        }
+
+        if (SettingsStatus.confirmInteractionsEnabled) {
+            addPreference(new TogglePreference(context, "Confirm before following",
+                    L10n.f(context, "Tap the feed Follow button twice within %1$d seconds.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_FOLLOW));
+            addPreference(new TogglePreference(context, "Confirm before liking",
+                    L10n.f(context, "Tap the like heart twice within %1$d seconds. Removing a like stays immediate.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_LIKE));
+            addPreference(new TogglePreference(context, "Confirm before liking a comment",
+                    L10n.f(context, "Tap a comment's heart twice within %1$d seconds. A double tap on the comment needs a second one too. Removing a like stays immediate.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_COMMENT_LIKE));
+            addPreference(new TogglePreference(context, "Confirm before liking a story",
+                    L10n.f(context, "Tap a story's heart twice within %1$d seconds. Removing a like stays immediate.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_STORY_LIKE));
+            addPreference(new TogglePreference(context, "Confirm before a quick repost",
+                    L10n.f(context, "Tap Repost on the bar under a video twice within %1$d seconds. A repost with a note is left alone.",
+                            TapConfirmation.CONFIRM_WINDOW_SECONDS),
+                    Settings.CONFIRM_QUICK_REPOST));
+        }
+        if (SettingsStatus.longPressEnabled) {
+            // Double tap's actions and a like, which TikTok's own double tap already does.
+            List<String> pressLabels = new ArrayList<>(Arrays.asList("TikTok default (hold to speed up, quick share)",
+                    "Do nothing", "Like the video", "Open comments",
+                    "Copy the video link", "Copy the sound link", "Find the sound on YouTube Music",
+                    "Open the search page"));
+            List<String> pressValues = new ArrayList<>(Arrays.asList("default", "nothing", "like", "comments",
+                    "copy_link", "copy_sound_link", "youtube_music", "open_search"));
+            // shortcut: Hushfeed also offers saving the sound, frame, cover or video, Shazam, a sleep
+            // timer and Clear display here; those need features czyeru hasn't ported.
+            if (SettingsStatus.notInterestedEnabled) {
+                pressLabels.add("Not interested in this video");
+                pressValues.add("not_interested");
+            }
+            addPreference(new ChoicePreference(context, "Long press", Settings.LONG_PRESS_ACTION,
+                    pressLabels.toArray(new String[0]), pressValues.toArray(new String[0])));
+            addPreference(new TogglePreference(context, "Only on the sides of the video",
+                    "Your Long press choice runs only on the left and right thirds of the video. "
+                            + "A press in the middle still opens TikTok's own menu. "
+                            + "It needs a Long press choice other than TikTok default.",
+                    Settings.LONG_PRESS_SIDES_ONLY));
+            addPreference(new TogglePreference(context, "Full long-press menu on a creator's videos",
+                    "A long press on a video you opened from someone's profile opens the same menu as on For You, "
+                            + "not the small share sheet. It needs Long press on TikTok default.",
+                    Settings.LONG_PRESS_FULL_MENU_ON_PROFILES));
+            addPreference(new TogglePreference(context, "Full long-press menu in search results",
+                    "A long press on a video you opened from search opens the same menu as on For You. "
+                            + "It needs Long press on TikTok default.",
+                    Settings.LONG_PRESS_FULL_MENU_IN_SEARCH));
+            addPreference(new TogglePreference(context, "Compact long-press menu everywhere",
+                    "A long press on a video opens TikTok's small share sheet on For You too, the same one a "
+                            + "creator's videos get. It wins over the two full-menu switches above. It needs "
+                            + "Long press on TikTok default.",
+                    Settings.LONG_PRESS_COMPACT_MENU));
+            addPreference(new TogglePreference(context, "Seek from the edges",
+                    "Press and hold the left or right third of the screen to jump back or forward. "
+                            + "The middle third keeps the Long press action.", Settings.EDGE_SEEK));
+            addPreference(new NumberInputPreference(context, "Seek by",
+                    "How far each edge press moves the video, in seconds.", Settings.EDGE_SEEK_SECONDS, 1, 60));
+            addPreference(new TogglePreference(context, "Hold speed on Comment",
+                    "A long press on Comment plays the video at the hold speed instead of opening the emoji row. "
+                            + "It needs Long press on TikTok default and Seek from the edges off.",
+                    Settings.RAIL_HOLD_COMMENT));
+            addPreference(new TogglePreference(context, "Hold speed on Share",
+                    "A long press on Share plays the video at the hold speed instead of opening the quick share row. "
+                            + "It needs Long press on TikTok default and Seek from the edges off.",
+                    Settings.RAIL_HOLD_SHARE));
+            addPreference(new TogglePreference(context, "Hold speed on Favorites",
+                    "A long press on Favorites plays the video at the hold speed instead of offering a new collection. "
+                            + "It needs Long press on TikTok default and Seek from the edges off.",
+                    Settings.RAIL_HOLD_FAVORITES));
+        }
+        if (SettingsStatus.swipeLeftEnabled) {
+            addPreference(new ChoicePreference(context, "Swipe left", Settings.SWIPE_LEFT_ACTION,
+                    new String[]{"TikTok default (open the creator's profile)", "Do nothing", "Open comments", "Save to a collection"},
+                    new String[]{"default", "nothing", "comments", "collection"}));
+        }
+        if (SettingsStatus.seenVideoFilterEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide videos you have already seen",
+                    "Keep a local record of what you have watched and hide those videos when "
+                            + "the feed sends them again.",
+                    Settings.HIDE_SEEN_VIDEOS
+            ));
+            addPreference(new NumberInputPreference(context, "Forget seen videos after",
+                    "Days to remember a video. Zero removes the age limit.",
+                    Settings.SEEN_VIDEO_RETENTION_DAYS, 0, 3650));
+            addPreference(new NumberInputPreference(context, "Count a video as seen after",
+                    "How much of a video you watch, in percent, before it's hidden next time. Zero counts it after a few seconds.",
+                    Settings.SEEN_VIDEO_MARK_PERCENT, 0, 100));
+            // shortcut: Hushfeed's history import, file save and restore, clear and own watch history rows
+            // aren't ported; the history still fills and ages out as above.
+        }
+        if (SettingsStatus.soundPageBlockEnabled && SettingsStatus.feedFilterEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show Block sound on sound pages",
+                    "Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.",
+                    Settings.SOUND_PAGE_BLOCK_BUTTON
+            ));
+        }
+        if (SettingsStatus.screenCaptureEnabled) {
+            addPreference(new TogglePreference(context, "Allow screenshots and Circle to Search",
+                    "Let screenshots, screen recording and Circle to Search work on TikTok again. Restart TikTok to apply this.", Settings.ALLOW_SCREEN_CAPTURE));
+        }
+        if (SettingsStatus.commenterDetailsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show commenters' handles",
+                    "Show each commenter's @username instead of the display name they chose. A reply "
+                            + "to a reply names the person it answers the same way once their own "
+                            + "comment has loaded.",
+                    Settings.SHOW_COMMENTER_HANDLE
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Show where commenters are from",
+                    "Show the country a commenter's account is set to after the comment's time. "
+                            + "Comments from accounts TikTok sends no country for stay as they are.",
+                    Settings.SHOW_COMMENTER_REGION
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Color commenter names",
+                    "Give each commenter's name a color of its own, the same one every time you see "
+                            + "that account, so a long thread is easier to follow.",
+                    Settings.COLOR_COMMENTER_NAMES
             ));
         }
     }

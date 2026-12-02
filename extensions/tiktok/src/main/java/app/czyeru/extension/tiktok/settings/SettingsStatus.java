@@ -482,4 +482,38 @@ public class SettingsStatus {
     public static void enableVideoFit() {
         videoFitEnabled = true;
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean bundleActivityLikesEnabled = false;
+    public static boolean confirmInteractionsEnabled;
+    public static boolean feedMuteEnabled = false;
+    public static boolean longPressEnabled;
+    public static boolean screenCaptureEnabled;
+    public static boolean seenVideoFilterEnabled = false;
+    public static boolean soundPageBlockEnabled = false;
+    public static boolean splitActivityListEnabled = false;
+    public static boolean swipeLeftEnabled;
+
+    public static void enableBundleActivityLikes() {
+        bundleActivityLikesEnabled = true;
+    }
+    public static void enableCommenterDetails() {
+        commenterDetailsEnabled = true;
+    }
+    public static void enableConfirmInteractions() { confirmInteractionsEnabled = true; }
+    public static void enableFeedMute() {
+        feedMuteEnabled = true;
+    }
+    public static void enableLongPress() { longPressEnabled = true; }
+    public static void enableScreenCapture() { screenCaptureEnabled = true; }
+    public static void enableSeenVideoFilter() {
+        seenVideoFilterEnabled = true;
+    }
+    public static void enableSoundPageBlock() {
+        soundPageBlockEnabled = true;
+    }
+    public static void enableSplitActivityList() {
+        splitActivityListEnabled = true;
+    }
+    public static void enableSwipeLeft() { swipeLeftEnabled = true; }
 }

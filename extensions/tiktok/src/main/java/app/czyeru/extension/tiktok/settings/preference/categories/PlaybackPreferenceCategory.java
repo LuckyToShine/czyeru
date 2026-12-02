@@ -27,7 +27,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.keepPulledSoundsEnabled
                 || SettingsStatus.originalAudioEnabled
                 || SettingsStatus.refreshRateEnabled
-                || SettingsStatus.videoFitEnabled;
+                || SettingsStatus.videoFitEnabled
+                || SettingsStatus.feedMuteEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -43,6 +44,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.videoFitEnabled && Settings.STRETCH_VIDEO_TO_SCREEN.get()) on++;
         if (SettingsStatus.videoFitEnabled && Settings.BLEND_VIDEO_TO_SCREEN.get()) on++;
         if (SettingsStatus.videoFitEnabled && Settings.KEEP_MIDDLE_VIDEO_TO_SCREEN.get()) on++;
+        if ((SettingsStatus.feedMuteEnabled) && Settings.FEED_MUTE_BUTTON.get()) on++;
         return on;
     }
 
@@ -158,6 +160,12 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(stretch);
             addPreference(blend);
             if (middle != null) addPreference(middle);
+        }
+
+        if (SettingsStatus.feedMuteEnabled) {
+            addPreference(new TogglePreference(context, "Show the mute button on videos",
+                    "Add a button beside the block control that turns the feed's sound off and on.",
+                    Settings.FEED_MUTE_BUTTON));
         }
     }
 }

@@ -21,7 +21,9 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
     /** Whether any of these patches is in this build. */
     public static boolean anyIncluded() {
         return SettingsStatus.hideReadReceiptsEnabled
-                || SettingsStatus.suggestedVideoPushBlockEnabled;
+                || SettingsStatus.suggestedVideoPushBlockEnabled
+                || SettingsStatus.bundleActivityLikesEnabled
+                || SettingsStatus.splitActivityListEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -29,6 +31,8 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         int on = 0;
         if (SettingsStatus.hideReadReceiptsEnabled && Settings.HIDE_READ_RECEIPTS.get()) on++;
         if (SettingsStatus.suggestedVideoPushBlockEnabled && Settings.BLOCK_SUGGESTED_VIDEO_NOTIFICATIONS.get()) on++;
+        if ((SettingsStatus.bundleActivityLikesEnabled) && Settings.BUNDLE_ACTIVITY_LIKES.get()) on++;
+        if ((SettingsStatus.splitActivityListEnabled) && Settings.SPLIT_ACTIVITY_LIST.get()) on++;
         return on;
     }
 
@@ -56,6 +60,28 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                             + "Messages, comments, likes, follows and videos from accounts you "
                             + "follow still come through.",
                     Settings.BLOCK_SUGGESTED_VIDEO_NOTIFICATIONS
+            ));
+        }
+
+        if (SettingsStatus.bundleActivityLikesEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Group likes per comment",
+                    "Show one row for each comment or video people liked, with everyone who "
+                            + "liked it counted, instead of a new row for every few likes. Applies "
+                            + "the next time the Likes list loads.",
+                    Settings.BUNDLE_ACTIVITY_LIKES
+            ));
+        }
+        if (SettingsStatus.splitActivityListEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Split the Activity page",
+                    "Show your newest comments at the top of the Activity page and likes below, "
+                            + "each scrolling on its own. The bar between them swaps the two lists or "
+                            + "hides the lower one until you bring it back. Picking another list from "
+                            + "Activity still shows just that list. Applies the next time the page opens.",
+                    Settings.SPLIT_ACTIVITY_LIST
             ));
         }
     }

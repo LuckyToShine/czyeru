@@ -17,6 +17,7 @@ import app.czyeru.extension.shared.settings.StringSetting;
 import app.czyeru.extension.tiktok.navigation.BottomNavigationTabOptions;
 import app.czyeru.extension.tiktok.navigation.NavigationTabOptions;
 import app.czyeru.extension.tiktok.sharesheet.ShareChannelOptions;
+import app.czyeru.extension.tiktok.interaction.GestureActions;
 import app.czyeru.extension.tiktok.sharesheet.VideoActionOptions;
 
 public class Settings extends BaseSettings {
@@ -478,4 +479,139 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_PROFILE_VIEWS_BUTTON = new BooleanSetting("hide_profile_views_button", FALSE);
     public static final StringSetting PROFILE_SHORTCUT_CATALOG = new StringSetting("profile_shortcut_catalog", "");
     public static final BooleanSetting SHOW_ENGAGEMENT_RATE = new BooleanSetting("show_engagement_rate", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting ALLOW_SCREEN_CAPTURE = new BooleanSetting("allow_screen_capture", FALSE, true);
+    public static final StringSetting BLOCKED_SOUND_IDS = new StringSetting("blocked_sound_ids", "");
+    public static final StringSetting BLOCKED_SOUND_NAMES = new StringSetting("blocked_sound_names", "");
+    public static final StringSetting BOTTOM_TAB_NAME_FRIENDS = new StringSetting("bottom_tab_name_friends", "");
+    public static final StringSetting BOTTOM_TAB_NAME_HOME = new StringSetting("bottom_tab_name_home", "");
+    public static final StringSetting BOTTOM_TAB_NAME_INBOX = new StringSetting("bottom_tab_name_inbox", "");
+    public static final StringSetting BOTTOM_TAB_NAME_PROFILE = new StringSetting("bottom_tab_name_profile", "");
+    public static final StringSetting BOTTOM_TAB_NAME_SHOP = new StringSetting("bottom_tab_name_shop", "");
+    /** Folds the Likes list's rows into one row per liked comment or video. Read per loaded page. */
+    public static final BooleanSetting BUNDLE_ACTIVITY_LIKES = new BooleanSetting("bundle_activity_likes", FALSE);
+    /** Each commenter's name in a color of its own, the same for that account every time. Read on each bind. */
+    public static final BooleanSetting COLOR_COMMENTER_NAMES = new BooleanSetting("color_commenter_names", FALSE);
+    public static final BooleanSetting CONFIRM_COMMENT_LIKE = new BooleanSetting("confirm_comment_like", FALSE);
+    public static final BooleanSetting CONFIRM_FOLLOW = new BooleanSetting("confirm_follow", FALSE);
+    public static final BooleanSetting CONFIRM_LIKE = new BooleanSetting("confirm_like", FALSE);
+    public static final BooleanSetting CONFIRM_QUICK_REPOST = new BooleanSetting("confirm_quick_repost", FALSE);
+    public static final BooleanSetting CONFIRM_STORY_LIKE = new BooleanSetting("confirm_story_like", FALSE);
+    /**
+     * Mute feed videos. Whether the feed is muted right now is the phone's state, like the volume,
+     * so a backup doesn't carry it; paused, Hushfeed plays the feed with sound as TikTok would.
+     */
+    public static final BooleanSetting FEED_MUTED = new BooleanSetting("feed_muted", FALSE, false, false);
+    public static final BooleanSetting FEED_MUTE_BUTTON = new BooleanSetting("feed_mute_button", FALSE);
+    /** TikTok's audio focus waits for a video to play, so opening the app or a chat leaves other apps' music alone (#283). */
+    public static final BooleanSetting FOCUS_WAITS_FOR_VIDEO = new BooleanSetting("focus_waits_for_video", FALSE);
+    /** The names under the bottom tab icons, and a name of the user's own for each; empty keeps TikTok's. Read before each frame. */
+    public static final BooleanSetting HIDE_BOTTOM_TAB_LABELS = new BooleanSetting("hide_bottom_tab_labels", FALSE);
+    public static final BooleanSetting HIDE_SEEN_VIDEOS = new BooleanSetting("hide_seen_videos", FALSE, true);
+    /** Holding TikTok's own save button in the right column downloads the video (#433). */
+    public static final BooleanSetting HOLD_SAVE_TO_DOWNLOAD = new BooleanSetting("hold_save_to_download", FALSE);
+    public static final StringSetting LONG_PRESS_ACTION = new StringSetting("long_press_action", "default");
+    /** Keeps the small long-press share sheet everywhere, For You included; wins over the two full-menu switches (#334). */
+    public static final BooleanSetting LONG_PRESS_COMPACT_MENU =
+            new BooleanSetting("long_press_compact_menu", FALSE, new Setting.Availability() {
+                @Override
+                public boolean isAvailable() {
+                    return !GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue());
+                }
+            });
+    /** The same For You menu for a long press on a video opened from search results (#120). */
+    public static final BooleanSetting LONG_PRESS_FULL_MENU_IN_SEARCH =
+            new BooleanSetting("long_press_full_menu_in_search", FALSE, new Setting.Availability() {
+                @Override
+                public boolean isAvailable() {
+                    return !GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue());
+                }
+            });
+    /** A long press on a video from someone's profile opens For You's full menu (#120). */
+    public static final BooleanSetting LONG_PRESS_FULL_MENU_ON_PROFILES =
+            new BooleanSetting("long_press_full_menu_on_profiles", FALSE, new Setting.Availability() {
+                // Only a long press left to TikTok opens its menu at all.
+                @Override
+                public boolean isAvailable() {
+                    return !GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue());
+                }
+            });
+    private static final Setting.Availability RAIL_HOLD_POSSIBLE = new Setting.Availability() {
+        @Override
+        public boolean isAvailable() {
+            return !GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue())
+                    && !(EDGE_SEEK.savedValue() && EDGE_SEEK_SECONDS.savedValue() > 0);
+        }
+    };
+    /** A long press on Comment plays at the hold speed instead of opening the emoji row. */
+    public static final BooleanSetting RAIL_HOLD_COMMENT =
+            new BooleanSetting("rail_hold_comment", FALSE, RAIL_HOLD_POSSIBLE);
+    /** A long press on Favorites plays at the hold speed instead of offering a new collection. */
+    public static final BooleanSetting RAIL_HOLD_FAVORITES =
+            new BooleanSetting("rail_hold_favorites", FALSE, RAIL_HOLD_POSSIBLE);
+    /** A long press on Share plays at the hold speed instead of opening the quick share row. */
+    public static final BooleanSetting RAIL_HOLD_SHARE =
+            new BooleanSetting("rail_hold_share", FALSE, RAIL_HOLD_POSSIBLE);
+    /**
+     * How much of a video, in percent, has to play before it counts as seen. Zero keeps the
+     * original rule (a tenth of the video, one to five seconds). 90 is the top because the
+     * last progress report before a loop can land anywhere in the final second.
+     */
+    public static final IntegerSetting SEEN_VIDEO_MARK_PERCENT =
+            new IntegerSetting("seen_video_mark_percent", 0); // shortcut: Hushfeed clamps this to 0..90 (withRange); czyeru's IntegerSetting can't
+    public static final IntegerSetting SEEN_VIDEO_RETENTION_DAYS =
+            new IntegerSetting("seen_video_retention_days", 30); // shortcut: Hushfeed clamps this to 0..3650 (withRange); czyeru's IntegerSetting can't
+    /**
+     * A commenter's @username in place of their display name, and in a reply's label once the
+     * person it answers has been drawn. Read on each comment bind, so no restart.
+     */
+    public static final BooleanSetting SHOW_COMMENTER_HANDLE = new BooleanSetting("show_commenter_handle", FALSE);
+    /** Block sound under Save on a sound's own page. On, since the patch itself is the opt-in. */
+    public static final BooleanSetting SOUND_PAGE_BLOCK_BUTTON =
+            new BooleanSetting("sound_page_block_button", TRUE);
+    /** Whether the split page's lower list was closed with its button; kept until it's brought back. */
+    public static final BooleanSetting SPLIT_ACTIVITY_BOTTOM_HIDDEN = new BooleanSetting("split_activity_bottom_hidden", FALSE);
+    /** Whether the split page shows likes above comments; flipped with its swap button. */
+    public static final BooleanSetting SPLIT_ACTIVITY_LIKES_FIRST = new BooleanSetting("split_activity_likes_first", FALSE);
+    /** Shows the Activity page as comments on top and likes below. Read when the page opens. */
+    public static final BooleanSetting SPLIT_ACTIVITY_LIST = new BooleanSetting("split_activity_list", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * How far a Seek back / forward double tap jumps (#555). It means something only while a double
+     * tap in use is set to it: the plain choice, or a corner's with Double tap by corner on.
+     */
+    public static final IntegerSetting DOUBLE_TAP_SEEK_SECONDS = new IntegerSetting("double_tap_seek_seconds", 10,
+            false, new Setting.Availability() {
+                @Override
+                public boolean isAvailable() {
+                    if (!DOUBLE_TAP_SPLIT_ZONES.savedValue()) {
+                        return GestureActions.SEEK.equals(DOUBLE_TAP_ACTION.savedValue());
+                    }
+                    return GestureActions.SEEK.equals(DOUBLE_TAP_TOP_LEFT_ACTION.savedValue())
+                            || GestureActions.SEEK.equals(DOUBLE_TAP_TOP_RIGHT_ACTION.savedValue())
+                            || GestureActions.SEEK.equals(DOUBLE_TAP_BOTTOM_LEFT_ACTION.savedValue())
+                            || GestureActions.SEEK.equals(DOUBLE_TAP_BOTTOM_RIGHT_ACTION.savedValue());
+                }
+            }); // shortcut: Hushfeed clamps this to 1..60 (withRange); czyeru's IntegerSetting can't
+    public static final BooleanSetting EDGE_SEEK = new BooleanSetting("edge_seek", FALSE);
+    public static final IntegerSetting EDGE_SEEK_SECONDS =
+            new IntegerSetting("edge_seek_seconds", 5, false, Setting.parent(EDGE_SEEK)); // shortcut: Hushfeed clamps this to 0..60 (withRange); czyeru's IntegerSetting can't
+    /** A list of the videos watched, with who posted them and their captions, on the phone (#172). */
+    public static final BooleanSetting LOCAL_WATCH_HISTORY = new BooleanSetting("local_watch_history", FALSE);
+    /**
+     * The Long press choice runs only on the left and right thirds of the video, so a press in the
+     * middle still opens TikTok's own menu (#136). It means something only while the choice is one
+     * Hushfeed takes.
+     */
+    public static final BooleanSetting LONG_PRESS_SIDES_ONLY =
+            new BooleanSetting("long_press_sides_only", FALSE, new Setting.Availability() {
+                @Override
+                public boolean isAvailable() {
+                    return GestureActions.takesLongPress(LONG_PRESS_ACTION.savedValue());
+                }
+            });
+    /** What a left swipe on a feed video does: TikTok's creator profile, nothing, or the comments. */
+    public static final StringSetting SWIPE_LEFT_ACTION = new StringSetting("swipe_left_action", "default");
 }
