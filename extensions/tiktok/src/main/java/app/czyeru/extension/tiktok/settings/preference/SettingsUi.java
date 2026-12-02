@@ -722,4 +722,78 @@ public final class SettingsUi {
             }
         }
     }
+
+    // Merged from Hushfeed at b05529fe9.
+    public static final float TEXT_BODY = 15;
+
+    public static final float TEXT_HEADLINE = 20;
+
+    // Merged from Hushfeed at b05529fe9.
+    /**
+     * The corner radii this bundle draws with. Every rounded surface picks one of these rather
+     * than a number of its own, so a card, a field and a chip on the same screen agree.
+     *
+     * <p>They were not agreeing. The Lab's view tabs were 5, which is not a step at all, and the
+     * feed controls, the budget cue and the hold's release control were 24, a full circle and 12
+     * while sitting on the same video.
+     */
+    /**
+     * The type scale, in sp. Settings section labels use TEXT_CAPTION and row titles use
+     * TEXT_TITLE, with compact descriptions at TEXT_LABEL.
+     */
+    public static final float TEXT_CAPTION = 12;
+
+    /**
+     * Marks a title in a hand-built dialog as a heading for accessibility services, and puts it
+     * in the moving cyan and red every Hushfeed title wears.
+     */
+    public static void markDialogHeading(TextView title) {
+        markHeading(title);
+        ShimmerTitle.wear(title);
+    }
+
+    public static void styleCheckBoxRow(CompoundButton button) {
+        styleCheckBox(button);
+        button.setTextColor(enabledTextColors(textPrimary()));
+        button.setTextSize(TEXT_TITLE);
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    public static final float TEXT_TITLE = 16;
+
+    /** Text that repaints itself when its control is enabled or disabled. */
+    public static ColorStateList enabledTextColors(@ColorInt int enabledColor) {
+        return new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{}
+                },
+                new int[]{textDisabled(), enabledColor}
+        );
+    }
+
+    /**
+     * Marks an app-owned page, section, recovery or dialog title as a heading for accessibility
+     * services on every supported API level. Body rows stay ordinary controls.
+     */
+    public static void markHeading(TextView title) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            title.setAccessibilityHeading(true);
+            return;
+        }
+        // Before API 28, accessibility services recognize the heading bit carried by a
+        // CollectionItemInfo. These titles are views this app creates, or the host's plain preference
+        // title, and none carries a delegate to preserve; the delegate only adds the heading bit.
+        title.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(
+                    View host,
+                    AccessibilityNodeInfo info
+            ) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(
+                        0, 1, 0, 1, true));
+            }
+        });
+    }
 }

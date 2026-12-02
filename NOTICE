@@ -52,6 +52,7 @@ all saved stickers, Hide search suggestions, Smaller text sizes, Block sound on 
 Confirm feed interactions, Mute feed videos, Long-press controls, Swipe-left controls, Hide
 already seen videos, Hide the risk control CAPTCHA, Keep recent stickers, Comment send fix, Show
 commenter handle and region, Group likes per comment, Split activity list, Advanced downloads,
-Subtitle tools and Create stickers, with the code they need. Hushfeed also builds on
+Subtitle tools, Create stickers, App lock, Account cleanup, Look like the store app, Network proxy,
+UI scale and Feed text sizes, with the code they need. Hushfeed also builds on
 icysymmetra/tiktok-patches-for-morphe and is GPL-3.0. Its copyright headers are kept in the
 ported files.

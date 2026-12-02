@@ -7,6 +7,11 @@ package app.czyeru.extension.tiktok.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import app.czyeru.extension.tiktok.settings.preference.NumberInputPreference;
+import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
+import app.czyeru.extension.tiktok.settings.L10n;
+import app.czyeru.extension.tiktok.feed.FeedTextSize;
+import app.czyeru.extension.tiktok.font.UiScale;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
@@ -26,7 +31,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.hideFeedSaveButtonEnabled
                 || SettingsStatus.hideFeedLiveButtonEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
-                || SettingsStatus.alwaysShowPublishDateEnabled;
+                || SettingsStatus.alwaysShowPublishDateEnabled
+                || SettingsStatus.feedTextSizeEnabled
+                || SettingsStatus.uiScaleEnabled;
     }
 
     @Override
@@ -99,6 +106,32 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Always show the publish date in video author information. Requires restart.",
                     Settings.ALWAYS_SHOW_PUBLISH_DATE
             ));
+        }
+        if (SettingsStatus.feedTextSizeEnabled || SettingsStatus.uiScaleEnabled) {
+            addPreference(group(context, "Text and interface size"));
+        }
+        if (SettingsStatus.feedTextSizeEnabled) {
+            addPreference(new NumberInputPreference(context, "Description text size",
+                    L10n.f(context, "Use 0 for TikTok's size, or %1$d to %2$d. Sizes the description below the author's name and keeps Android's font scaling.",
+                            FeedTextSize.MIN_TEXT_SIZE, FeedTextSize.MAX_TEXT_SIZE),
+                    Settings.FEED_DESCRIPTION_TEXT_SIZE, 0, FeedTextSize.MAX_TEXT_SIZE));
+            addPreference(new NumberInputPreference(context, "Author text size",
+                    L10n.f(context, "Use 0 for TikTok's size, or %1$d to %2$d. Sizes the author's name and the post date next to it, and keeps Android's font scaling.",
+                            FeedTextSize.MIN_TEXT_SIZE, FeedTextSize.MAX_TEXT_SIZE),
+                    Settings.FEED_AUTHOR_TEXT_SIZE, 0, FeedTextSize.MAX_TEXT_SIZE));
+            addPreference(new ChoicePreference(context, "Video text color", Settings.FEED_TEXT_COLOR,
+                    new String[]{"TikTok's color", "White", "Light gray", "Gray", "Black", "Yellow"},
+                    new String[]{"off", "white", "light_gray", "gray", "black", "yellow"}));
+            addPreference(new ChoicePreference(context, "Backdrop behind video text", Settings.FEED_TEXT_BACKDROP,
+                    new String[]{"None", "Black", "Dark gray", "Gray", "White"},
+                    new String[]{"off", "black", "dark_gray", "gray", "white"}));
+        }
+        if (SettingsStatus.uiScaleEnabled) {
+            addPreference(new NumberInputPreference(context,
+                    "UI size",
+                    "Makes TikTok's whole interface smaller, text and buttons alike, so more fits "
+                            + "on screen. 100 leaves it as it is, 50 is the smallest. Restart TikTok to see the change.",
+                    Settings.UI_SCALE_PERCENT, UiScale.MIN_PERCENT, 100));
         }
     }
 }

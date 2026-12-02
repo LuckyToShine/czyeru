@@ -526,4 +526,30 @@ public class SettingsStatus {
     public static void enablePromoSkip() { promoSkipEnabled = true; }
     public static void enableSubtitleTools() { subtitleToolsEnabled = true; }
     public static void enableStickerCreator() { stickerCreatorEnabled = true; }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean accountCleanupEnabled = false;
+    public static boolean appLockEnabled = false;
+    public static boolean feedTextSizeEnabled = false;
+    public static boolean networkProxyEnabled;
+    /** Account cleanup's grid and Reposts tap hooks went in, so Tap a video to remove it can work (#401). */
+    public static boolean quickRemoveEnabled = false;
+    public static boolean storeIdentityEnabled = false;
+    public static boolean uiScaleEnabled = false;
+
+    public static void enableAccountCleanup() { accountCleanupEnabled = true; }
+    public static void enableAppLock() {
+        appLockEnabled = true;
+    }
+    public static void enableFeedTextSize() {
+        feedTextSizeEnabled = true;
+    }
+    public static void enableNetworkProxy() { networkProxyEnabled = true; }
+    public static void enableQuickRemove() { quickRemoveEnabled = true; }
+    public static void enableStoreIdentity() {
+        storeIdentityEnabled = true;
+    }
+    public static void enableUiScale() {
+        uiScaleEnabled = true;
+    }
 }

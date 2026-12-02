@@ -7,6 +7,13 @@ import app.czyeru.extension.tiktok.privacy.BenchmarkRuns;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
+import app.czyeru.extension.tiktok.settings.preference.AccountCleanupPreference;
+import app.czyeru.extension.tiktok.settings.preference.CommentPickerPreference;
+import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
+import app.czyeru.extension.tiktok.settings.preference.InputTextPreference;
+import app.czyeru.extension.tiktok.privacy.AccountCleanupSources.Kind;
+import app.czyeru.extension.tiktok.privacy.StoreIdentity;
+import app.czyeru.extension.tiktok.network.NetworkProxy;
 
 /**
  * Privacy settings of the patches ported from Hushfeed
@@ -31,7 +38,11 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.browserPrivacyGuardEnabled
                 || SettingsStatus.aiProfilingEnabled
                 || SettingsStatus.resourceGovernorEnabled
-                || SettingsStatus.disableTelemetryEnabled;
+                || SettingsStatus.disableTelemetryEnabled
+                || SettingsStatus.appLockEnabled
+                || SettingsStatus.accountCleanupEnabled
+                || SettingsStatus.storeIdentityEnabled
+                || SettingsStatus.networkProxyEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -52,6 +63,10 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
         if (SettingsStatus.resourceGovernorEnabled && Settings.BLOCK_MOTION_SENSORS.get()) on++;
         if (SettingsStatus.resourceGovernorEnabled && Settings.STOP_BENCHMARK_RUNS.get()) on++;
         if (SettingsStatus.disableTelemetryEnabled && Settings.DISABLE_ANALYTICS.get()) on++;
+        if ((SettingsStatus.appLockEnabled) && Settings.APP_LOCK.get()) on++;
+        if ((SettingsStatus.accountCleanupEnabled) && Settings.TAP_TO_REMOVE.get()) on++;
+        if ((SettingsStatus.storeIdentityEnabled) && Settings.STORE_IDENTITY.get()) on++;
+        if ((SettingsStatus.networkProxyEnabled) && Settings.NETWORK_PROXY.get()) on++;
         return on;
     }
 
@@ -199,6 +214,86 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                             + "downloads to check its own requests still come through.",
                     Settings.DISABLE_ANALYTICS
             ));
+        }
+        if (SettingsStatus.appLockEnabled || SettingsStatus.accountCleanupEnabled || SettingsStatus.storeIdentityEnabled || SettingsStatus.networkProxyEnabled) {
+            addPreference(group(context, "Lock, cleanup and network"));
+        }
+
+        if (SettingsStatus.appLockEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Lock TikTok",
+                    "Ask for the unlock your phone uses, like a fingerprint or a PIN, when TikTok "
+                            + "starts and when you come back to it. A link you open from another app "
+                            + "still goes to its video once you unlock. While this is on, TikTok's "
+                            + "preview in recent apps stays blank. Needs a screen lock on the phone.",
+                    Settings.APP_LOCK
+            ));
+            addPreference(new ChoicePreference(context, "Lock again after", Settings.APP_LOCK_TIMEOUT,
+                    new String[]{"Right away", "After 1 minute", "After 5 minutes", "After 15 minutes"},
+                    new String[]{"0", "1", "5", "15"}));
+        }
+        if (SettingsStatus.accountCleanupEnabled) {
+            // Actions, not switches: each tap counts down with Cancel, then runs.
+            addPreference(new AccountCleanupPreference(context, Kind.REPOSTS));
+            addPreference(new AccountCleanupPreference(context, Kind.LIKES));
+            addPreference(new AccountCleanupPreference(context, Kind.FAVORITES));
+            if (SettingsStatus.quickRemoveEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Tap a video to remove it",
+                        "In your own Liked videos, Favorites and Reposts, a tap takes the video off "
+                                + "that list instead of opening it.",
+                        Settings.TAP_TO_REMOVE
+                ));
+            }
+            addPreference(new AccountCleanupPreference(context, Kind.COMMENTS));
+            addPreference(new CommentPickerPreference(context));
+            addPreference(new AccountCleanupPreference(context, Kind.NOT_FOLLOWING_BACK));
+        }
+        if (SettingsStatus.storeIdentityEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Pass TikTok's install checks",
+                    "TikTok checks how it was signed and installed. This answers those checks "
+                            + "the way the Play Store version would. Try it if follows or likes "
+                            + "undo themselves after a refresh. It may not help, since TikTok "
+                            + "has other checks.",
+                    Settings.STORE_IDENTITY
+            ));
+            addPreference(new ChoicePreference(context, "Store TikTok thinks it came from",
+                    Settings.STORE_IDENTITY_INSTALLER,
+                    new String[]{"Play Store", "Galaxy Store", "AppGallery", "Amazon Appstore"},
+                    StoreIdentity.installers()));
+        }
+        if (SettingsStatus.networkProxyEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Send TikTok through a proxy",
+                    "Sends TikTok's feed, search, comments and other app traffic through the proxy "
+                            + "below. Videos and LIVE streams still connect directly. Saves and "
+                            + "short-link lookups also connect directly, after their own "
+                            + "address checks. Other apps aren't affected.",
+                    Settings.NETWORK_PROXY
+            ));
+            addPreference(new ChoicePreference(context, "Proxy type", Settings.NETWORK_PROXY_TYPE,
+                    new String[]{"HTTP", "SOCKS5"},
+                    new String[]{NetworkProxy.TYPE_HTTP, NetworkProxy.TYPE_SOCKS5}));
+            addPreference(new InputTextPreference(context,
+                    "Proxy host", "The proxy's address, like 192.168.1.20 or proxy.example.com. An invalid one is ignored.",
+                    Settings.NETWORK_PROXY_HOST));
+            addPreference(new InputTextPreference(context,
+                    "Proxy port", "The port the proxy listens on, like 8080 or 1080.",
+                    Settings.NETWORK_PROXY_PORT));
+            addPreference(new InputTextPreference(context,
+                    "Proxy user name",
+                    "Optional. Leave empty for a proxy without a password. TikTok signs in through a "
+                            + "small relay on this phone, which other apps here could reach while "
+                            + "TikTok is open.",
+                    Settings.NETWORK_PROXY_USER));
+            addPreference(new InputTextPreference(context,
+                    "Proxy password", "Optional, used with the user name. It isn't shown, logged or put in a backup.",
+                    Settings.NETWORK_PROXY_PASSWORD).withSecret());
         }
     }
 }

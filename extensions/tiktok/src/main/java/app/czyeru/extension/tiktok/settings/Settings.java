@@ -757,4 +757,38 @@ public class Settings extends BaseSettings {
     // Ported from Hushfeed at b05529fe9.
     /** Download lists the video's renditions and saves the one picked, for that save alone. */
     public static final BooleanSetting DOWNLOAD_ASK_QUALITY = new BooleanSetting("download_ask_quality", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting APP_LOCK = new BooleanSetting("app_lock", FALSE);
+    public static final StringSetting APP_LOCK_TIMEOUT =
+            new StringSetting("app_lock_timeout", "0", false, Setting.parent(APP_LOCK));
+    public static final IntegerSetting FEED_AUTHOR_TEXT_SIZE =
+            new IntegerSetting("feed_author_text_size", 0); // shortcut: Hushfeed clamps this to 0..48 (withRange); czyeru's IntegerSetting can't
+    /** Native description and creator name, independently of spoken subtitles. Zero keeps TikTok's size. */
+    public static final IntegerSetting FEED_DESCRIPTION_TEXT_SIZE =
+            new IntegerSetting("feed_description_text_size", 0); // shortcut: Hushfeed clamps this to 0..48 (withRange); czyeru's IntegerSetting can't
+    public static final BooleanSetting NETWORK_PROXY = new BooleanSetting("network_proxy", FALSE, true);
+    public static final StringSetting NETWORK_PROXY_HOST = new StringSetting(
+            "network_proxy_host", "", true, Setting.parent(NETWORK_PROXY));
+    public static final StringSetting NETWORK_PROXY_PASSWORD = new StringSetting(
+            "network_proxy_password", "", true, false, null, Setting.parent(NETWORK_PROXY));
+    public static final StringSetting NETWORK_PROXY_PORT = new StringSetting(
+            "network_proxy_port", "", true, Setting.parent(NETWORK_PROXY));
+    public static final StringSetting NETWORK_PROXY_TYPE = new StringSetting(
+            "network_proxy_type", "http", true, Setting.parent(NETWORK_PROXY));
+    public static final StringSetting NETWORK_PROXY_USER = new StringSetting(
+            "network_proxy_user", "", true, false, null, Setting.parent(NETWORK_PROXY));
+    public static final BooleanSetting STORE_IDENTITY = new BooleanSetting("store_identity", TRUE, true);
+    public static final StringSetting STORE_IDENTITY_INSTALLER =
+            new StringSetting("store_identity_installer", "com.android.vending", true);
+    public static final BooleanSetting TAP_TO_REMOVE = new BooleanSetting("tap_to_remove", FALSE);
+    /** TikTok's whole interface in percent of its own size (#477). 100 leaves it alone. */
+    public static final IntegerSetting UI_SCALE_PERCENT =
+            new IntegerSetting("ui_scale_percent", 100, true); // shortcut: Hushfeed clamps this to 50..100 (withRange); czyeru's IntegerSetting can't
+
+    // Ported from Hushfeed at b05529fe9.
+    /** The band behind that same text: off, or one of the colors in FeedTextStyle. */
+    public static final StringSetting FEED_TEXT_BACKDROP = new StringSetting("feed_text_backdrop", "off");
+    /** The description, creator name and post date: off, or one of the colors in FeedTextStyle. */
+    public static final StringSetting FEED_TEXT_COLOR = new StringSetting("feed_text_color", "off");
 }
