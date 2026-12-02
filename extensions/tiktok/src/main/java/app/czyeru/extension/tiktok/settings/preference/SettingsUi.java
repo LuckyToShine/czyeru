@@ -832,4 +832,128 @@ public final class SettingsUi {
      * a control that goes away while busy takes its entry with it; main thread only.
      */
     private static final java.util.Map<View, CharSequence> DESCRIPTION_BEFORE_BUSY = new java.util.WeakHashMap<>();
+
+    // Merged from Hushfeed at b05529fe9.
+    public static final int RADIUS_CONTROL = 6;
+
+    /** The same red, dark enough to read as text on a white surface (5.39:1 rather than 3.68:1). */
+    public static @ColorInt int overlayAccentOn(boolean darkSurface) {
+        return darkSurface ? OVERLAY_ACCENT : LIGHT_ACCENT;
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /**
+     * Pressing the keyboard's Done key clicks the positive button so the dialog's own
+     * validation runs, rather than just hiding the keyboard and waiting for a tap.
+     */
+    public static void submitOnDone(EditText field, Dialog dialog) {
+        field.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        field.setOnEditorActionListener((view, actionId, event) -> {
+            boolean done = actionId == EditorInfo.IME_ACTION_DONE
+                    || (actionId == EditorInfo.IME_NULL && event != null
+                        && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                        && event.getAction() == android.view.KeyEvent.ACTION_DOWN);
+            if (!done) return false;
+            if (!(dialog instanceof AlertDialog)) return false;
+            Button save = ((AlertDialog) dialog).getButton(AlertDialog.BUTTON_POSITIVE);
+            if (save != null) save.performClick();
+            return true;
+        });
+    }
+
+    /**
+     * Puts a refused value's reason directly under its field and moves focus back to the field.
+     *
+     * <p>The platform error popup inherits TikTok's theme, can cover the value it is explaining,
+     * and disappears on its own schedule. This message is part of the form instead. Its assertive
+     * live region speaks the failure once, and the first edit clears stale text without waiting
+     * for another Save press.
+     */
+    public static void reportFieldError(EditText field, String problem) {
+        if (field == null) return;
+        TextView error = ensureFieldError(field);
+        field.setError(null);
+        if (error == null) {
+            // A field not attached to a form cannot carry an inline sibling. Keep the refusal
+            // visible rather than losing it, while every shipped dialog takes the inline path.
+            field.setError(problem);
+            field.announceForAccessibility(problem);
+        } else {
+            // Suppress the live-region event while changing the node, then send one explicit
+            // announcement. Otherwise some Android builds say the same error once for the text
+            // change and once for announceForAccessibility, while others say neither because the
+            // view was GONE when the text changed.
+            error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_NONE);
+            error.setVisibility(View.VISIBLE);
+            error.setText(problem == null ? "" : problem);
+            error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+            if (!TextUtils.isEmpty(problem)) error.announceForAccessibility(problem);
+        }
+        field.requestFocus();
+    }
+
+    /** Clears both the inline form message and the platform fallback, if either is present. */
+    public static void clearFieldError(EditText field) {
+        if (field == null) return;
+        field.setError(null);
+        Object tagged = field.getTag(FIELD_ERROR_TAG);
+        if (!(tagged instanceof TextView)) return;
+        TextView error = (TextView) tagged;
+        error.setVisibility(View.GONE);
+        error.setText("");
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    private static final int FIELD_ERROR_TAG = 0x7f0f4846;
+
+    private static TextView ensureFieldError(EditText field) {
+        Object tagged = field.getTag(FIELD_ERROR_TAG);
+        if (tagged instanceof TextView) return (TextView) tagged;
+        if (!(field.getParent() instanceof ViewGroup)) return null;
+
+        ViewGroup parent = (ViewGroup) field.getParent();
+        int fieldIndex = parent.indexOfChild(field);
+        if (fieldIndex < 0) return null;
+        TextView error = text(field.getContext(), "", 13, error(), Typeface.NORMAL);
+        error.setTag("hushfeed_field_error");
+        error.setVisibility(View.GONE);
+        error.setPaddingRelative(0, dp(field.getContext(), 4), 0, 0);
+        error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+        error.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        ViewGroup.LayoutParams params;
+        if (parent instanceof android.widget.LinearLayout) {
+            params = new android.widget.LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        } else {
+            params = new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        parent.addView(error, fieldIndex + 1, params);
+        field.setTag(FIELD_ERROR_TAG, error);
+        field.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(
+                    CharSequence value, int start, int count, int after) {
+            }
+
+            @Override public void onTextChanged(
+                    CharSequence value, int start, int before, int count) {
+            }
+
+            @Override public void afterTextChanged(android.text.Editable value) {
+                clearFieldError(field);
+            }
+        });
+        return error;
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** Field and action failure text, measured to at least 4.5:1 on the current surface. */
+    public static @ColorInt int error() {
+        return isDarkMode() ? DARK_ERROR : LIGHT_ERROR;
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    public static final @ColorInt int DARK_ERROR = Color.rgb(255, 138, 147);
+
+    public static final @ColorInt int LIGHT_ERROR = Color.rgb(180, 35, 61);
 }

@@ -1335,4 +1335,166 @@ public class Settings extends BaseSettings {
             "keep_profile_suggested_accounts", FALSE, false, Setting.parent(HIDE_INBOX_SUGGESTED_ACCOUNTS));
     /** The time played and the video's length at the end of the progress bar (#90). */
     public static final BooleanSetting SEEKBAR_TIME = new BooleanSetting("seekbar_time", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * Dispatches one message per selected chat a day at {@link #AUTO_STREAK_MINUTE},
+     * so a streak with them keeps going on a day nobody opens the app. Off by default. See
+     * AutoStreak.
+     */
+    public static final BooleanSetting AUTO_STREAK = new BooleanSetting("auto_streak", FALSE);
+    /**
+     * Sends at a different time each day, between {@link #AUTO_STREAK_MINUTE} and
+     * {@link #AUTO_STREAK_LATEST_MINUTE} (#507). Off by default.
+     */
+    public static final BooleanSetting AUTO_STREAK_RANDOM = new BooleanSetting(
+            "auto_streak_random", FALSE, false, Setting.parent(AUTO_STREAK));
+    /**
+     * The end of the random window, in minutes after midnight, on the same day as its start.
+     * Its row names the switch to turn on the way the store region row does: Random time each
+     * day while that's off, and Keep a streak going once it's on.
+     */
+    public static final IntegerSetting AUTO_STREAK_LATEST_MINUTE = new IntegerSetting(
+            "auto_streak_latest_minute", 20 * 60, false,
+            new Setting.Availability() {
+                @Override public boolean isAvailable() {
+                    return AUTO_STREAK.savedValue() && AUTO_STREAK_RANDOM.savedValue();
+                }
+
+                @Override public java.util.List<Setting<?>> getParentSettings() {
+                    return java.util.Collections.singletonList(
+                            AUTO_STREAK_RANDOM.savedValue() ? AUTO_STREAK : AUTO_STREAK_RANDOM);
+                }
+            }); // shortcut: Hushfeed clamps this to 0..1439 (withRange); czyeru's IntegerSetting can't
+    public static final StringSetting AUTO_STREAK_MESSAGE = new StringSetting(
+            "auto_streak_message", "🔥", false, Setting.parent(AUTO_STREAK));
+    /** The time of day to send, in minutes after midnight. Noon leaves room for retries. */
+    public static final IntegerSetting AUTO_STREAK_MINUTE = new IntegerSetting(
+            "auto_streak_minute", 12 * 60, false, Setting.parent(AUTO_STREAK)); // shortcut: Hushfeed clamps this to 0..1439 (withRange); czyeru's IntegerSetting can't
+    /** Handles or profile links, separated by commas or lines. */
+    public static final StringSetting AUTO_STREAK_RECIPIENT =
+            new StringSetting("auto_streak_recipient", "", false, Setting.parent(AUTO_STREAK));
+    /**
+     * Per-account recipient dispatch reservations and retries. Kept out
+     * of backups: it describes one phone's sends, and a restore that carried it could stop
+     * today's message on another phone or send a second one.
+     */
+    public static final StringSetting AUTO_STREAK_STATE =
+            new StringSetting("auto_streak_state", "", false, false);
+    /** Chat screen clutter. Each is off by default and read live when a chat opens. */
+    public static final BooleanSetting HIDE_CHAT_CALL_BUTTONS =
+            new BooleanSetting("hide_chat_call_buttons", FALSE);
+    public static final BooleanSetting HIDE_FOLLOWER_NOTIFICATIONS =
+            new BooleanSetting("hide_follower_notifications", FALSE);
+    public static final BooleanSetting HIDE_INBOX_ACTIVITY = new BooleanSetting("hide_inbox_activity", FALSE);
+    public static final BooleanSetting HIDE_INBOX_ACTIVITY_STATUS =
+            new BooleanSetting("hide_inbox_activity_status", FALSE);
+    public static final BooleanSetting HIDE_INBOX_ADD_PEOPLE = new BooleanSetting("hide_inbox_add_people", FALSE);
+    public static final BooleanSetting HIDE_INBOX_ARCHIVE = new BooleanSetting("hide_inbox_archive", FALSE);
+    public static final BooleanSetting HIDE_INBOX_BULLETIN_BOARDS =
+            new BooleanSetting("hide_inbox_bulletin_boards", FALSE);
+    public static final BooleanSetting HIDE_INBOX_CONVERSATIONS =
+            new BooleanSetting("hide_inbox_conversations", FALSE);
+    public static final StringSetting HIDE_INBOX_CUSTOM_TITLES =
+            new StringSetting("hide_inbox_custom_titles", "");
+    public static final BooleanSetting HIDE_INBOX_MESSAGE_REQUESTS =
+            new BooleanSetting("hide_inbox_message_requests", FALSE);
+    public static final BooleanSetting HIDE_INBOX_NEW_FOLLOWERS = new BooleanSetting("hide_inbox_new_followers", FALSE);
+    /** The On this day memory at the front of the Inbox's stories tray (#358). */
+    public static final BooleanSetting HIDE_INBOX_ON_THIS_DAY =
+            new BooleanSetting("hide_inbox_on_this_day", FALSE);
+    public static final BooleanSetting HIDE_INBOX_SEARCH = new BooleanSetting("hide_inbox_search", FALSE);
+    public static final BooleanSetting HIDE_INBOX_SHOP = new BooleanSetting("hide_inbox_shop", FALSE);
+    public static final BooleanSetting HIDE_INBOX_STORIES = new BooleanSetting("hide_inbox_stories", FALSE);
+    /** LIVEs in the Inbox's stories tray from accounts the viewer doesn't follow (#449). */
+    public static final BooleanSetting HIDE_INBOX_SUGGESTED_LIVES =
+            new BooleanSetting("hide_inbox_suggested_lives", FALSE);
+    /** Stories in the Inbox's tray from accounts the viewer doesn't follow (#462). */
+    public static final BooleanSetting HIDE_INBOX_SUGGESTED_STORIES =
+            new BooleanSetting("hide_inbox_suggested_stories", FALSE);
+    public static final BooleanSetting HIDE_INBOX_TAKO = new BooleanSetting("hide_inbox_tako", FALSE);
+    /** The Widget circle at the end of the Inbox's stories tray (#449). */
+    public static final BooleanSetting HIDE_INBOX_WIDGET_GUIDE =
+            new BooleanSetting("hide_inbox_widget_guide", FALSE);
+    public static final BooleanSetting HIDE_MESSAGE_STREAKS =
+            new BooleanSetting("hide_message_streaks", FALSE);
+    /** Streak pop-ups, the in-app streak alert and the streak message TikTok drops into a chat. */
+    public static final BooleanSetting HIDE_STREAK_POPUPS =
+            new BooleanSetting("hide_streak_popups", FALSE);
+    /**
+     * #558: the kinds of notification kept out of the Inbox, as NoticeKinds keys separated by
+     * commas. Read at each row bind and Activity page load. See InboxKinds.
+     */
+    public static final StringSetting INBOX_HIDDEN_KINDS = new StringSetting("inbox_hidden_kinds", "");
+    public static final BooleanSetting INBOX_LOADED_SEARCH = new BooleanSetting("inbox_loaded_search", FALSE);
+    /**
+     * Keeps a chat you scrolled up in where it is when TikTok would move it to the newest message
+     * on its own, like coming back from a video or sending a reply. Read on each change to the
+     * chat's list. See KeepChatPlace.
+     */
+    public static final BooleanSetting KEEP_CHAT_PLACE =
+            new BooleanSetting("keep_chat_place", FALSE);
+    /**
+     * Leaves a message in the chat when the other person unsends it. Messages you unsend
+     * yourself are still removed. Off by default. See KeepUnsent.
+     */
+    public static final BooleanSetting KEEP_UNSENT_MESSAGES =
+            new BooleanSetting("keep_unsent_messages", FALSE);
+    public static final BooleanSetting LIMIT_BACKGROUND_TRAFFIC =
+            new BooleanSetting("limit_background_traffic", FALSE, true);
+    /** Adds "unsent" after the text of a message Keep unsent messages kept. On by default. See KeepUnsent. */
+    public static final BooleanSetting MARK_KEPT_UNSENT_MESSAGES =
+            new BooleanSetting("mark_kept_unsent_messages", TRUE);
+    /**
+     * Lifts the app's cap on pinned chats in the Inbox, 5 unless TikTok's server says otherwise.
+     * TikTok reads the cap once per launch. See PinMoreChats.
+     */
+    public static final BooleanSetting PIN_MORE_CHATS =
+            new BooleanSetting("pin_more_chats", FALSE, true);
+    /**
+     * TikTok's Main, Requests, Unread and Starred tabs above the chat list, which it otherwise
+     * gives only creator and business accounts. Read when the Inbox is built. See InboxFilterTabs.
+     */
+    public static final BooleanSetting SHOW_INBOX_FILTERS =
+            new BooleanSetting("show_inbox_filters", FALSE, true);
+    /** The time under each message in a chat, read at each row bind. See MessageTimes. */
+    public static final BooleanSetting SHOW_MESSAGE_TIMES =
+            new BooleanSetting("show_message_times", FALSE);
+    /** A message's double tap and sideways swipe in a chat, read at each gesture. */
+    public static final BooleanSetting TURN_OFF_CHAT_DOUBLE_TAP =
+            new BooleanSetting("turn_off_chat_double_tap", FALSE);
+    public static final BooleanSetting TURN_OFF_CHAT_SWIPE_REPLY =
+            new BooleanSetting("turn_off_chat_swipe_reply", FALSE);
+    /**
+     * Notification controls' push switch: no push setup at launch, nothing in the drawer but
+     * ongoing notifications, and no wake locks but the kept ones. Push setup is a startup task,
+     * so a change waits for the next launch. See PushShutoff.
+     */
+    public static final BooleanSetting TURN_OFF_PUSH_NOTIFICATIONS =
+            new BooleanSetting("turn_off_push_notifications", FALSE, true);
+
+    // Ported from Hushfeed at b05529fe9.
+    /** The banner at the top of the Inbox that invites you to start a group chat. */
+    public static final BooleanSetting HIDE_INBOX_GROUP_CHAT_BANNER =
+            new BooleanSetting("hide_inbox_group_chat_banner", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting HIDE_CHAT_STICKER_BANNER =
+            new BooleanSetting("hide_chat_sticker_banner", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting HIDE_OWN_PROFILE_RESTRICTION_NOTICE = new BooleanSetting("hide_own_profile_restriction_notice", FALSE, true);
+    public static final BooleanSetting LOCAL_OTHER_PROFILES = new BooleanSetting("local_other_profiles", FALSE);
+    public static final StringSetting LOCAL_OTHER_PROFILE_VALUES =
+            new StringSetting("local_other_profile_values", "", false, false);
+    public static final BooleanSetting LOCAL_PROFILE_COUNTS = new BooleanSetting("local_profile_counts", FALSE, true);
+    public static final StringSetting LOCAL_PROFILE_COUNT_VALUES =
+            new StringSetting("local_profile_count_values", "", true, false);
+    public static final BooleanSetting LOCAL_PROFILE_VERIFIED_BADGE = new BooleanSetting("local_profile_verified_badge", FALSE, true);
+    public static final BooleanSetting PROFILE_BACKGROUND = new BooleanSetting("profile_background", FALSE, true);
+    public static final BooleanSetting SHOW_FOLLOW_STATUS = new BooleanSetting("show_follow_status", TRUE);
+    public static final BooleanSetting SHOW_JOIN_DATE = new BooleanSetting("show_join_date", FALSE);
+    public static final BooleanSetting SHOW_PROFILE_CHANGES = new BooleanSetting("show_profile_changes", FALSE);
+    public static final BooleanSetting SHOW_PROFILE_VIDEO_COUNT = new BooleanSetting("show_profile_video_count", FALSE);
+    public static final BooleanSetting YELLOW_PRIVATE_LISTS = new BooleanSetting("yellow_private_lists", FALSE);
 }

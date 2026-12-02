@@ -17,6 +17,8 @@ import app.czyeru.extension.tiktok.font.UiScale;
 import app.czyeru.extension.tiktok.settings.preference.SwitchListPreference;
 import app.czyeru.extension.tiktok.settings.preference.PopupLabelChecklistPreference;
 import app.czyeru.extension.tiktok.feed.BurnInGuard;
+import app.czyeru.extension.tiktok.settings.preference.LocalProfileCountsPreference;
+import app.czyeru.extension.tiktok.settings.preference.FollowListExportPreference;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
@@ -44,7 +46,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.musicDiscSpinEnabled
                 || SettingsStatus.popupLabelsEnabled
                 || SettingsStatus.storyOverLiveEnabled
-                || SettingsStatus.systemFontEnabled;
+                || SettingsStatus.systemFontEnabled
+                || SettingsStatus.profileBackgroundEnabled
+                || SettingsStatus.followStatusEnabled;
     }
 
     @Override
@@ -585,6 +589,66 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                             + "phone doesn't have yet may show as a box or in pieces.",
                     Settings.SYSTEM_EMOJI
             ));
+        }
+        if (SettingsStatus.profileBackgroundEnabled || SettingsStatus.followStatusEnabled) {
+            addPreference(group(context, "Profiles"));
+        }
+        if (SettingsStatus.profileBackgroundEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Profile background",
+                    "Opens TikTok's own profile background editor in Edit profile, and shows the "
+                            + "backgrounds other profiles have set. TikTok's servers may still refuse "
+                            + "to save one for an account TikTok hasn't offered it to yet.",
+                    Settings.PROFILE_BACKGROUND
+            ));
+        }
+        if (SettingsStatus.followStatusEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show follow status",
+                    "Under the @username on a profile, say whether it follows you or doesn't follow "
+                            + "you back. Follower and following lists mark the accounts you follow "
+                            + "that don't follow you back.",
+                    Settings.SHOW_FOLLOW_STATUS
+            ));
+            addPreference(new TogglePreference(context, "Show when an account was made",
+                    "Under the @username on someone else's profile, show the month and year the "
+                            + "account was made. It's read from the account's ID, so very old "
+                            + "accounts show nothing.",
+                    Settings.SHOW_JOIN_DATE));
+            addPreference(new TogglePreference(context, "Show how many videos a profile has",
+                    "Under the @username on a profile, yours included, show how many videos it "
+                            + "has, as TikTok counts them.",
+                    Settings.SHOW_PROFILE_VIDEO_COUNT));
+            addPreference(new TogglePreference(context, "Show what changed since your last visit",
+                    "Under the @username on a profile, show how its followers, following, likes "
+                            + "and videos changed since you last opened it. The counts are kept on "
+                            + "this phone only.",
+                    Settings.SHOW_PROFILE_CHANGES));
+            addPreference(new TogglePreference(context, "Yellow counts for private lists",
+                    "On a profile that keeps its followers or following list private, that count "
+                            + "shows in yellow, so you can tell it's private before you tap it. Yours too.",
+                    Settings.YELLOW_PRIVATE_LISTS));
+            addPreference(new TogglePreference(context, "Local profile counts",
+                    "Show chosen counts on your own profile on this phone. Other people see the real counts.",
+                    Settings.LOCAL_PROFILE_COUNTS));
+            addPreference(new LocalProfileCountsPreference(context));
+            addPreference(new TogglePreference(context, "Local edits on other profiles",
+                    "Adds an Edit on this phone button under the @username on someone else's profile. "
+                            + "Set their follower, following and likes counts, and pick a profile "
+                            + "picture and a cover for them. A cover shows only where TikTok shows a "
+                            + "picture background. It's all kept on this phone, nothing is sent to "
+                            + "TikTok, and Use TikTok's in the editor puts a profile back.",
+                    Settings.LOCAL_OTHER_PROFILES));
+            addPreference(new TogglePreference(context, "Local verified badge",
+                    "Show a verified badge on your own profile on this phone. Other people see your real status.",
+                    Settings.LOCAL_PROFILE_VERIFIED_BADGE));
+            // Hushfeed's custom badge picture rows need its settings screen's file picker; not ported.
+            addPreference(new TogglePreference(context, "Hide your account warning",
+                    "Hide the restriction notice on your own profile on this phone. TikTok's restrictions and appeals still apply.",
+                    Settings.HIDE_OWN_PROFILE_RESTRICTION_NOTICE));
+            addPreference(new FollowListExportPreference(context));
         }
     }
 }

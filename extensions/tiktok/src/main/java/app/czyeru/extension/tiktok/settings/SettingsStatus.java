@@ -672,4 +672,98 @@ public class SettingsStatus {
     // Ported from Hushfeed at b05529fe9.
     /** Playback speed found the on-screen player's progress report, so a strip can drag the speed. */
     public static boolean liveSpeedEnabled = false;
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean autoStreakEnabled = false;
+    public static boolean chatDeclutterEnabled = false;
+    /** Hide inbox items found the group chat banner's update on this build and hooked it. */
+    public static boolean groupChatBannerEnabled = false;
+    public static boolean hideInboxStoriesEnabled = false;
+    public static boolean inboxFilterEnabled = false;
+    public static boolean inboxFilterTabsEnabled = false;
+    /** Hide inbox items found the stories tray's On this day cell on this build and hooked its bind. */
+    public static boolean inboxOnThisDayEnabled = false;
+    /** Hide inbox items found the stories tray's two LIVE cells on this build and hooked their binds. */
+    public static boolean inboxSuggestedLivesEnabled = false;
+    /** Hide inbox items found the stories tray's story cell on this build and hooked its bind. */
+    public static boolean inboxSuggestedStoriesEnabled = false;
+    /** Hide inbox items found the stories tray's Widget cell on this build and hooked its bind. */
+    public static boolean inboxWidgetGuideEnabled = false;
+    public static boolean keepChatPlaceEnabled = false;
+    public static boolean keepUnsentEnabled = false;
+    /** Limit background traffic put its switch in front of the buffer preload gate. */
+    public static boolean limitBackgroundTrafficEnabled = false;
+    public static boolean messageSearchRebuildEnabled = false;
+    public static boolean messageTimesEnabled = false;
+    public static boolean notificationControlsEnabled = false;
+    public static boolean pinMoreChatsEnabled = false;
+    /**
+     * Limit background traffic was patched with Skip notification setup, so its switch stops
+     * push setup too, and the row says so. Only ever set alongside the flag above.
+     */
+    public static boolean skipPushSetupEnabled = false;
+
+    public static void enableAutoStreak() {
+        autoStreakEnabled = true;
+    }
+    public static void enableChatDeclutter() {
+        chatDeclutterEnabled = true;
+    }
+    public static void enableGroupChatBanner() {
+        groupChatBannerEnabled = true;
+    }
+    public static void enableHideInboxStories() {
+        hideInboxStoriesEnabled = true;
+    }
+    public static void enableInboxFilter() {
+        inboxFilterEnabled = true;
+    }
+    public static void enableInboxFilterTabs() {
+        inboxFilterTabsEnabled = true;
+    }
+    public static void enableInboxOnThisDay() {
+        inboxOnThisDayEnabled = true;
+    }
+    public static void enableInboxSuggestedLives() {
+        inboxSuggestedLivesEnabled = true;
+    }
+    public static void enableInboxSuggestedStories() {
+        inboxSuggestedStoriesEnabled = true;
+    }
+    public static void enableInboxWidgetGuide() {
+        inboxWidgetGuideEnabled = true;
+    }
+    /** The chat list's move to its newest message was found and hooked (#503). */
+    public static void enableKeepChatPlace() {
+        keepChatPlaceEnabled = true;
+    }
+    public static void enableKeepUnsent() {
+        keepUnsentEnabled = true;
+    }
+    public static void enableMessageSearchRebuild() {
+        messageSearchRebuildEnabled = true;
+    }
+    /** Both chat message row slots were found and hooked, for Show message times. */
+    public static void enableMessageTimes() {
+        messageTimesEnabled = true;
+    }
+    public static void enableNotificationControls() {
+        notificationControlsEnabled = true;
+    }
+    /** The cap on pinned chats in the Inbox was found and hooked (#385). */
+    public static void enablePinMoreChats() {
+        pinMoreChatsEnabled = true;
+    }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean followStatusEnabled = false;
+    /** Profile background put its switch in front of TikTok's profile background gate. */
+    public static boolean profileBackgroundEnabled = false;
+
+    public static void enableFollowStatus() {
+        followStatusEnabled = true;
+    }
+    public static void enableProfileBackground() {
+        profileBackgroundEnabled = true;
+    }
 }

@@ -26,6 +26,17 @@ final class InboxQueryText {
     private static final Object NO_NOTICE = new Object();
     private static final Map<Class<?>, Object> NOTICE_FIELDS = new ConcurrentHashMap<>();
 
+    static final LoadedInboxQuery.Matcher MATCHER = new LoadedInboxQuery.Matcher() {
+        @Override public boolean notification(Object model) {
+            return template(notice(model)) != null;
+        }
+        @Override public boolean matches(Object model, String query) {
+            Object notice = notice(model);
+            if (notice == null) throw new IllegalStateException("Missing native notification model");
+            return textOfNotice(notice).contains(query);
+        }
+    };
+
     private InboxQueryText() {}
 
     /** The row model's only MusNotice field, found by type because R8 renames the row and the field each build. */

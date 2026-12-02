@@ -54,7 +54,10 @@ already seen videos, Hide the risk control CAPTCHA, Keep recent stickers, Commen
 commenter handle and region, Group likes per comment, Split activity list, Advanced downloads,
 Subtitle tools, Create stickers, App lock, Account cleanup, Look like the store app, Network proxy,
 UI scale, Feed text sizes, Keep playing in the background, Playback quality, Automatic video
-advance, Stay on the video in full screen, Keep the next videos in full screen and Story controls,
-with the code they need. Hushfeed also builds on
+advance, Stay on the video in full screen, Keep the next videos in full screen, Story controls,
+LIVE controls, Picture-in-picture, Ghost mode, Hide video overlays, Remove avatar rings, Use
+system font, Block popups, Hide inbox items, Hide inbox stories, Notification controls, Keep a
+streak going, Keep unsent messages, Run beside the store app, Profile background and Show follow
+status, with the code they need. Hushfeed also builds on
 icysymmetra/tiktok-patches-for-morphe and is GPL-3.0. Its copyright headers are kept in the
 ported files.
