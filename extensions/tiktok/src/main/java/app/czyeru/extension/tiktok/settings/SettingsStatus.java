@@ -552,4 +552,27 @@ public class SettingsStatus {
     public static void enableUiScale() {
         uiScaleEnabled = true;
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean autoAdvanceEnabled;
+    public static boolean backgroundPlayEnabled = false;
+    public static boolean fullScreenHoldEnabled = false;
+    public static boolean fullScreenNextVideosEnabled = false;
+    public static boolean playbackQualityEnabled;
+    public static boolean storyControlsEnabled = false;
+
+    public static void enableAutoAdvance() { autoAdvanceEnabled = true; }
+    public static void enableBackgroundPlay() {
+        backgroundPlayEnabled = true;
+    }
+    public static void enableFullScreenHold() {
+        fullScreenHoldEnabled = true;
+    }
+    public static void enableFullScreenNextVideos() {
+        fullScreenNextVideosEnabled = true;
+    }
+    public static void enablePlaybackQuality() { playbackQualityEnabled = true; }
+    public static void enableStoryControls() {
+        storyControlsEnabled = true;
+    }
 }

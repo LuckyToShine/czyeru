@@ -8,6 +8,10 @@ import app.czyeru.extension.shared.settings.BooleanSetting;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
+import app.czyeru.extension.tiktok.settings.preference.NumberInputPreference;
+import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
+import app.czyeru.extension.tiktok.settings.L10n;
+import app.czyeru.extension.tiktok.playback.PlaybackQuality;
 
 /**
  * Playback settings of the patches ported from Hushfeed
@@ -28,7 +32,13 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.originalAudioEnabled
                 || SettingsStatus.refreshRateEnabled
                 || SettingsStatus.videoFitEnabled
-                || SettingsStatus.feedMuteEnabled;
+                || SettingsStatus.feedMuteEnabled
+                || SettingsStatus.autoAdvanceEnabled
+                || SettingsStatus.backgroundPlayEnabled
+                || SettingsStatus.fullScreenHoldEnabled
+                || SettingsStatus.fullScreenNextVideosEnabled
+                || SettingsStatus.playbackQualityEnabled
+                || SettingsStatus.storyControlsEnabled;
     }
 
     /** How many of these switches are on, for the menu row. */
@@ -45,6 +55,16 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.videoFitEnabled && Settings.BLEND_VIDEO_TO_SCREEN.get()) on++;
         if (SettingsStatus.videoFitEnabled && Settings.KEEP_MIDDLE_VIDEO_TO_SCREEN.get()) on++;
         if ((SettingsStatus.feedMuteEnabled) && Settings.FEED_MUTE_BUTTON.get()) on++;
+        if ((SettingsStatus.autoAdvanceEnabled) && Settings.AUTO_ADVANCE.get()) on++;
+        if ((SettingsStatus.autoAdvanceEnabled) && Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.get()) on++;
+        if ((SettingsStatus.autoAdvanceEnabled) && Settings.AUTO_ADVANCE_SEARCH.get()) on++;
+        if ((SettingsStatus.backgroundPlayEnabled) && Settings.BACKGROUND_PLAY.get()) on++;
+        if ((SettingsStatus.backgroundPlayEnabled) && Settings.BACKGROUND_REPLAY.get()) on++;
+        if ((SettingsStatus.backgroundPlayEnabled) && Settings.BACKGROUND_PLAY_MENU.get()) on++;
+        if ((SettingsStatus.fullScreenHoldEnabled) && Settings.FULL_SCREEN_HOLD.get()) on++;
+        if ((SettingsStatus.fullScreenNextVideosEnabled) && Settings.FULL_SCREEN_NEXT_VIDEOS.get()) on++;
+        if ((SettingsStatus.storyControlsEnabled) && Settings.STORY_LOOP.get()) on++;
+        if ((SettingsStatus.storyControlsEnabled) && Settings.STORY_PHOTO_HOLD.get()) on++;
         return on;
     }
 
@@ -166,6 +186,89 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(new TogglePreference(context, "Show the mute button on videos",
                     "Add a button beside the block control that turns the feed's sound off and on.",
                     Settings.FEED_MUTE_BUTTON));
+        }
+        if (SettingsStatus.autoAdvanceEnabled || SettingsStatus.backgroundPlayEnabled || SettingsStatus.fullScreenHoldEnabled || SettingsStatus.fullScreenNextVideosEnabled || SettingsStatus.playbackQualityEnabled || SettingsStatus.storyControlsEnabled) {
+            addPreference(group(context, "Playing and advancing"));
+        }
+
+        if (SettingsStatus.autoAdvanceEnabled) {
+            addPreference(new TogglePreference(context, "Auto-advance videos",
+                    "Move to the next video when the current one ends. Pauses, open dialogs and "
+                            + "screen-time holds stop it. Restart TikTok to apply this.",
+                    Settings.AUTO_ADVANCE));
+            addPreference(new NumberInputPreference(context, "Auto-advance session limit",
+                    "Zero means no limit. Counts the videos it advanced past for you, "
+                            + "not the ones you swiped yourself, and starts again when the feed "
+                            + "is rebuilt or you change this number.",
+                    Settings.AUTO_ADVANCE_LIMIT, 0, 1000));
+            addPreference(new TogglePreference(context, "Hide TikTok's Auto scroll button",
+                    "Takes TikTok's own Auto scroll action out of the video panel and the Auto "
+                            + "scroll label off the top of videos. Tablets and unfolded foldables "
+                            + "also lose the Auto scroll switch beside videos. Works with "
+                            + "Auto-advance off too.",
+                    Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION));
+            addPreference(new TogglePreference(context, "Auto-advance in search results",
+                    "Also turns on TikTok's own Auto scroll for videos opened from search. "
+                            + "Restart TikTok to apply this.",
+                    Settings.AUTO_ADVANCE_SEARCH));
+        }
+        if (SettingsStatus.backgroundPlayEnabled) {
+            addPreference(new TogglePreference(context, "Keep playing in the background",
+                    "The video you're watching keeps playing to its end after you leave "
+                            + "TikTok or turn the screen off, with TikTok's own media notification "
+                            + "to pause it. TikTok's background play switch stays on while this is "
+                            + "on. Restart TikTok to apply this.",
+                    Settings.BACKGROUND_PLAY));
+            addPreference(new TogglePreference(context, "Replay in the background",
+                    "When a video ends while TikTok plays in the background, it starts over "
+                            + "instead of waiting for you to press Play in the notification. A "
+                            + "call or another app's sound still pauses it.",
+                    Settings.BACKGROUND_REPLAY));
+            addPreference(new TogglePreference(context, "Background play in the long-press menu",
+                    "Adds TikTok's own background play row to the long-press menu, so you pick it "
+                            + "for one video and other videos stop as usual. Has no effect while "
+                            + "Keep playing in the background is on. Restart TikTok to apply this.",
+                    Settings.BACKGROUND_PLAY_MENU));
+        }
+        if (SettingsStatus.fullScreenHoldEnabled) {
+            addPreference(new TogglePreference(context, "Stay on the video in full screen",
+                    "When a video ends in full screen, stay on it instead of moving to the next "
+                            + "one. Swiping still moves on.",
+                    Settings.FULL_SCREEN_HOLD));
+        }
+        if (SettingsStatus.fullScreenNextVideosEnabled) {
+            addPreference(new TogglePreference(context, "Keep the next videos in full screen",
+                    "Full screen opens with just your video on most pages, so there's nothing to "
+                            + "swipe to. This brings the videos after it along.",
+                    Settings.FULL_SCREEN_NEXT_VIDEOS));
+        }
+        if (SettingsStatus.playbackQualityEnabled) {
+            addPreference(new ChoicePreference(context, "Video playback quality", Settings.PLAYBACK_QUALITY,
+                    new String[]{"Automatic", "Highest", "Lowest", "1080p", "720p", "540p", "480p", "360p"},
+                    new String[]{"auto", "highest", "lowest", "1080", "720", "540", "480", "360"}));
+            addPreference(new ChoicePreference(context, "On mobile data", Settings.PLAYBACK_QUALITY_METERED,
+                    new String[]{"No limit", "Highest", "Lowest", "1080p", "720p", "540p", "480p", "360p"},
+                    new String[]{"off", "highest", "lowest", "1080", "720", "540", "480", "360"}));
+            String[] limits = PlaybackQuality.BITRATE_LIMITS;
+            String[] limitLabels = new String[limits.length];
+            limitLabels[0] = "No limit";
+            // 1.5 Mb/s (#533) reads with the decimal mark of the language the settings show.
+            java.text.NumberFormat rate = java.text.NumberFormat.getNumberInstance(java.util.Locale.getDefault());
+            for (int i = 1; i < limits.length; i++) {
+                limitLabels[i] = L10n.f(context, "%1$s Mb/s", rate.format(new java.math.BigDecimal(limits[i])));
+            }
+            addPreference(new ChoicePreference(context, "Video bitrate limit (a heavier video plays a lighter version)",
+                    Settings.PLAYBACK_BITRATE_LIMIT, limitLabels, limits));
+        }
+        if (SettingsStatus.storyControlsEnabled) {
+            addPreference(new TogglePreference(context, "Loop a story",
+                    "Replay a story from the start when it ends instead of moving to the next one. "
+                            + "Tap or swipe to move on.",
+                    Settings.STORY_LOOP));
+            addPreference(new TogglePreference(context, "Hold a photo story",
+                    "Keep a photo story on screen until you tap or swipe, instead of moving on "
+                            + "after a few seconds.",
+                    Settings.STORY_PHOTO_HOLD));
         }
     }
 }

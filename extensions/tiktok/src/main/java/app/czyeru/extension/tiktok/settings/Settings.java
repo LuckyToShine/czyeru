@@ -791,4 +791,50 @@ public class Settings extends BaseSettings {
     public static final StringSetting FEED_TEXT_BACKDROP = new StringSetting("feed_text_backdrop", "off");
     /** The description, creator name and post date: off, or one of the colors in FeedTextStyle. */
     public static final StringSetting FEED_TEXT_COLOR = new StringSetting("feed_text_color", "off");
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting AUTO_ADVANCE = new BooleanSetting("auto_advance", FALSE, true);
+    /**
+     * Takes TikTok's own Auto scroll action out of the video panel (upstream #116). The patch
+     * surfaces that action for accounts outside its rollout; a reader who only wants advance on
+     * end has no use for it, and it read as a second, unexplained switch. It also takes the Auto
+     * scroll switch tablets and unfolded foldables show beside the video, and it works with
+     * Auto-advance off (#234).
+     */
+    public static final BooleanSetting AUTO_ADVANCE_HIDE_PANEL_ACTION = new BooleanSetting(
+            "auto_advance_hide_panel_action", FALSE, true);
+    public static final IntegerSetting AUTO_ADVANCE_LIMIT = new IntegerSetting(
+            "auto_advance_limit", 0, false, Setting.parent(AUTO_ADVANCE)); // shortcut: Hushfeed clamps this to 0..1000 (withRange); czyeru's IntegerSetting can't
+    /**
+     * Answers yes to TikTok's search_auto_scroll flag. Search results get auto scroll from that
+     * flag rather than the For You one, and their feed runs the same component Auto-advance starts.
+     */
+    public static final BooleanSetting AUTO_ADVANCE_SEARCH = new BooleanSetting(
+            "auto_advance_search", FALSE, true, Setting.parent(AUTO_ADVANCE));
+    /** Keep playing in the background (#52). TikTok reads its gate once a process, so a restart applies it. */
+    public static final BooleanSetting BACKGROUND_PLAY = new BooleanSetting("background_play", FALSE, true);
+    /**
+     * TikTok's own long-press row for background play, which turns it on for one video (#302). It
+     * sets the same gate, so a restart applies it too.
+     */
+    public static final BooleanSetting BACKGROUND_PLAY_MENU = new BooleanSetting(
+            "background_play_menu", FALSE, true, Setting.parentNot(BACKGROUND_PLAY));
+    /**
+     * Replay in the background (#99): a video that ends while TikTok plays in the background
+     * starts again instead of waiting on the notification's Play. Read at each end, so no restart.
+     */
+    public static final BooleanSetting BACKGROUND_REPLAY = new BooleanSetting(
+            "background_replay", FALSE, false, Setting.parent(BACKGROUND_PLAY));
+    /** Keeps the full-screen viewer on a video when it ends; the Stay on the video in full screen patch. */
+    public static final BooleanSetting FULL_SCREEN_HOLD = new BooleanSetting("full_screen_hold", FALSE, true);
+    /** Brings the videos after this one along into the full screen viewer. */
+    public static final BooleanSetting FULL_SCREEN_NEXT_VIDEOS = new BooleanSetting("full_screen_next_videos", FALSE);
+    /** The heaviest video to play, in Mb/s, or "off" (#454). */
+    public static final StringSetting PLAYBACK_BITRATE_LIMIT = new StringSetting("playback_bitrate_limit", "off");
+    public static final StringSetting PLAYBACK_QUALITY = new StringSetting("playback_quality", "auto");
+    public static final StringSetting PLAYBACK_QUALITY_METERED = new StringSetting("playback_quality_metered", "off");
+    /** Replays a story instead of moving on when it ends; the Story controls patch. */
+    public static final BooleanSetting STORY_LOOP = new BooleanSetting("story_loop", FALSE, true);
+    /** Keeps a photo story on screen until you tap or swipe; the Story controls patch. */
+    public static final BooleanSetting STORY_PHOTO_HOLD = new BooleanSetting("story_photo_hold", FALSE, true);
 }
