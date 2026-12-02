@@ -26,7 +26,19 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.copyIdsEnabled
                 || SettingsStatus.blockAuthorEnabled
                 || SettingsStatus.commentToolsEnabled
-                || SettingsStatus.doubleTapEnabled;
+                || SettingsStatus.doubleTapEnabled
+                || SettingsStatus.turnOffHapticsEnabled
+                || SettingsStatus.screenTransitionsEnabled
+                || SettingsStatus.cameraBrightnessEnabled
+                || SettingsStatus.duetStitchEnabled
+                || SettingsStatus.hdUploadEnabled
+                || SettingsStatus.launcherShortcutsEnabled
+                || SettingsStatus.lengthLimitsEnabled
+                || SettingsStatus.searchAutoplayEnabled
+                || SettingsStatus.appLanguageEnabled
+                || SettingsStatus.passkeySignInEnabled
+                || SettingsStatus.remoteConfigFreezeEnabled
+                || SettingsStatus.skipSplashAdEnabled;
     }
 
     /** How many of the ported switches are on, for the menu row. */
@@ -50,6 +62,19 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
             }
         }
         if (SettingsStatus.doubleTapEnabled && Settings.DOUBLE_TAP_SPLIT_ZONES.get()) on++;
+        if (SettingsStatus.turnOffHapticsEnabled && Settings.TURN_OFF_HAPTICS.get()) on++;
+        if (SettingsStatus.screenTransitionsEnabled && Settings.TURN_OFF_SCREEN_TRANSITIONS.get()) on++;
+        if (SettingsStatus.cameraBrightnessEnabled && Settings.KEEP_CAMERA_BRIGHTNESS.get()) on++;
+        if (SettingsStatus.duetStitchEnabled && Settings.ALLOW_DUET_AND_STITCH.get()) on++;
+        if (SettingsStatus.duetStitchEnabled && Settings.ALLOW_ADD_TO_STORY.get()) on++;
+        if (SettingsStatus.hdUploadEnabled && Settings.ALWAYS_UPLOAD_HD.get()) on++;
+        if (SettingsStatus.launcherShortcutsEnabled && Settings.HIDE_LAUNCHER_SHORTCUTS.get()) on++;
+        if (SettingsStatus.lengthLimitsEnabled && Settings.LIFT_LENGTH_LIMITS.get()) on++;
+        if (SettingsStatus.searchAutoplayEnabled && Settings.STOP_SEARCH_AUTOPLAY.get()) on++;
+        if (SettingsStatus.appLanguageEnabled && Settings.KEEP_APP_LANGUAGE.get()) on++;
+        if (SettingsStatus.passkeySignInEnabled && Settings.SKIP_PASSKEY_SIGN_IN.get()) on++;
+        if (SettingsStatus.remoteConfigFreezeEnabled && Settings.FREEZE_REMOTE_CONFIG.get()) on++;
+        if (SettingsStatus.skipSplashAdEnabled && Settings.SKIP_SPLASH_AD.get()) on++;
         return on;
     }
 
@@ -255,6 +280,130 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                     "Expand activity list",
                     "Show the whole Activity and New followers lists in the Inbox, without tapping View all.",
                     Settings.EXPAND_ACTIVITY_LIST
+            ));
+        }
+        if (SettingsStatus.turnOffHapticsEnabled || SettingsStatus.screenTransitionsEnabled || SettingsStatus.cameraBrightnessEnabled || SettingsStatus.duetStitchEnabled || SettingsStatus.hdUploadEnabled || SettingsStatus.launcherShortcutsEnabled || SettingsStatus.lengthLimitsEnabled || SettingsStatus.searchAutoplayEnabled || SettingsStatus.appLanguageEnabled || SettingsStatus.passkeySignInEnabled || SettingsStatus.remoteConfigFreezeEnabled || SettingsStatus.skipSplashAdEnabled) {
+            addPreference(group(context, "App"));
+        }
+        if (SettingsStatus.turnOffHapticsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Turn off haptics",
+                    "Stop the short vibrations TikTok plays on its own taps and gestures. Your "
+                            + "keyboard and your phone's own haptics stay as they are.",
+                    Settings.TURN_OFF_HAPTICS
+            ));
+        }
+        if (SettingsStatus.screenTransitionsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Turn off screen transitions",
+                    "Open and close TikTok's screens without their slide. Swipes inside a screen "
+                            + "still follow your finger.",
+                    Settings.TURN_OFF_SCREEN_TRANSITIONS
+            ));
+        }
+        if (SettingsStatus.cameraBrightnessEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep the screen's brightness in the camera",
+                    "Stops TikTok from turning your screen brighter while you film, edit or post a video. "
+                            + "The front flash still turns the screen white, but at your own brightness.",
+                    Settings.KEEP_CAMERA_BRIGHTNESS
+            ));
+        }
+        if (SettingsStatus.duetStitchEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Allow Duet and Stitch anyway",
+                    "Shows the Duet and Stitch options even when the creator turned them off. "
+                            + "TikTok may still refuse to accept the result.",
+                    Settings.ALLOW_DUET_AND_STITCH
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Allow Add to Story anyway",
+                    "Shows Add to Story in the share sheet and on stories even when the creator "
+                            + "turned off content reuse. TikTok may still refuse to post it.",
+                    Settings.ALLOW_ADD_TO_STORY
+            ));
+        }
+        if (SettingsStatus.hdUploadEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Always upload in HD",
+                    "Post every video as if you'd turned on TikTok's own HD upload on the post page. "
+                            + "A clip TikTok doesn't count as high quality posts as before.",
+                    Settings.ALWAYS_UPLOAD_HD
+            ));
+        }
+        if (SettingsStatus.launcherShortcutsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the launcher shortcuts",
+                    "Empty the menu that opens when you press and hold TikTok's icon on the home "
+                            + "screen. Turning this off asks TikTok to build them again. Tapping "
+                            + "the icon still opens the app, and a shortcut you pinned yourself "
+                            + "stays where you put it.",
+                    Settings.HIDE_LAUNCHER_SHORTCUTS
+            ));
+        }
+        if (SettingsStatus.lengthLimitsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Lift text length limits",
+                    "Let comments, repost notes and your bio run past the length TikTok's app stops at. "
+                            + "TikTok's servers can still turn down a long one.",
+                    Settings.LIFT_LENGTH_LIMITS
+            ));
+        }
+        if (SettingsStatus.searchAutoplayEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Stop search results playing on their own",
+                    "Videos in search results show their cover and play when you open them. The feed and the videos you open play as usual.",
+                    Settings.STOP_SEARCH_AUTOPLAY
+            ));
+        }
+        if (SettingsStatus.appLanguageEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep the language picked in TikTok",
+                    "When TikTok starts and decides the phone's language changed, it forgets the "
+                            + "language you picked in its settings and follows the phone. With this "
+                            + "on, your pick stays. Counts from TikTok's next start.",
+                    Settings.KEEP_APP_LANGUAGE
+            ));
+        }
+        if (SettingsStatus.passkeySignInEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Sign in without a passkey",
+                    "TikTok treats your phone as one without passkeys, so signing in asks for your "
+                            + "password or a code by email or text instead. Password managers won't "
+                            + "hand a passkey to a patched app. If TikTok's 2-step check still wants "
+                            + "only a passkey, add email or text as a way to verify on tiktok.com or "
+                            + "another phone first.",
+                    Settings.SKIP_PASSKEY_SIGN_IN
+            ));
+        }
+        if (SettingsStatus.remoteConfigFreezeEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Freeze TikTok's experiments",
+                    "TikTok's servers keep sending it new settings, which is how it tests new "
+                            + "layouts and features on people. With this on, TikTok keeps the ones "
+                            + "it has now and ignores new ones. If something in TikTok stops "
+                            + "working, turn this off so it can get fixes.",
+                    Settings.FREEZE_REMOTE_CONFIG
+            ));
+        }
+        if (SettingsStatus.skipSplashAdEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Skip the splash ad",
+                    "Stop the full-screen ad TikTok can show while it starts up.",
+                    Settings.SKIP_SPLASH_AD
             ));
         }
     }

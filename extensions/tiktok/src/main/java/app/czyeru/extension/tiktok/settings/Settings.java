@@ -275,4 +275,92 @@ public class Settings extends BaseSettings {
             DOWNLOAD_PATHS_MIGRATED.save(TRUE);
         }
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting ALLOW_ADD_TO_STORY =
+            new BooleanSetting("allow_add_to_story", FALSE);
+    public static final BooleanSetting ALLOW_DUET_AND_STITCH =
+            new BooleanSetting("allow_duet_and_stitch", FALSE);
+    /**
+     * Has TikTok read its own HD upload choice as on; the Always upload in HD patch. Read as each
+     * post is prepared, so no restart.
+     */
+    public static final BooleanSetting ALWAYS_UPLOAD_HD = new BooleanSetting("always_upload_hd", FALSE);
+    public static final BooleanSetting BLOCK_ADVERTISING_ID = new BooleanSetting("block_advertising_id", FALSE);
+    public static final BooleanSetting BLOCK_CLIPBOARD_READS = new BooleanSetting("block_clipboard_reads", FALSE);
+    public static final BooleanSetting BLOCK_CONTACT_LIST = new BooleanSetting("block_contact_list", FALSE);
+    public static final BooleanSetting BLOCK_INSTALLED_APPS = new BooleanSetting("block_installed_apps", FALSE);
+    public static final BooleanSetting BLOCK_LOCATION = new BooleanSetting("block_location", FALSE);
+    public static final BooleanSetting BLOCK_MOTION_SENSORS = new BooleanSetting("block_motion_sensors", FALSE);
+    /** TikTok's "Videos you might like" pushes. On by default: they're promotion, not people. */
+    public static final BooleanSetting BLOCK_SUGGESTED_VIDEO_NOTIFICATIONS =
+            new BooleanSetting("block_suggested_video_notifications", TRUE);
+    public static final BooleanSetting BLOCK_WEBVIEW_JS_INTERFACES = new BooleanSetting("block_webview_js_interfaces", FALSE);
+    public static final BooleanSetting CAMERA_MIC_INDICATOR = new BooleanSetting("camera_mic_indicator", FALSE);
+    public static final BooleanSetting DISABLE_ANALYTICS = new BooleanSetting("disable_analytics", FALSE);
+    public static final BooleanSetting FREEZE_REMOTE_CONFIG = new BooleanSetting("freeze_remote_config", FALSE);
+    public static final BooleanSetting HIDE_LAUNCHER_SHORTCUTS =
+            new BooleanSetting("hide_launcher_shortcuts", FALSE);
+    /**
+     * Stops TikTok telling people you have read their messages: the request that marks a chat as read is not
+     * sent. Off by default. See HideReadReceipts.
+     */
+    public static final BooleanSetting HIDE_READ_RECEIPTS =
+            new BooleanSetting("hide_read_receipts", FALSE);
+    public static final BooleanSetting HIDE_ROOT = new BooleanSetting("hide_root", FALSE, true);
+    public static final BooleanSetting HIDE_VPN = new BooleanSetting("hide_vpn", FALSE);
+    public static final BooleanSetting KEEP_APP_LANGUAGE = new BooleanSetting("keep_app_language", FALSE);
+    /**
+     * Skips TikTok's brightness boost in the camera, editor and post screens, and the full
+     * brightness the cameras' front flash and fill light store (issue #200). The patch is in the
+     * default selection, so the switch starts off.
+     */
+    public static final BooleanSetting KEEP_CAMERA_BRIGHTNESS =
+            new BooleanSetting("keep_camera_brightness", FALSE);
+    /**
+     * Plays the audio TikTok mutes on a post whose sound was pulled; the Keep pulled sounds
+     * patch. Read as each video starts, so no restart.
+     */
+    public static final BooleanSetting KEEP_PULLED_SOUNDS = new BooleanSetting("keep_pulled_sounds", FALSE);
+    /**
+     * Whether {@link #HIDE_LAUNCHER_SHORTCUTS} has taken the launcher shortcuts away and not yet
+     * put them back. No row of its own: it is how turning that switch back off knows there is
+     * something to ask TikTok to rebuild, rather than asking on behalf of somebody who never
+     * turned it on. Kept out of import and export for the same reason. It describes what happened
+     * on one phone, and restoring it onto another would have that phone ask TikTok to rebuild
+     * shortcuts nothing had removed.
+     */
+    public static final BooleanSetting LAUNCHER_SHORTCUTS_REMOVED =
+            new BooleanSetting("launcher_shortcuts_removed", FALSE, false, false);
+    public static final BooleanSetting LIFT_LENGTH_LIMITS = new BooleanSetting("lift_length_limits", FALSE);
+    /**
+     * Hides TikTok's AI dub tracks so videos and mini dramas play their original audio; the
+     * Play original audio patch. Read as each video is prepared, so no restart.
+     */
+    public static final BooleanSetting ORIGINAL_AUDIO = new BooleanSetting("original_audio", FALSE);
+    public static final BooleanSetting PLAY_SDR = new BooleanSetting("play_sdr", FALSE);
+    public static final BooleanSetting PREFER_H264 = new BooleanSetting("prefer_h264", FALSE);
+    /**
+     * Which TikTok and account the last server settings store that went through came from, as
+     * "version code/uid" with the uid empty when it wasn't known, or empty when TikTok hasn't
+     * stored any since the patch went in. No row of its own: a freeze turned on before TikTok ever
+     * stored any would leave it on nothing but its built-in defaults, and one held across a TikTok
+     * update or an account switch would keep values the new build or account was never sent, so a
+     * start with the freeze on lets every store through when this names another TikTok or
+     * account. Kept out of import and export, since it describes this phone.
+     */
+    public static final StringSetting REMOTE_CONFIG_STAMP =
+            new StringSetting("remote_config_stamp", "", false, false);
+    public static final BooleanSetting SKIP_PASSKEY_SIGN_IN = new BooleanSetting("skip_passkey_sign_in", FALSE);
+    public static final BooleanSetting SKIP_SPLASH_AD = new BooleanSetting("skip_splash_ad", FALSE, true);
+    public static final BooleanSetting STOP_AI_PROFILING = new BooleanSetting("stop_ai_profiling", FALSE, true);
+    public static final BooleanSetting STOP_BENCHMARK_RUNS = new BooleanSetting("stop_benchmark_runs", FALSE);
+    public static final BooleanSetting STOP_SEARCH_AUTOPLAY = new BooleanSetting("stop_search_autoplay", FALSE);
+    public static final BooleanSetting STOP_SEARCH_HISTORY = new BooleanSetting("stop_search_history", FALSE);
+    public static final BooleanSetting STOP_WATCH_HISTORY = new BooleanSetting("stop_watch_history", FALSE);
+    public static final BooleanSetting TURN_OFF_HAPTICS = new BooleanSetting("turn_off_haptics", FALSE);
+    public static final BooleanSetting TURN_OFF_SCREEN_TRANSITIONS =
+            new BooleanSetting("turn_off_screen_transitions", FALSE);
+    public static final BooleanSetting UNCAP_REFRESH_RATE =
+            new BooleanSetting("uncap_refresh_rate", FALSE);
 }

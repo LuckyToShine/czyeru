@@ -261,4 +261,130 @@ public class SettingsStatus {
 
     public static void load() {
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Skip the splash ad put its switch in front of the splash tasks and gates. */
+    public static boolean skipSplashAdEnabled = false;
+
+    public static void enableSkipSplashAd() {
+        skipSplashAdEnabled = true;
+    }
+
+    public static boolean sdrPlaybackEnabled;
+    public static boolean h264PlaybackEnabled;
+    /** Stop on-device AI profiling put its switch in front of the Pitaya start-up. */
+    public static boolean aiProfilingEnabled = false;
+    /** Keep the app language put its switch in front of TikTok's language reset. */
+    public static boolean appLanguageEnabled = false;
+    public static boolean browserPrivacyGuardEnabled = false;
+    public static boolean cameraBrightnessEnabled = false;
+    public static boolean cameraMicIndicatorEnabled = false;
+    public static boolean contactListBlockerEnabled = false;
+    public static boolean devicePrivacyGuardEnabled = false;
+    public static boolean disableTelemetryEnabled = false;
+    public static boolean duetStitchEnabled = false;
+    public static boolean hdUploadEnabled = false;
+    public static boolean hideReadReceiptsEnabled = false;
+    public static boolean installedAppsBlockerEnabled = false;
+    public static boolean keepPulledSoundsEnabled = false;
+    public static boolean launcherShortcutsEnabled = false;
+    public static boolean lengthLimitsEnabled = false;
+    public static boolean locationGovernorEnabled = false;
+    public static boolean originalAudioEnabled = false;
+    /** Skip passkey sign-in put its switch in front of TikTok's passkey support check. */
+    public static boolean passkeySignInEnabled = false;
+    public static boolean refreshRateEnabled = false;
+    /** Freeze TikTok's experiments put its switch in front of TikTok's three server settings stores. */
+    public static boolean remoteConfigFreezeEnabled = false;
+    public static boolean resourceGovernorEnabled = false;
+    public static boolean screenTransitionsEnabled = false;
+    public static boolean searchAutoplayEnabled = false;
+    public static boolean searchHistoryEnabled = false;
+    public static boolean suggestedVideoPushBlockEnabled = false;
+    public static boolean turnOffHapticsEnabled = false;
+    public static boolean watchHistoryEnabled = false;
+
+    public static void enableAiProfiling() {
+        aiProfilingEnabled = true;
+    }
+    public static void enableAppLanguage() {
+        appLanguageEnabled = true;
+    }
+    public static void enableBrowserPrivacyGuard() {
+        browserPrivacyGuardEnabled = true;
+    }
+    public static void enableCameraBrightness() {
+        cameraBrightnessEnabled = true;
+    }
+    public static void enableCameraMicIndicator() {
+        cameraMicIndicatorEnabled = true;
+    }
+    public static void enableContactListBlocker() {
+        contactListBlockerEnabled = true;
+    }
+    public static void enableDevicePrivacyGuard() {
+        devicePrivacyGuardEnabled = true;
+    }
+    public static void enableDisableTelemetry() {
+        disableTelemetryEnabled = true;
+    }
+    public static void enableDuetStitch() {
+        duetStitchEnabled = true;
+    }
+    public static void enableH264Playback() { h264PlaybackEnabled = true; }
+    public static void enableHdUpload() {
+        hdUploadEnabled = true;
+    }
+    public static void enableHideReadReceipts() {
+        hideReadReceiptsEnabled = true;
+    }
+    public static void enableInstalledAppsBlocker() {
+        installedAppsBlockerEnabled = true;
+    }
+    public static void enableKeepPulledSounds() {
+        keepPulledSoundsEnabled = true;
+    }
+    public static void enableLauncherShortcuts() {
+        launcherShortcutsEnabled = true;
+    }
+    public static void enableLengthLimits() {
+        lengthLimitsEnabled = true;
+    }
+    public static void enableLocationGovernor() {
+        locationGovernorEnabled = true;
+    }
+    public static void enableOriginalAudio() {
+        originalAudioEnabled = true;
+    }
+    public static void enablePasskeySignIn() {
+        passkeySignInEnabled = true;
+    }
+    public static void enableRefreshRate() {
+        refreshRateEnabled = true;
+    }
+    public static void enableRemoteConfigFreeze() {
+        remoteConfigFreezeEnabled = true;
+    }
+    public static void enableResourceGovernor() {
+        resourceGovernorEnabled = true;
+    }
+    public static void enableScreenTransitions() {
+        screenTransitionsEnabled = true;
+    }
+    public static void enableSdrPlayback() { sdrPlaybackEnabled = true; }
+    public static void enableSearchAutoplay() {
+        searchAutoplayEnabled = true;
+    }
+    public static void enableSearchHistory() {
+        searchHistoryEnabled = true;
+    }
+    public static void enableSuggestedVideoPushBlock() {
+        suggestedVideoPushBlockEnabled = true;
+    }
+    public static void enableTurnOffHaptics() {
+        turnOffHapticsEnabled = true;
+    }
+    public static void enableWatchHistory() {
+        watchHistoryEnabled = true;
+    }
 }

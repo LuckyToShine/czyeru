@@ -1,0 +1,204 @@
+package app.czyeru.extension.tiktok.settings.preference.categories;
+
+import android.content.Context;
+import android.preference.PreferenceScreen;
+
+import app.czyeru.extension.tiktok.privacy.BenchmarkRuns;
+import app.czyeru.extension.tiktok.settings.Settings;
+import app.czyeru.extension.tiktok.settings.SettingsStatus;
+import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
+
+/**
+ * Privacy settings of the patches ported from Hushfeed
+ * (https://github.com/SysAdminDoc/hushfeed) at b05529fe9. Row texts are Hushfeed's.
+ */
+@SuppressWarnings("deprecation")
+public final class PrivacyPreferenceCategory extends ConditionalPreferenceCategory {
+    public PrivacyPreferenceCategory(Context context, PreferenceScreen screen) {
+        super(context, screen);
+        setTitle("Privacy");
+    }
+
+    /** Whether any of these patches is in this build. */
+    public static boolean anyIncluded() {
+        return SettingsStatus.watchHistoryEnabled
+                || SettingsStatus.searchHistoryEnabled
+                || SettingsStatus.contactListBlockerEnabled
+                || SettingsStatus.installedAppsBlockerEnabled
+                || SettingsStatus.locationGovernorEnabled
+                || SettingsStatus.cameraMicIndicatorEnabled
+                || SettingsStatus.devicePrivacyGuardEnabled
+                || SettingsStatus.browserPrivacyGuardEnabled
+                || SettingsStatus.aiProfilingEnabled
+                || SettingsStatus.resourceGovernorEnabled
+                || SettingsStatus.disableTelemetryEnabled;
+    }
+
+    /** How many of these switches are on, for the menu row. */
+    public static int countOn() {
+        int on = 0;
+        if (SettingsStatus.watchHistoryEnabled && Settings.STOP_WATCH_HISTORY.get()) on++;
+        if (SettingsStatus.searchHistoryEnabled && Settings.STOP_SEARCH_HISTORY.get()) on++;
+        if (SettingsStatus.contactListBlockerEnabled && Settings.BLOCK_CONTACT_LIST.get()) on++;
+        if (SettingsStatus.installedAppsBlockerEnabled && Settings.BLOCK_INSTALLED_APPS.get()) on++;
+        if (SettingsStatus.locationGovernorEnabled && Settings.BLOCK_LOCATION.get()) on++;
+        if (SettingsStatus.cameraMicIndicatorEnabled && Settings.CAMERA_MIC_INDICATOR.get()) on++;
+        if (SettingsStatus.devicePrivacyGuardEnabled && Settings.BLOCK_CLIPBOARD_READS.get()) on++;
+        if (SettingsStatus.devicePrivacyGuardEnabled && Settings.HIDE_VPN.get()) on++;
+        if (SettingsStatus.devicePrivacyGuardEnabled && Settings.BLOCK_ADVERTISING_ID.get()) on++;
+        if (SettingsStatus.devicePrivacyGuardEnabled && Settings.HIDE_ROOT.get()) on++;
+        if (SettingsStatus.browserPrivacyGuardEnabled && Settings.BLOCK_WEBVIEW_JS_INTERFACES.get()) on++;
+        if (SettingsStatus.aiProfilingEnabled && Settings.STOP_AI_PROFILING.get()) on++;
+        if (SettingsStatus.resourceGovernorEnabled && Settings.BLOCK_MOTION_SENSORS.get()) on++;
+        if (SettingsStatus.resourceGovernorEnabled && Settings.STOP_BENCHMARK_RUNS.get()) on++;
+        if (SettingsStatus.disableTelemetryEnabled && Settings.DISABLE_ANALYTICS.get()) on++;
+        return on;
+    }
+
+    @Override
+    public boolean getSettingsStatus() {
+        return anyIncluded();
+    }
+
+    @Override
+    public void addPreferences(Context context) {
+        if (SettingsStatus.watchHistoryEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep videos out of Watch history",
+                    "Stops TikTok from reporting the videos you watch, so they don't get added "
+                            + "to Watch history in Activity center. Your views won't count and "
+                            + "For You learns less. Likes, follows and searches are still seen.",
+                    Settings.STOP_WATCH_HISTORY
+            ));
+        }
+        if (SettingsStatus.searchHistoryEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Don't save new searches",
+                    "Keep what you search for out of the search history TikTok saves on this phone. "
+                            + "Searches already there stay until you delete them, and TikTok's servers "
+                            + "may still keep their own record.",
+                    Settings.STOP_SEARCH_HISTORY
+            ));
+        }
+        if (SettingsStatus.contactListBlockerEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Block contact list access",
+                    "TikTok sees an empty contact list instead of yours. Find Friends and "
+                            + "People you may know can no longer use your contacts.",
+                    Settings.BLOCK_CONTACT_LIST
+            ));
+        }
+        if (SettingsStatus.installedAppsBlockerEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Block installed app scanning",
+                    "TikTok sees an empty list of apps instead of the apps on your phone. "
+                            + "Checks for one specific app, such as when TikTok opens an app "
+                            + "you tap, still work.",
+                    Settings.BLOCK_INSTALLED_APPS
+            ));
+        }
+        if (SettingsStatus.locationGovernorEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Block location",
+                    "TikTok gets no location from your phone. The Region settings change your "
+                            + "country and time zone. This switch stops the exact position.",
+                    Settings.BLOCK_LOCATION
+            ));
+        }
+        if (SettingsStatus.cameraMicIndicatorEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show when the camera or microphone is in use",
+                    "A green square in the top corner while TikTok has the camera open, and an "
+                            + "orange diamond while it records sound. They go when the access ends.",
+                    Settings.CAMERA_MIC_INDICATOR
+            ));
+        }
+        if (SettingsStatus.devicePrivacyGuardEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Block clipboard reads",
+                    "Stop TikTok reading what you copied. Copying a link from TikTok still works.",
+                    Settings.BLOCK_CLIPBOARD_READS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide a VPN connection",
+                    "Android stops telling TikTok a VPN is on, and the VPN's tunnel is left out "
+                            + "of the network list. TikTok can still see the VPN's IP address. "
+                            + "Leave this off if you need a feature that checks for a VPN.",
+                    Settings.HIDE_VPN
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Block the advertising ID",
+                    "TikTok gets a blank advertising ID, like the one Android gives after you "
+                            + "delete yours. Apps can't use it to recognize your phone.",
+                    Settings.BLOCK_ADVERTISING_ID
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide root",
+                    "Hide root status and details about root tools from TikTok.",
+                    Settings.HIDE_ROOT
+            ));
+        }
+        if (SettingsStatus.browserPrivacyGuardEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Protect external pages in TikTok's browser",
+                    "Stops websites you open from inside TikTok from reaching back into the "
+                            + "app. TikTok's own pages, such as Activity center, Watch history, "
+                            + "shop checkout and CAPTCHA, keep working.",
+                    Settings.BLOCK_WEBVIEW_JS_INTERFACES
+            ));
+        }
+        if (SettingsStatus.aiProfilingEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Stop on-device AI profiling",
+                    "Stop TikTok's built-in AI engine from starting, so it doesn't get a copy of "
+                            + "everything TikTok logs about your use. TikTok works as if the engine "
+                            + "weren't there.",
+                    Settings.STOP_AI_PROFILING
+            ));
+        }
+        if (SettingsStatus.resourceGovernorEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Block motion sensors",
+                    "Stops TikTok from reading your phone's motion and compass sensors. Apps "
+                            + "can use them to recognize your phone.",
+                    Settings.BLOCK_MOTION_SENSORS
+            ));
+            TogglePreference benchmark = new TogglePreference(
+                    context,
+                    "Stop TikTok's speed tests",
+                    "TikTok sometimes tests your phone's speed in a background process that can "
+                            + "use a lot of memory. This stops that test from starting. One "
+                            + "already running ends when TikTok restarts.",
+                    Settings.STOP_BENCHMARK_RUNS
+            );
+            benchmark.setOnPreferenceChangeListener((preference, value) -> {
+                BenchmarkRuns.settingsChanged(context, Boolean.TRUE.equals(value));
+                return true;
+            });
+            addPreference(benchmark);
+        }
+        if (SettingsStatus.disableTelemetryEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Stop analytics and tracking",
+                    "Stops TikTok from sending usage reports, ad tracking and crash reports. "
+                            + "TikTok's own diagnostic tools go quiet too. The settings TikTok "
+                            + "downloads to check its own requests still come through.",
+                    Settings.DISABLE_ANALYTICS
+            ));
+        }
+    }
+}
