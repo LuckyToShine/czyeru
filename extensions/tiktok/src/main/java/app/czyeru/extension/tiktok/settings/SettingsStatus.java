@@ -488,7 +488,6 @@ public class SettingsStatus {
     public static boolean confirmInteractionsEnabled;
     public static boolean feedMuteEnabled = false;
     public static boolean longPressEnabled;
-    public static boolean screenCaptureEnabled;
     public static boolean seenVideoFilterEnabled = false;
     public static boolean soundPageBlockEnabled = false;
     public static boolean splitActivityListEnabled = false;
@@ -505,7 +504,6 @@ public class SettingsStatus {
         feedMuteEnabled = true;
     }
     public static void enableLongPress() { longPressEnabled = true; }
-    public static void enableScreenCapture() { screenCaptureEnabled = true; }
     public static void enableSeenVideoFilter() {
         seenVideoFilterEnabled = true;
     }
@@ -516,4 +514,16 @@ public class SettingsStatus {
         splitActivityListEnabled = true;
     }
     public static void enableSwipeLeft() { swipeLeftEnabled = true; }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean captionsAvailableEnabled;
+    public static boolean promoSkipEnabled;
+    public static boolean stickerCreatorEnabled = false;
+    public static boolean subtitleToolsEnabled;
+
+    public static void enableAdvancedDownloads() { advancedDownloadsEnabled = true; }
+    public static void enableCaptionsAvailable() { captionsAvailableEnabled = true; }
+    public static void enablePromoSkip() { promoSkipEnabled = true; }
+    public static void enableSubtitleTools() { subtitleToolsEnabled = true; }
+    public static void enableStickerCreator() { stickerCreatorEnabled = true; }
 }

@@ -278,6 +278,19 @@ public class Settings extends BaseSettings {
     }
 
     // Ported from Hushfeed at b05529fe9.
+    /** Hushfeed's save quality ("auto", "highest", "lowest" or a height); kept apart from czyeru's high/medium/low DOWNLOAD_VIDEO_QUALITY. */
+    public static final StringSetting ADVANCED_DOWNLOAD_QUALITY = new StringSetting("advanced_download_quality", "auto");
+    private static final Setting.Availability YTDLNIS_ONLY = new Setting.Availability() {
+        @Override
+        public boolean isAvailable() {
+            return YTDLNIS_PACKAGE_NAME.equals(EXTERNAL_DOWNLOADER_PACKAGE.savedValue().trim());
+        }
+
+        @Override
+        public java.util.List<Setting<?>> getParentSettings() {
+            return java.util.Collections.singletonList(EXTERNAL_DOWNLOADER_PACKAGE);
+        }
+    };
     public static final BooleanSetting ALLOW_ADD_TO_STORY =
             new BooleanSetting("allow_add_to_story", FALSE);
     public static final BooleanSetting ALLOW_DUET_AND_STITCH =
@@ -481,7 +494,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SHOW_ENGAGEMENT_RATE = new BooleanSetting("show_engagement_rate", FALSE);
 
     // Ported from Hushfeed at b05529fe9.
-    public static final BooleanSetting ALLOW_SCREEN_CAPTURE = new BooleanSetting("allow_screen_capture", FALSE, true);
     public static final StringSetting BLOCKED_SOUND_IDS = new StringSetting("blocked_sound_ids", "");
     public static final StringSetting BLOCKED_SOUND_NAMES = new StringSetting("blocked_sound_names", "");
     public static final StringSetting BOTTOM_TAB_NAME_FRIENDS = new StringSetting("bottom_tab_name_friends", "");
@@ -614,4 +626,135 @@ public class Settings extends BaseSettings {
             });
     /** What a left swipe on a feed video does: TikTok's creator profile, nothing, or the comments. */
     public static final StringSetting SWIPE_LEFT_ACTION = new StringSetting("swipe_left_action", "default");
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final StringSetting CAPTION_BACKGROUND = new StringSetting("caption_background", "default");
+    public static final IntegerSetting CAPTION_BOTTOM_OFFSET =
+            new IntegerSetting("caption_bottom_offset", 0); // shortcut: Hushfeed clamps this to 0..300 (withRange); czyeru's IntegerSetting can't
+    public static final BooleanSetting KEEP_CAPTIONS_CLEAR_DISPLAY = new BooleanSetting("keep_captions_clear_display", FALSE);
+    public static final IntegerSetting CAPTION_CLEAR_DISPLAY_OFFSET = new IntegerSetting(
+            "caption_clear_display_offset", 0, Setting.parent(KEEP_CAPTIONS_CLEAR_DISPLAY)); // shortcut: Hushfeed clamps this to 0..300 (withRange); czyeru's IntegerSetting can't
+    /** Where the kept caption sits in Clear display: "tiktok" at TikTok's own caption spot, "bottom" lower, where the description was (#428). */
+    public static final StringSetting CAPTION_CLEAR_DISPLAY_SPOT = new StringSetting(
+            "caption_clear_display_spot", "tiktok", false, Setting.parent(KEEP_CAPTIONS_CLEAR_DISPLAY));
+    /** "default" for TikTok's own weight, or a font weight from 300 to 800. */
+    public static final StringSetting CAPTION_FONT_WEIGHT = new StringSetting("caption_font_weight", "default");
+    public static final IntegerSetting CAPTION_LANDSCAPE_OFFSET =
+            new IntegerSetting("caption_landscape_offset", 0); // shortcut: Hushfeed clamps this to 0..300 (withRange); czyeru's IntegerSetting can't
+    public static final IntegerSetting CAPTION_TEXT_SIZE =
+            new IntegerSetting("caption_text_size", 0); // shortcut: Hushfeed clamps this to 0..48 (withRange); czyeru's IntegerSetting can't
+    /** Adds Export CSV and Export JSON under the comment search box. */
+    public static final BooleanSetting COMMENT_EXPORT = new BooleanSetting("comment_export", FALSE);
+    public static final BooleanSetting COUNTRY_ON_PROFILES = new BooleanSetting("country_on_profiles", FALSE);
+    /** A circle on each profile, Liked or Favorites grid cell, to pick posts and save them in one run (#27). */
+    public static final BooleanSetting PICK_GRID_VIDEOS = new BooleanSetting("pick_grid_videos", FALSE);
+    /** Delete on the picking bar while every picked post is your own, to delete them in one run (#487). */
+    public static final BooleanSetting DELETE_PICKED_POSTS = new BooleanSetting("delete_picked_posts", FALSE, false,
+            Setting.parent(PICK_GRID_VIDEOS));
+    /** The video's cover, at the largest size it comes in, saved with each Download. */
+    public static final BooleanSetting DOWNLOAD_COVER = new BooleanSetting("download_cover", FALSE);
+    public static final BooleanSetting DOWNLOAD_DETAILS =new BooleanSetting("download_details", FALSE);
+    /** The details file as JSON rather than plain text. */
+    public static final BooleanSetting DOWNLOAD_DETAILS_JSON = new BooleanSetting(
+            "download_details_json", FALSE, false, Setting.parent(DOWNLOAD_DETAILS));
+    public static final BooleanSetting DOWNLOAD_ORIGINAL_PHOTOS = new BooleanSetting("download_original_photos", FALSE);
+    /** At the same height a save takes H.264 first ("auto"), HEVC first ("hevc") or H.264 alone ("h264"). */
+    public static final StringSetting DOWNLOAD_VIDEO_CODEC = new StringSetting("download_video_codec", "auto");
+    /** An Export button on someone's Followers and Following lists, saving the accounts loaded (#549). */
+    public static final BooleanSetting FOLLOW_LIST_EXPORT_BUTTON = new BooleanSetting("follow_list_export_button", FALSE);
+    /** How many accounts a list export loads before it saves; 0 saves only the ones already loaded. */
+    public static final IntegerSetting FOLLOW_LIST_EXPORT_COUNT = new IntegerSetting("follow_list_export_count", 500, false,
+            Setting.parent(FOLLOW_LIST_EXPORT_BUTTON)); // shortcut: Hushfeed clamps this to 0..2000 (withRange); czyeru's IntegerSetting can't
+    /** The list export's file type: "csv" or "json". */
+    public static final StringSetting FOLLOW_LIST_EXPORT_FORMAT = new StringSetting("follow_list_export_format", "csv", false,
+            Setting.parent(FOLLOW_LIST_EXPORT_BUTTON));
+    public static final BooleanSetting HIDE_SHARE_ACTIONS = new BooleanSetting("hide_share_actions", FALSE);
+    public static final BooleanSetting HIDE_SHARE_CHANNELS = new BooleanSetting("hide_share_channels", FALSE);
+    public static final BooleanSetting HIDE_SHARE_CONTACTS = new BooleanSetting("hide_share_contacts", FALSE);
+    /** The Accessibility page's Captions switch and the caption controls, where TikTok leaves them off (CaptionsAvailable). */
+    public static final BooleanSetting KEEP_CAPTIONS_AVAILABLE = new BooleanSetting("keep_captions_available", FALSE, true);
+    /** Saved photos keep TikTok's HEIF or WebP instead of becoming a JPEG (#229). Read on each save. */
+    public static final BooleanSetting KEEP_PHOTOS_AS_SENT = new BooleanSetting("keep_photos_as_sent", FALSE);
+    public static final BooleanSetting SAVE_PROFILE_PICTURE = new BooleanSetting("save_profile_picture", FALSE);
+    /** Holding a profile picture shows it full screen with a Save button instead of saving it at once (#467). */
+    public static final BooleanSetting PROFILE_PICTURE_VIEWER = new BooleanSetting("profile_picture_viewer", FALSE,
+            false, Setting.parent(SAVE_PROFILE_PICTURE));
+    /** A Save cover button beside Download in a video's share sheet; Download then saves only the video (#146). */
+    public static final BooleanSetting SAVE_COVER_BUTTON = new BooleanSetting("save_cover_button", FALSE);
+    /** A Save episodes button in a mini drama episode's share sheet, listing the drama's episodes to pick from (#444). */
+    public static final BooleanSetting SAVE_EPISODES_BUTTON = new BooleanSetting("save_episodes_button", FALSE);
+    public static final BooleanSetting SAVE_STORY = new BooleanSetting("save_story", FALSE);
+    public static final BooleanSetting SAVE_STORY_FROM_SHARE = new BooleanSetting("save_story_from_share", FALSE);
+    /** A story save asks which of the person's stories to keep, with the one on screen checked (#393). */
+    public static final BooleanSetting SAVE_STORY_PICK = new BooleanSetting("save_story_pick", FALSE, false,
+            Setting.parentsAny(SAVE_STORY, SAVE_STORY_FROM_SHARE));
+    public static final StringSetting SHARE_ACTION_CATALOG = new StringSetting("share_action_catalog", "");
+    public static final StringSetting SHARE_HIDDEN_ITEMS = new StringSetting("share_hidden_items", "");
+    public static final String SHARE_HIDDEN_ITEMS_FOLLOW_VIDEO = "@video";
+    public static final StringSetting SHARE_HIDDEN_ITEMS_LIVE =
+            new StringSetting("share_hidden_items_live", SHARE_HIDDEN_ITEMS_FOLLOW_VIDEO);
+    public static final StringSetting SHARE_HIDDEN_ITEMS_PROFILE =
+            new StringSetting("share_hidden_items_profile", SHARE_HIDDEN_ITEMS_FOLLOW_VIDEO);
+    /** Skip promo lines (#493): seek past caption lines holding a word from the list below. */
+    public static final BooleanSetting SKIP_PROMO_LINES = new BooleanSetting("skip_promo_lines", FALSE);
+    public static final StringSetting SKIP_PROMO_WORDS =
+            new StringSetting("skip_promo_words", "", false); // Hushfeed: FeedRuleStringSetting
+
+    // Ported from Hushfeed at b05529fe9.
+    public static final BooleanSetting DOWNLOAD_AUDIO_TRACK = new BooleanSetting("download_audio_track", FALSE);
+    /** The @username and the caption's first line drawn into the saved video's picture. */
+    public static final BooleanSetting DOWNLOAD_BURN_CAPTION = new BooleanSetting("download_burn_caption", FALSE);
+    public static final BooleanSetting DOWNLOAD_PHOTOS_AS_VIDEO = new BooleanSetting("download_photos_as_video", FALSE);
+    public static final BooleanSetting DOWNLOAD_PROGRESS = new BooleanSetting("download_progress", false);
+    /** How many of Hushfeed's saves run at once, "1" to "3"; the rest wait in line (#27). */
+    public static final StringSetting DOWNLOAD_SAVES_AT_ONCE = new StringSetting("download_saves_at_once", "3");
+    public static final BooleanSetting DOWNLOAD_SUBTITLES = new BooleanSetting("download_subtitles", FALSE);
+    /** The caption, creator, date and link written into the saved MP4 as tags players read. */
+    public static final BooleanSetting DOWNLOAD_TAGS = new BooleanSetting("download_tags", FALSE);
+    /** TikTok's watermarked copy saved when the clean file can't be fetched, instead of nothing. */
+    public static final BooleanSetting DOWNLOAD_WATERMARK_FALLBACK = new BooleanSetting("download_watermark_fallback", FALSE);
+    public static final BooleanSetting DOWNLOAD_WITHOUT_SOUND =
+            new BooleanSetting("download_without_sound", FALSE);
+    public static final StringSetting EXTERNAL_DOWNLOADER_PACKAGE =
+            new StringSetting("external_downloader_package", "");
+    public static final IntegerSetting PHOTO_VIDEO_SECONDS = new IntegerSetting("photo_video_seconds", 3, false,
+            Setting.parent(DOWNLOAD_PHOTOS_AS_VIDEO)); // shortcut: Hushfeed clamps this to 1..300 (withRange); czyeru's IntegerSetting can't
+    /** Android's share sheet on the saved file once a video or story save finishes, in place of the banner (#423). */
+    public static final BooleanSetting SHARE_AFTER_SAVE = new BooleanSetting("share_after_save", FALSE);
+    public static final StringSetting SUBTITLE_LANGUAGE = new StringSetting(
+            "subtitle_language", "original", false, Setting.parent(DOWNLOAD_SUBTITLES));
+    public static final BooleanSetting YTDLNIS_BACKGROUND = new BooleanSetting(
+            "ytdlnis_background", FALSE, false, YTDLNIS_ONLY);
+    public static final StringSetting YTDLNIS_DOWNLOAD_TYPE = new StringSetting(
+            "ytdlnis_download_type", "video", false, YTDLNIS_ONLY);
+    /** The only package whose documented intent extras Hushfeed knows how to request. */
+    public static final String YTDLNIS_PACKAGE_NAME = "com.deniscerri.ytdl";
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * "original" keeps a saved sound in TikTok's own container; "opus" makes an .ogg where the
+     * phone can; "mp3" makes an .mp3 on any phone. The row stays open everywhere, since MP3 is
+     * always possible, and its note says when Opus isn't.
+     */
+    public static final StringSetting DOWNLOAD_SOUND_FORMAT = new StringSetting("download_sound_format", "original");
+    /** Network saves wait for an unmetered network and stop when it turns metered; local saves still run. */
+    public static final BooleanSetting DOWNLOAD_UNMETERED_ONLY = new BooleanSetting("download_unmetered_only", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Save whole profile in a profile's share sheet: picture, cover, details and posts in one folder (#549). */
+    public static final BooleanSetting SAVE_WHOLE_PROFILE = new BooleanSetting("save_whole_profile", FALSE);
+    /** How many posts a whole profile save takes from the top of the grid; 0 saves the profile only. */
+    public static final IntegerSetting WHOLE_PROFILE_POSTS = new IntegerSetting("whole_profile_posts", 50, false,
+            Setting.parent(SAVE_WHOLE_PROFILE)); // shortcut: Hushfeed clamps this to 0..500 (withRange); czyeru's IntegerSetting can't
+    /** The posts' quality in a whole profile save, or "same" for Video download quality. */
+    public static final StringSetting WHOLE_PROFILE_QUALITY = new StringSetting("whole_profile_quality", "same", false,
+            Setting.parent(SAVE_WHOLE_PROFILE));
+
+    // Ported from Hushfeed at b05529fe9.
+    /** The video behind Hushfeed's notices blurred into them, on Android 12 and up (#545). */
+    public static final BooleanSetting NOTICE_BLUR = new BooleanSetting("notice_blur", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Download lists the video's renditions and saves the one picked, for that save alone. */
+    public static final BooleanSetting DOWNLOAD_ASK_QUALITY = new BooleanSetting("download_ask_quality", FALSE);
 }

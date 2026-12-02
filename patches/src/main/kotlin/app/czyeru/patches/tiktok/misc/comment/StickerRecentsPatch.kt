@@ -31,8 +31,6 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
-/** The favourite sticker page (from Hushfeed's StickerCreatorPatch). */
-internal const val FAVOURITE_STICKER_PAGE = "Lcom/ss/android/ugc/aweme/im/sticker/basic/panel/BasicFavouriteStickerPageCell;"
 
 private const val STICKER_RECENTS = "Lapp/czyeru/extension/tiktok/comment/StickerRecents;"
 private const val RECENT_STICKER_ITEM = "Lcom/ss/android/ugc/aweme/im/common/model/StickerItem;"

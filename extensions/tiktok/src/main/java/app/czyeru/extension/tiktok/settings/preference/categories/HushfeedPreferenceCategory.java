@@ -67,7 +67,6 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.swipeLeftEnabled
                 || SettingsStatus.seenVideoFilterEnabled
                 || SettingsStatus.soundPageBlockEnabled
-                || SettingsStatus.screenCaptureEnabled
                 || SettingsStatus.commenterDetailsEnabled;
     }
 
@@ -139,7 +138,6 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
         if ((SettingsStatus.longPressEnabled) && Settings.RAIL_HOLD_FAVORITES.get()) on++;
         if ((SettingsStatus.seenVideoFilterEnabled) && Settings.HIDE_SEEN_VIDEOS.get()) on++;
         if ((SettingsStatus.soundPageBlockEnabled && SettingsStatus.feedFilterEnabled) && Settings.SOUND_PAGE_BLOCK_BUTTON.get()) on++;
-        if ((SettingsStatus.screenCaptureEnabled) && Settings.ALLOW_SCREEN_CAPTURE.get()) on++;
         if ((SettingsStatus.commenterDetailsEnabled) && Settings.SHOW_COMMENTER_HANDLE.get()) on++;
         if ((SettingsStatus.commenterDetailsEnabled) && Settings.SHOW_COMMENTER_REGION.get()) on++;
         if ((SettingsStatus.commenterDetailsEnabled) && Settings.COLOR_COMMENTER_NAMES.get()) on++;
@@ -666,7 +664,7 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                     Settings.SMALLER_TEXT_SIZES
             ));
         }
-        if (SettingsStatus.confirmInteractionsEnabled || SettingsStatus.longPressEnabled || SettingsStatus.swipeLeftEnabled || SettingsStatus.seenVideoFilterEnabled || SettingsStatus.soundPageBlockEnabled || SettingsStatus.screenCaptureEnabled || SettingsStatus.commenterDetailsEnabled) {
+        if (SettingsStatus.confirmInteractionsEnabled || SettingsStatus.longPressEnabled || SettingsStatus.swipeLeftEnabled || SettingsStatus.seenVideoFilterEnabled || SettingsStatus.soundPageBlockEnabled || SettingsStatus.commenterDetailsEnabled) {
             addPreference(group(context, "Gestures and more"));
         }
 
@@ -773,10 +771,6 @@ public final class HushfeedPreferenceCategory extends ConditionalPreferenceCateg
                     "Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.",
                     Settings.SOUND_PAGE_BLOCK_BUTTON
             ));
-        }
-        if (SettingsStatus.screenCaptureEnabled) {
-            addPreference(new TogglePreference(context, "Allow screenshots and Circle to Search",
-                    "Let screenshots, screen recording and Circle to Search work on TikTok again. Restart TikTok to apply this.", Settings.ALLOW_SCREEN_CAPTURE));
         }
         if (SettingsStatus.commenterDetailsEnabled) {
             addPreference(new TogglePreference(

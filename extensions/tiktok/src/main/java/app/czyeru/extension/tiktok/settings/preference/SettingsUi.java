@@ -25,6 +25,27 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.RectF;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.text.TextUtils;
+import android.view.inputmethod.EditorInfo;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityManager;
+import android.widget.AbsListView;
+import android.widget.RelativeLayout;
+import android.widget.Switch;
+import app.czyeru.extension.shared.Utils;
+import app.czyeru.extension.tiktok.settings.L10n;
 
 public final class SettingsUi {
     public static final @ColorInt int ACCENT = Color.argb(255, 240, 45, 99);
@@ -291,4 +312,414 @@ public final class SettingsUi {
         }
     }
 
+    // Merged from Hushfeed at b05529fe9.
+    public static final float TEXT_BODY_SMALL = 14;
+
+    public static final int RADIUS_OVERLAY = 12;
+
+    /** Text and glyphs on {@link #OVERLAY_SCRIM}: white on it is 12.6:1. */
+    public static final @ColorInt int OVERLAY_TEXT = Color.WHITE;
+
+    /**
+     * Sync before painting any surface, since TikTok's theme can differ from the system's. The
+     * reader can hold Hushfeed's own screens dark or light whatever TikTok shows (#434).
+     */
+    public static void syncDarkMode(Context context) {
+        int nightMode = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        // Hushfeed's settings theme picker (darkFor) isn't ported: follow TikTok's mode.
+        Utils.setIsDarkModeEnabled(nightMode == Configuration.UI_MODE_NIGHT_YES);
+    }
+
+    /**
+     * TikTok's own red, for the controls this patch draws over the app itself rather than in
+     * the settings screen. Those sit on the app's surfaces, not on ours.
+     */
+    public static final @ColorInt int OVERLAY_ACCENT = Color.rgb(254, 44, 85);
+
+    /**
+     * The backdrop of a banner drawn over a video: the chip's radius and hairline on the
+     * raised scrim, so the Undo banner reads as one family with the controls beside it.
+     */
+    public static GradientDrawable overlayBanner(Context context) {
+        GradientDrawable banner = overlayChip(context, RADIUS_OVERLAY);
+        banner.setColor(OVERLAY_BANNER_SCRIM);
+        return banner;
+    }
+
+    /**
+     * Whether the dialog this row opened on this screen is still showing. A second tap can land
+     * on the row before the first tap's dialog takes input, and it opened another one on top.
+     * Public, because ReleaseNotesTest loads ReleaseNotes in a class loader of its own, which
+     * package access doesn't reach.
+     */
+    public static boolean dialogOpen(String key, Context context) {
+        java.lang.ref.WeakReference<Dialog> open = OPEN_DIALOGS.get(key);
+        java.lang.ref.WeakReference<Context> on = OPENED_ON.get(key);
+        Dialog dialog = open == null ? null : open.get();
+        return dialog != null && dialog.isShowing() && on != null && on.get() == context;
+    }
+
+    /** Remembers the dialog a row opened on this screen, for {@link #dialogOpen}. */
+    public static void dialogOpened(String key, Context context, Dialog dialog) {
+        OPEN_DIALOGS.put(key, new java.lang.ref.WeakReference<>(dialog));
+        OPENED_ON.put(key, new java.lang.ref.WeakReference<>(context));
+        android.app.Activity screen = activityOf(context);
+        if (screen != null) SCREEN_DIALOGS.put(dialog, new java.lang.ref.WeakReference<>(screen));
+        watchScreens(context);
+    }
+
+    /**
+     * Gives a custom clickable view the platform button role, its action and its state.
+     *
+     * <p>The class name alone was not enough. A screen reader decides whether to offer "double
+     * tap to activate" from the node's click action, and whether to say "dimmed" from its
+     * enabled flag, and a hand built TextView hands over neither unless the view is actually
+     * marked clickable. Every action built this way announced as a button that could not be
+     * pressed, and a disabled one announced exactly like an enabled one.
+     */
+    public static void markAsButton(View button) {
+        button.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(
+                    View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(android.widget.Button.class.getName());
+                info.setEnabled(host.isEnabled());
+                if (host.isClickable()) {
+                    info.setClickable(true);
+                    if (host.isEnabled()) {
+                        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
+                    }
+                }
+            }
+        });
+    }
+
+    /**
+     * Connects a visible field label to its editor and makes the editor the one spoken stop.
+     *
+     * <p>A content description on an EditText replaces or competes with what was typed. The
+     * node hint carries the stable field name instead, while the platform text, input type and
+     * enabled state remain separate node properties. The label stays on screen but is removed
+     * from accessibility traversal because the editor now says it itself.
+     */
+    public static void labelEditor(TextView label, EditText editor) {
+        labelEditor(label, editor, label.getText());
+    }
+
+    /** Hint-only field with no visible label: just the spoken name for screen readers. */
+    public static void labelEditor(EditText editor, CharSequence spokenName) {
+        labelEditor(null, editor, spokenName);
+    }
+
+    /** Same contract with a more precise spoken name for generated fields. */
+    public static void labelEditor(TextView label, EditText editor, CharSequence spokenName) {
+        if (editor.getId() == View.NO_ID) editor.setId(View.generateViewId());
+        if (label != null) {
+            label.setLabelFor(editor.getId());
+            label.setFocusable(false);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+        final CharSequence fieldName = spokenName == null ? "" : spokenName.toString();
+        editor.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(
+                    View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                EditText input = (EditText) host;
+                // Keep these explicit. Dynamic fields can be disabled after construction, and
+                // their current value and required keyboard must survive that state change.
+                info.setText(input.getText());
+                info.setEditable(true);
+                info.setEnabled(input.isEnabled());
+                info.setInputType(input.getInputType());
+                if (Build.VERSION.SDK_INT >= 26) {
+                    info.setHintText(fieldName);
+                    info.setShowingHintText(input.length() == 0);
+                }
+            }
+        });
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** Settings geometry stays independent of the controls drawn over a playing video. */
+    public static final int RADIUS_SETTINGS_CARD = 12;
+
+    public static final int RADIUS_SETTINGS_FIELD = 12;
+
+    /**
+     * The scrim raised to carry a sentence. A chip holds one glyph and reads through the video
+     * at 55 percent; a banner holds a line of 14sp text and an action, which need the video
+     * mostly gone behind them. 232 rather than 220: over a white frame or TikTok's light comment
+     * sheet, the red action text on 220 was 4.3:1, under the 4.5:1 that 14sp text needs. On 232
+     * it is 4.9:1 there and 5.7:1 over black.
+     */
+    public static final @ColorInt int OVERLAY_BANNER_SCRIM = Color.argb(232, 0, 0, 0);
+
+    /** The phone's reading/action timeout may lengthen feedback, but never shorten its default. */
+    public static long feedbackTimeout(Context context, int defaultMillis, boolean hasAction) {
+        if (Build.VERSION.SDK_INT < 29 || context == null) return defaultMillis;
+        try {
+            AccessibilityManager manager = (AccessibilityManager)
+                    context.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            if (manager == null) return defaultMillis;
+            int flags = AccessibilityManager.FLAG_CONTENT_TEXT;
+            if (hasAction) flags |= AccessibilityManager.FLAG_CONTENT_CONTROLS;
+            return Math.max(defaultMillis, manager.getRecommendedTimeoutMillis(defaultMillis, flags));
+        } catch (RuntimeException failure) {
+            app.czyeru.extension.shared.Logger.printException(
+                    () -> "Could not read the accessibility feedback timeout", failure);
+            return defaultMillis;
+        }
+    }
+
+    public static boolean isDarkContext(android.content.Context context) {
+        int night = context.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+        return night == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    public static @ColorInt int accent() { return isDarkMode() ? ACCENT : LIGHT_ACCENT; }
+
+    /**
+     * The backdrop for a control this bundle draws over a video: the shared scrim, the shared
+     * hairline, and one radius from the scale.
+     *
+     * <p>Every caller used to build this by hand, which is how four feed controls ended up as
+     * circles, the budget cue as a 12dp rectangle and the hold's release as a 24dp pill, all on
+     * the same screen and all meant to read as the same thing.
+     */
+    public static GradientDrawable overlayChip(Context context, int radiusDp) {
+        GradientDrawable chip = new GradientDrawable();
+        chip.setShape(GradientDrawable.RECTANGLE);
+        chip.setCornerRadius(dp(context, radiusDp));
+        chip.setColor(OVERLAY_SCRIM);
+        chip.setStroke(Math.max(1, dp(context, 1)), OVERLAY_HAIRLINE);
+        return chip;
+    }
+
+    /**
+     * The same press and focus states for a control that sits on TikTok's own surface.
+     *
+     * <p>Undo, Inbox Clear all and Save media are drawn on a sheet the host painted, so they take
+     * no scrim of their own: a backdrop would make them look like something dropped onto the
+     * page rather than part of it.
+     */
+    public static Drawable overlayAction(Context context, int radiusDp) {
+        return overlayControl(context, radiusDp, null, new ColorDrawable(Color.TRANSPARENT),
+                OVERLAY_TEXT, OVERLAY_HAIRLINE);
+    }
+
+    public static Drawable deleteIcon(Context context, @ColorInt int color) {
+        // Hushfeed draws its own icon set (SettingsIcons, not ported); the platform's delete icon here.
+        Drawable icon = context.getDrawable(android.R.drawable.ic_menu_delete).mutate();
+        icon.setTint(color);
+        return icon;
+    }
+
+    public static Drawable overlayAction(Context context, int radiusDp, @ColorInt int tone) {
+        return overlayControl(context, radiusDp, null, new ColorDrawable(Color.TRANSPARENT),
+                tone, (tone & 0x00ffffff) | 0x40000000);
+    }
+
+    /** The dialog each settings row opened last, by the row's key, and the screen it opened on. */
+    private static final java.util.Map<String, java.lang.ref.WeakReference<Dialog>> OPEN_DIALOGS =
+            new java.util.HashMap<>();
+
+    private static final java.util.Map<String, java.lang.ref.WeakReference<Context>> OPENED_ON =
+            new java.util.HashMap<>();
+
+    /**
+     * Every dialog the rows opened, with the screen under it, for {@link #closeDialogsOn}. The
+     * maps above keep one dialog a row, and a row opened again on another screen would push out
+     * the first one's dialog, which then outlived its screen.
+     */
+    private static final java.util.Map<Dialog, java.lang.ref.WeakReference<android.app.Activity>> SCREEN_DIALOGS =
+            new java.util.WeakHashMap<>();
+
+    /**
+     * A dialog still up when its screen is destroyed is a leaked window: Android logs it, and the
+     * dialog's listeners keep the screen reachable until it's collected. A rotation TikTok doesn't
+     * handle or TikTok finishing the screen did that. So a screen's end closes what opened on it.
+     */
+    private static void watchScreens(Context context) {
+        android.app.Activity activity = activityOf(context);
+        if (activity == null) return;
+        android.app.Application app = activity.getApplication();
+        if (app == null || watchedApp.get() == app) return;
+        watchedApp = new java.lang.ref.WeakReference<>(app);
+        app.registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityCreated(android.app.Activity screen, android.os.Bundle state) {}
+            @Override public void onActivityStarted(android.app.Activity screen) {}
+            @Override public void onActivityResumed(android.app.Activity screen) {}
+            @Override public void onActivityPaused(android.app.Activity screen) {}
+            @Override public void onActivityStopped(android.app.Activity screen) {}
+            @Override public void onActivitySaveInstanceState(android.app.Activity screen, android.os.Bundle state) {}
+            @Override public void onActivityDestroyed(android.app.Activity screen) {
+                closeDialogsOn(screen);
+            }
+        });
+    }
+
+    @androidx.annotation.Nullable
+    private static android.app.Activity activityOf(Context context) {
+        for (int depth = 0; depth < 8 && context != null; depth++) {
+            if (context instanceof android.app.Activity) return (android.app.Activity) context;
+            if (!(context instanceof android.content.ContextWrapper)) return null;
+            Context base = ((android.content.ContextWrapper) context).getBaseContext();
+            if (base == context) return null;
+            context = base;
+        }
+        return null;
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /**
+     * TikTok's red taken down until it carries text on white: 5.39:1 on white, 4.96:1 on the
+     * light page, and white on it is 5.39:1.
+     */
+    public static final @ColorInt int LIGHT_ACCENT = Color.rgb(214, 0, 42);
+
+    /**
+     * The scrim behind anything this bundle draws on top of a video, and the hairline around it.
+     *
+     * <p>Five places built this same pair by hand with the same two argb literals, and then
+     * rounded it three different ways, so the four feed controls, the budget cue and the hold's
+     * release control read as three separate add-ons rather than one set. Fixed rather than
+     * themed on purpose: a video is dark whatever the phone's theme says, and away from the
+     * settings screen the shared theme flag answers for the system rather than for the feed.
+     */
+    public static final @ColorInt int OVERLAY_SCRIM = Color.argb(140, 0, 0, 0);
+
+    public static final @ColorInt int OVERLAY_HAIRLINE = Color.argb(90, 255, 255, 255);
+
+    public static @ColorInt int textPrimaryOn(boolean dark) {
+        return dark ? DARK_TEXT_PRIMARY : LIGHT_TEXT_PRIMARY;
+    }
+
+    /**
+     * A control drawn over a video, with the press and focus states the settings rows have.
+     *
+     * <p>Every control this bundle draws inside TikTok looked identical before, during and after
+     * a press, and showed nothing at all to a reader moving with a keyboard, a d-pad or switch
+     * access. The block button was the only one that changed, and only by fading the whole chip
+     * to 40 percent while a request was in flight.
+     *
+     * <p>The ring is a stroke that is only coloured while the control has focus, so one drawable
+     * carries both states and there is no second copy of the chip to keep in step.
+     *
+     * @param glyph drawn over the backdrop, or null. The block button's ring is drawn rather than
+     *              typed, because the font TikTok is using may not carry the character.
+     */
+    public static Drawable overlayControl(Context context, int radiusDp, Drawable glyph) {
+        return overlayControl(context, radiusDp, glyph, overlayChip(context, radiusDp));
+    }
+
+    public static Drawable overlayControl(Context context, int radiusDp) {
+        return overlayControl(context, radiusDp, null);
+    }
+
+    private static Drawable overlayControl(Context context, int radiusDp, Drawable glyph,
+            Drawable backdrop) {
+        return overlayControl(context, radiusDp, glyph, backdrop, OVERLAY_TEXT, OVERLAY_HAIRLINE);
+    }
+
+    private static Drawable overlayControl(Context context, int radiusDp, Drawable glyph,
+            Drawable backdrop, @ColorInt int ringColor, @ColorInt int rippleColor) {
+        GradientDrawable ring = new GradientDrawable();
+        ring.setShape(GradientDrawable.RECTANGLE);
+        ring.setCornerRadius(dp(context, radiusDp));
+        ring.setStroke(Math.max(2, dp(context, 2)), new ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_focused}, new int[0]},
+                new int[]{ringColor, Color.TRANSPARENT}));
+
+        Drawable content = glyph == null
+                ? new LayerDrawable(new Drawable[]{backdrop, ring})
+                : new LayerDrawable(new Drawable[]{backdrop, glyph, ring});
+
+        GradientDrawable mask = new GradientDrawable();
+        mask.setShape(GradientDrawable.RECTANGLE);
+        mask.setCornerRadius(dp(context, radiusDp));
+        mask.setColor(Color.WHITE);
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
+    }
+
+    /** The app whose screens {@link #watchScreens} already hears about. */
+    private static java.lang.ref.WeakReference<android.app.Application> watchedApp =
+            new java.lang.ref.WeakReference<>(null);
+
+    /**
+     * The shared press and focus pair: a ripple over the content, and an accent wash while the
+     * control holds focus. One drawable, so the two states cannot be given to one control and
+     * forgotten on the next.
+     */
+    /** The same pair over a fill the caller built, for a control that repaints itself. */
+    public static Drawable pressAndFocusOver(Context context, int radiusDp, Drawable content) {
+        return pressAndFocus(context, radiusDp, content);
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    private static Drawable pressAndFocus(Context context, int radiusDp, Drawable content) {
+        GradientDrawable focus = new GradientDrawable();
+        focus.setShape(GradientDrawable.RECTANGLE);
+        focus.setCornerRadius(dp(context, radiusDp));
+        // Selected as well as focused: a ListView never focuses its rows, it marks the one the
+        // d-pad is on as selected and draws its own selector underneath, where an opaque row
+        // fill covers it. The wash is the row's own answer to that.
+        focus.setColor(new ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_focused},
+                        new int[]{android.R.attr.state_selected}, new int[0]},
+                new int[]{activatedFill(), activatedFill(), Color.TRANSPARENT}));
+
+        GradientDrawable mask = new GradientDrawable();
+        mask.setShape(GradientDrawable.RECTANGLE);
+        mask.setCornerRadius(dp(context, radiusDp));
+        mask.setColor(Color.WHITE);
+        return new RippleDrawable(ColorStateList.valueOf(activatedFill()),
+                new LayerDrawable(new Drawable[]{content, focus}), mask);
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /**
+     * The fill a row takes while it is one of the chosen ones, over {@link #surface}.
+     *
+     * <p>The same accent and the same alpha the ripple uses, so a held selection reads as the
+     * press that made it rather than as a second idea.
+     */
+    public static int activatedFill() {
+        return rippleTint();
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    public static @ColorInt int rippleTint() {
+        return (accent() & 0x00FFFFFF) | 0x26000000;
+    }
+
+    // Merged from Hushfeed at b05529fe9.
+    /** Dismisses and forgets every dialog opened on this screen, and drops entries already collected. */
+    private static void closeDialogsOn(android.app.Activity destroyed) {
+        java.util.Iterator<java.util.Map.Entry<String, java.lang.ref.WeakReference<Context>>> entries =
+                OPENED_ON.entrySet().iterator();
+        while (entries.hasNext()) {
+            java.util.Map.Entry<String, java.lang.ref.WeakReference<Context>> entry = entries.next();
+            Context on = entry.getValue().get();
+            if (on != null && activityOf(on) != destroyed) continue;
+            entries.remove();
+            OPEN_DIALOGS.remove(entry.getKey());
+        }
+        java.util.Iterator<java.util.Map.Entry<Dialog, java.lang.ref.WeakReference<android.app.Activity>>> opened =
+                SCREEN_DIALOGS.entrySet().iterator();
+        while (opened.hasNext()) {
+            java.util.Map.Entry<Dialog, java.lang.ref.WeakReference<android.app.Activity>> entry = opened.next();
+            android.app.Activity on = entry.getValue().get();
+            if (on != null && on != destroyed) continue;
+            opened.remove();
+            Dialog dialog = entry.getKey();
+            if (on == null || dialog == null || !dialog.isShowing()) continue;
+            try {
+                dialog.dismiss();
+            } catch (IllegalArgumentException | IllegalStateException alreadyGone) {
+                // Its window went with the screen first. Forgetting it is all that's left.
+            }
+        }
+    }
 }
