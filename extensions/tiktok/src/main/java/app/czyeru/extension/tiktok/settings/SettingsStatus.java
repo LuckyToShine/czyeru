@@ -600,4 +600,76 @@ public class SettingsStatus {
     public static void enablePictureInPicture() {
         pictureInPictureEnabled = true;
     }
+
+    // Ported from Hushfeed at b05529fe9.
+    public static boolean avatarRingsEnabled = false;
+    /** Hide video overlays found the Following tab's LIVE and stories row toggle and hooked it (#262). */
+    public static boolean followingSkylightEnabled = false;
+    /** Hide video overlays found the Footnotes banner's gate on this build and hooked it. */
+    public static boolean footnotesEnabled = false;
+    /** Hide video overlays found the people you may know tag's gate and hooked it (#462). */
+    public static boolean mayKnowTagEnabled = false;
+    /** Hide video overlays found the music disc's two animation settings on this build and hooked them (#68). */
+    public static boolean musicDiscSpinEnabled = false;
+    /** Hide video overlays found both play button classes' pause icon fade and hooked them (#489). */
+    public static boolean pauseIconEnabled = false;
+    public static boolean popupLabelsEnabled = false;
+    /** Hide video overlays found the trigger for the repost chip and hooked it (#319). */
+    public static boolean repostChipEnabled = false;
+    public static boolean storyOverLiveEnabled = false;
+    /** Hide video overlays found the story rows' All button and Create circle and hooked them (#308, #309). */
+    public static boolean storyRowButtonsEnabled = false;
+    public static boolean systemFontEnabled = false;
+    public static boolean videoOverlaysEnabled = false;
+    /** Block popups found the wind-down triggers' checks on this build and hooked them. */
+    public static boolean windDownScreensEnabled = false;
+
+    public static void enableAvatarRings() {
+        avatarRingsEnabled = true;
+    }
+    public static void enableFollowingSkylight() {
+        followingSkylightEnabled = true;
+    }
+    public static void enableFootnotes() {
+        footnotesEnabled = true;
+    }
+    public static void enableMayKnowTag() {
+        mayKnowTagEnabled = true;
+    }
+    public static void enableMusicDiscSpin() {
+        musicDiscSpinEnabled = true;
+        app.czyeru.extension.tiktok.feed.MusicDiscSpin.installed();
+    }
+    public static void enablePauseIcon() {
+        pauseIconEnabled = true;
+    }
+    public static void enablePopupLabels() {
+        popupLabelsEnabled = true;
+    }
+    public static void enableRepostChip() {
+        repostChipEnabled = true;
+    }
+    /**
+     * The profile picture's tap was hooked, so the Story first switch has something to change.
+     * A build where the tap wasn't found keeps the rings rows without it.
+     */
+    public static void enableStoryOverLive() {
+        storyOverLiveEnabled = true;
+    }
+    public static void enableStoryRowButtons() {
+        storyRowButtonsEnabled = true;
+    }
+    public static void enableSystemFont() {
+        systemFontEnabled = true;
+    }
+    public static void enableVideoOverlays() {
+        videoOverlaysEnabled = true;
+    }
+    public static void enableWindDownScreens() {
+        windDownScreensEnabled = true;
+    }
+
+    // Ported from Hushfeed at b05529fe9.
+    /** Playback speed found the on-screen player's progress report, so a strip can drag the speed. */
+    public static boolean liveSpeedEnabled = false;
 }

@@ -1062,4 +1062,277 @@ public class Settings extends BaseSettings {
     // Ported from Hushfeed at b05529fe9.
     public static final BooleanSetting BIO_MENTION_LINKS = new BooleanSetting("bio_mention_links", TRUE);
     public static final BooleanSetting BIO_SOCIAL_LINKS = new BooleanSetting("bio_social_links", FALSE);
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * The level the caption frame alone is drawn at: the creator's name, the date, the caption and
+     * the music line (#462). 100 leaves the frame to FADE_CONTROLS_OPACITY, lower wins over it, and
+     * 0 takes the frame out of sight the way a fade of 0 does.
+     */
+    public static final IntegerSetting FADE_CAPTION_OPACITY =
+            new IntegerSetting("fade_caption_opacity", 100); // shortcut: Hushfeed clamps this to 0..100 (withRange); czyeru's IntegerSetting can't
+    /**
+     * How see-through the controls over the video are drawn, as a percentage: 100 leaves them as
+     * TikTok draws them, lower fades the rail, caption, music row and tabs while they keep taking
+     * taps, and 0 hides the rail and caption the way Clear display does (#84). In Clear display a
+     * level between keeps the rail and caption in sight at that level and lets taps through them
+     * to the video (VideoOverlayHider, TapThroughControls), unless FADE_IN_CLEAR_DISPLAY is off.
+     */
+    public static final IntegerSetting FADE_CONTROLS_OPACITY =
+            new IntegerSetting("fade_controls_opacity", 100); // shortcut: Hushfeed clamps this to 0..100 (withRange); czyeru's IntegerSetting can't
+    /**
+     * Whether a fade between 0 and 100 keeps the controls in sight in Clear display (#84). Off,
+     * Clear display takes them away as it does at 100, and the fade only reaches them outside it,
+     * for those who want the fade on the feed and Clear display still clear.
+     */
+    public static final BooleanSetting FADE_IN_CLEAR_DISPLAY = new BooleanSetting("fade_in_clear_display", TRUE);
+    public static final BooleanSetting FILTER_LOCATION_VIDEOS = new BooleanSetting("filter_location_videos", FALSE, true);
+    /**
+     * With See-through bottom bar, draws the tabs on a rounded see-through pill inset from the
+     * bar's sides and bottom instead of nothing (#124). Only the bar's background changes, so the
+     * tabs keep their places. Read on each layout.
+     */
+    public static final BooleanSetting FLOATING_BOTTOM_BAR = new BooleanSetting(
+            "floating_bottom_bar", FALSE, false, Setting.parent(SEE_THROUGH_BOTTOM_BAR));
+    /**
+     * Draws TikTok's comment sheet, its TUX sheets (the share sheet, a video's long-press menu and
+     * the rest), the profile's side menu and Hushfeed's own dialogs as glass (#549): a see-through
+     * tint of each one's own color at Glass opacity, Pill corners' radius and the bar's thin rim,
+     * with what's behind blurred on Android 12 and up (GlassSheets). Read as each sheet lays out.
+     */
+    public static final BooleanSetting GLASS_SHEETS = new BooleanSetting("glass_sheets", FALSE);
+    /**
+     * With Floating bottom bar, the corners of the pill and the lens: "standard" (12dp and 8dp),
+     * "rounder" (20dp and 14dp) or "round" (half circle ends). Glass sheets and menus round at
+     * 12dp, 20dp and 28dp. Read on each draw.
+     */
+    public static final StringSetting GLASS_CORNERS = new StringSetting(
+            "glass_corners", "round", false, Setting.parentsAny(FLOATING_BOTTOM_BAR, GLASS_SHEETS));
+    /**
+     * With Floating bottom bar, draws the pill as glass: a lighter tint, a frost and a sheen that
+     * brighten toward the top, and a rim that catches the light along the top edge (#218). Same
+     * place and size as the plain pill. Read on each layout.
+     */
+    public static final BooleanSetting LIQUID_GLASS_BOTTOM_BAR = new BooleanSetting(
+            "liquid_glass_bottom_bar", FALSE, false, Setting.parent(FLOATING_BOTTOM_BAR));
+    /**
+     * With Liquid glass look, how solid the glass's tint is: "clear", "light", "standard" or
+     * "frosted", which scale the tint by a half, three quarters, one and 1.35. Glass sheets and
+     * menus follow it too. Read on each draw.
+     */
+    public static final StringSetting GLASS_OPACITY = new StringSetting(
+            "glass_opacity", "standard", false, Setting.parentsAny(LIQUID_GLASS_BOTTOM_BAR, GLASS_SHEETS));
+    /**
+     * Draws a smaller piece of glass behind the selected tab that slides to the next tab picked
+     * (#231), over any of the bar's looks: the glass pill, the plain pill, the clear bar or
+     * TikTok's own bar (#416). Part of the bar's background, so the tabs and their taps don't
+     * move. Read on each layout.
+     */
+    public static final BooleanSetting GLASS_TAB_LENS = new BooleanSetting("glass_tab_lens", FALSE);
+    /**
+     * With Liquid glass look on Android 12 and newer, blurs the strip of video behind the glass
+     * pill instead of drawing a frost over it (#231). The strip is read back from the player's
+     * surface a few times a second while the pill is on screen. Without a surface to read, the
+     * plain glass stays. Read on each layout.
+     */
+    public static final BooleanSetting GLASS_VIDEO_BLUR = new BooleanSetting(
+            "glass_video_blur", FALSE, false, Setting.parent(LIQUID_GLASS_BOTTOM_BAR));
+    /** The progress bar, close button and pause/speed pill TikTok draws while Clear display is on (#97). */
+    public static final BooleanSetting HIDE_CLEAR_DISPLAY_CONTROLS = new BooleanSetting("hide_clear_display_controls", FALSE);
+    public static final BooleanSetting HIDE_CREATION_TAGS = new BooleanSetting("hide_creation_tags", FALSE);
+    /** The Add comment bar under a video opened from a profile, a hashtag or a sound, and the strip kept for it (#50). */
+    public static final BooleanSetting HIDE_DETAIL_COMMENT_BAR = new BooleanSetting("hide_detail_comment_bar", FALSE);
+    public static final BooleanSetting HIDE_FEED_ACTION_BAR = new BooleanSetting("hide_feed_action_bar", FALSE);
+    public static final BooleanSetting HIDE_FEED_CAPTION = new BooleanSetting("hide_feed_caption", FALSE);
+    public static final BooleanSetting HIDE_FEED_MUSIC = new BooleanSetting("hide_feed_music", FALSE);
+    public static final BooleanSetting HIDE_FEED_REPORT_BUTTON = new BooleanSetting("hide_feed_report_button", FALSE);
+    public static final BooleanSetting HIDE_FEED_SURVEYS = new BooleanSetting("hide_feed_surveys", FALSE);
+    /** The All button at the end of the Following tab's story row, which opens the following list (#308). */
+    public static final BooleanSetting HIDE_FOLLOWING_ALL_BUTTON = new BooleanSetting("hide_following_all_button", FALSE, true);
+    /** The LIVE and stories row across the top of the Following tab and its count pill (#262). */
+    public static final BooleanSetting HIDE_FOLLOWING_LIVE_ROW = new BooleanSetting("hide_following_live_row", FALSE);
+    /** The Footnotes banner TikTok lays over a video that carries a note. */
+    public static final BooleanSetting HIDE_FOOTNOTES = new BooleanSetting("hide_footnotes", FALSE);
+    public static final BooleanSetting HIDE_FULLSCREEN_BUTTON = new BooleanSetting("hide_fullscreen_button", FALSE, true);
+    public static final BooleanSetting HIDE_LIVE_BUBBLE = new BooleanSetting("hide_live_bubble", FALSE);
+    public static final BooleanSetting HIDE_LIVE_ENTRANCE = new BooleanSetting("hide_live_entrance", FALSE, true);
+    public static final BooleanSetting HIDE_LIVE_RING = new BooleanSetting("hide_live_ring", FALSE);
+    public static final BooleanSetting HIDE_LOCATION_LABELS = new BooleanSetting("hide_location_labels", FALSE, true);
+    /** The people you may know tag beside a creator's name on a video (#462). */
+    public static final BooleanSetting HIDE_MAY_KNOW_TAG = new BooleanSetting("hide_may_know_tag", FALSE);
+    /** The search box at the top of an opened video, with the feed's search button (#158). Read on each layout. */
+    public static final BooleanSetting HIDE_OPENED_VIDEO_SEARCH = new BooleanSetting(
+            "hide_opened_video_search", FALSE, false, Setting.parent(HIDE_FEED_SEARCH_BUTTON));
+    /** The Back button beside that box, with it (#251). Read on each layout. */
+    public static final BooleanSetting HIDE_OPENED_VIDEO_BACK = new BooleanSetting(
+            "hide_opened_video_back", FALSE, false, Setting.parent(HIDE_OPENED_VIDEO_SEARCH));
+    /** The play icon TikTok fades in over a video a tap has paused; the tap still pauses (#489). */
+    public static final BooleanSetting HIDE_PAUSE_ICON = new BooleanSetting("hide_pause_icon", FALSE);
+    public static final BooleanSetting HIDE_RAIL_COMMENTS = new BooleanSetting("hide_rail_comments", FALSE);
+    public static final BooleanSetting HIDE_RAIL_COUNTS = new BooleanSetting("hide_rail_counts", FALSE);
+    public static final BooleanSetting HIDE_RAIL_FAVOURITE = new BooleanSetting("hide_rail_favourite", FALSE);
+    public static final BooleanSetting HIDE_RAIL_FOLLOW = new BooleanSetting("hide_rail_follow", FALSE);
+    public static final BooleanSetting HIDE_RAIL_LIKE = new BooleanSetting("hide_rail_like", FALSE);
+    public static final BooleanSetting HIDE_RAIL_MUSIC = new BooleanSetting("hide_rail_music", FALSE);
+    public static final BooleanSetting HIDE_RAIL_SHARE = new BooleanSetting("hide_rail_share", FALSE);
+    /** The chip above the progress bar saying someone you follow reposted the video (#319). */
+    public static final BooleanSetting HIDE_REPOST_CHIP = new BooleanSetting("hide_repost_chip", FALSE, true);
+    public static final BooleanSetting HIDE_STORY_RINGS = new BooleanSetting("hide_story_rings", FALSE);
+    public static final BooleanSetting HIDE_RINGS_COMMENTS = new BooleanSetting("hide_rings_comments", TRUE,
+            Setting.parentsAny(HIDE_STORY_RINGS, HIDE_LIVE_RING));
+    public static final BooleanSetting HIDE_RINGS_FEED = new BooleanSetting("hide_rings_feed", TRUE,
+            Setting.parentsAny(HIDE_STORY_RINGS, HIDE_LIVE_RING));
+    public static final BooleanSetting HIDE_RINGS_PROFILES = new BooleanSetting("hide_rings_profiles", TRUE,
+            Setting.parentsAny(HIDE_STORY_RINGS, HIDE_LIVE_RING));
+    public static final BooleanSetting HIDE_STATUS_BAR = new BooleanSetting("hide_status_bar", FALSE);
+    /** The Create circle at the start of the Following and Inbox story rows, while the viewer has no Story up (#309). */
+    public static final BooleanSetting HIDE_STORY_CREATE = new BooleanSetting("hide_story_create", FALSE, true);
+    public static final BooleanSetting HIDE_VISUAL_SEARCH = new BooleanSetting("hide_visual_search", FALSE);
+    public static final BooleanSetting HIDE_WIND_DOWN_SCREENS = new BooleanSetting("hide_wind_down_screens", FALSE);
+    public static final BooleanSetting IMPORTED_EMOJI_FONT = new BooleanSetting("imported_emoji_font", FALSE, true);
+    public static final BooleanSetting IMPORTED_FONT = new BooleanSetting("imported_font", FALSE, true);
+    /**
+     * A small eye button at the top left of the main feed that draws the controls the fade covers,
+     * the tabs included, at 0 while they keep taking taps, and brings them back on the next tap
+     * (#374, InvisibleControls). The main feed only, out of Clear display, not under Pause.
+     */
+    public static final BooleanSetting INVISIBLE_CONTROLS_BUTTON = new BooleanSetting("invisible_controls_button", FALSE);
+    /** Leaves the caption's frame (the name, the caption and the music line) in sight while they're invisible. */
+    public static final BooleanSetting INVISIBLE_CONTROLS_KEEP_CAPTION = new BooleanSetting(
+            "invisible_controls_keep_caption", FALSE, false, Setting.parent(INVISIBLE_CONTROLS_BUTTON));
+    /** Leaves TikTok's Clear display progress bar and its loading line out of that hiding (#237). */
+    public static final BooleanSetting KEEP_CLEAR_DISPLAY_SEEK_BAR = new BooleanSetting(
+            "keep_clear_display_seek_bar", FALSE, false, Setting.parent(HIDE_CLEAR_DISPLAY_CONTROLS));
+    /**
+     * Sends TikTok to the background when TikTok's own daily screen-time reminder comes up,
+     * instead of leaving the reminder there to be dismissed. Off by default, read at show
+     * time, and it needs a daily limit set under TikTok's own Time and well-being settings
+     * to have anything to react to.
+     */
+    public static final BooleanSetting LEAVE_ON_REST_REMINDER = new BooleanSetting(
+            "leave_on_rest_reminder", FALSE);
+    public static final BooleanSetting OPEN_STORY_OVER_LIVE = new BooleanSetting("open_story_over_live", FALSE);
+    /**
+     * With See-through bottom bar, lets a page that stops at the bar's top (Home's Community grid,
+     * another tab's list) run on under the bar, its last row padded clear of the tabs (#436).
+     * PageUnderBar does it on each layout and puts it back when this goes off. Off by default: it
+     * moves TikTok's own pages, not just the feed's, so it's asked for.
+     */
+    public static final BooleanSetting PAGES_UNDER_BOTTOM_BAR = new BooleanSetting(
+            "pages_under_bottom_bar", FALSE, false, Setting.parent(SEE_THROUGH_BOTTOM_BAR));
+    public static final StringSetting POPUP_LABEL_PICKS = new StringSetting("popup_label_picks", "");
+    /**
+     * Lets the main feed's video draw up under the status bar, with the clock over it (#145).
+     * VideoOverlayHider collapses the spacer TikTok keeps above each video for the bar and
+     * SeeThroughStatusBar clears the bar's color while the feed is in front; both go back when
+     * this goes off or Hushfeed is paused. Read on each layout.
+     */
+    public static final BooleanSetting SEE_THROUGH_STATUS_BAR = new BooleanSetting("see_through_status_bar", FALSE);
+    /**
+     * Whether the music disc turns (#68, MusicDiscSpin). TikTok reads the two settings behind it
+     * once per launch, so both take a restart (Spin also lifts the holds past them, which are asked
+     * on every video). Holding it still is declared first because Spin names it as the switch that
+     * overrides it.
+     */
+    public static final BooleanSetting STOP_MUSIC_DISC_SPIN = new BooleanSetting("stop_music_disc_spin", FALSE, true);
+    public static final BooleanSetting SPIN_MUSIC_DISC = new BooleanSetting("spin_music_disc", FALSE, true,
+            Setting.parentNot(STOP_MUSIC_DISC_SPIN));
+    /** A dark fade behind the clock while See-through status bar shows the video under it (#407). */
+    public static final BooleanSetting STATUS_BAR_SHADE = new BooleanSetting("status_bar_shade", FALSE, false,
+            Setting.parent(SEE_THROUGH_STATUS_BAR));
+    public static final BooleanSetting SYSTEM_EMOJI = new BooleanSetting("system_emoji", FALSE, true);
+    public static final BooleanSetting SYSTEM_FONT = new BooleanSetting("system_font", FALSE, true);
+    public static final StringSetting TOUCH_TARGET_SCALE = new StringSetting("touch_target_scale", "1");
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * Burn-in guard for OLED screens (BurnInGuard): "dim" draws the controls the fade covers at a
+     * quarter after a few seconds without a touch, "dim_shift" also moves the window's content a
+     * couple of dp every two minutes. Over the feed and an opened video only.
+     */
+    public static final StringSetting BURN_IN_GUARD = new StringSetting("burn_in_guard", "off");
+    /** The level, in percent, Burn-in guard dims the controls to (#501). */
+    public static final IntegerSetting BURN_IN_GUARD_LEVEL = new IntegerSetting("burn_in_guard_level", 25); // shortcut: Hushfeed clamps this to 0..90 (withRange); czyeru's IntegerSetting can't
+    /**
+     * With Floating bottom bar, how tall the pill is: "standard" fills the bar but for a hairline
+     * under it and stands 4dp above its top, "compact" is 2dp slimmer on each side. The bar keeps
+     * its size, so the tabs keep their taps. Read on each draw.
+     */
+    public static final StringSetting GLASS_BAR_HEIGHT = new StringSetting(
+            "glass_bar_height", "standard", false, Setting.parent(FLOATING_BOTTOM_BAR));
+    /** With Glass lens on the current tab, a tick each time the lens passes a tab. Read on each draw. */
+    public static final BooleanSetting GLASS_HAPTICS = new BooleanSetting(
+            "glass_haptics", FALSE, false, Setting.parent(GLASS_TAB_LENS));
+    /** The tick Glass haptics plays: "short", "system", "soft" or "full" (GlassBarHaptics). */
+    public static final StringSetting GLASS_HAPTIC_STYLE = new StringSetting(
+            "glass_haptic_style", "system", false, Setting.parent(GLASS_HAPTICS));
+    /**
+     * With Glass lens on the current tab, a finger held on the pill brings the lens to it and
+     * swells it, bends the blurred video under it harder and splits its light at the rim, grows
+     * the tab under it and bends the tabs at its rim on Android 13 and up, and letting go wobbles
+     * it all back (#440, GlassTabSlide watches the touch). Read on each touch and draw.
+     */
+    public static final BooleanSetting GLASS_LIQUID_HOLD = new BooleanSetting(
+            "glass_liquid_hold", FALSE, false, Setting.parent(GLASS_TAB_LENS));
+    /**
+     * The Stories pill under the Following tab drawn as glass, with the video behind it blurred
+     * on Android 12 and newer, in place of TikTok's flat gray (#409). Read on each layout.
+     */
+    public static final BooleanSetting GLASS_STORIES_PILL = new BooleanSetting("glass_stories_pill", FALSE);
+    /**
+     * With Glass lens on the current tab, a finger slid along the pill carries the lens, and
+     * lifting it opens the tab it ended on (GlassTabSlide). Read on each touch.
+     */
+    public static final BooleanSetting GLASS_TAB_SLIDE = new BooleanSetting(
+            "glass_tab_slide", FALSE, false, Setting.parent(GLASS_TAB_LENS));
+    /** LIVE rooms are an activity of their own, which Hide the status bar never reached (#38). */
+    public static final BooleanSetting HIDE_STATUS_BAR_IN_LIVE = new BooleanSetting("hide_status_bar_in_live", FALSE);
+    /**
+     * Whether that button has the controls invisible right now. It's where the reader left it, like
+     * the feed's mute, so a backup doesn't carry it; it lasts across videos and restarts.
+     */
+    public static final BooleanSetting INVISIBLE_CONTROLS_ON = new BooleanSetting("invisible_controls_on", FALSE, false, false);
+    /** Only the black strip TikTok keeps for the bar goes; the bar stays over the stream (#137). */
+    public static final BooleanSetting LIVE_UNDER_STATUS_BAR = new BooleanSetting("live_under_status_bar", FALSE);
+    public static final StringSetting POPUP_LABEL_CATALOG = new StringSetting("popup_label_catalog", "");
+    /**
+     * A vertical drag along the left edge of a feed video changes the window's brightness and along
+     * the right edge the music volume. Off by default; a drag starting anywhere else is untouched.
+     */
+    public static final BooleanSetting SWIPE_LEVELS = new BooleanSetting("swipe_levels", FALSE);
+    /**
+     * What a drag along each edge strip changes: "brightness", "volume" or "speed" (the playing
+     * video's speed, which needs the Playback speed patch). The left strip starts on brightness and
+     * the right on volume, which is what the switch did before the strips could be chosen.
+     */
+    public static final StringSetting SWIPE_LEVELS_LEFT =
+            new StringSetting("swipe_levels_left", "brightness", false, Setting.parent(SWIPE_LEVELS));
+    public static final StringSetting SWIPE_LEVELS_RIGHT =
+            new StringSetting("swipe_levels_right", "volume", false, Setting.parent(SWIPE_LEVELS));
+    /** How wide each edge strip is, as a percent of the screen width. */
+    public static final IntegerSetting SWIPE_LEVELS_STRIP_PERCENT =
+            new IntegerSetting("swipe_levels_strip_percent", 15, false, Setting.parent(SWIPE_LEVELS)); // shortcut: Hushfeed clamps this to 5..30 (withRange); czyeru's IntegerSetting can't
+
+    // Ported from Hushfeed at b05529fe9.
+    /**
+     * With Blur the video behind the bar, how strongly it blurs: "light", "standard" or "strong",
+     * the three strengths of HushGram's glass tab bar. Read on each draw.
+     */
+    public static final StringSetting GLASS_BLUR_STRENGTH = new StringSetting(
+            "glass_blur_strength", "standard", false, Setting.parent(GLASS_VIDEO_BLUR));
+    /**
+     * With Blur the video behind the bar on Android 13 and newer, bends the blurred video along
+     * the pill's rim the way the edge of a glass lens would and lifts its colors a little (#231),
+     * the look of KernelSU's liquid glass bar. A shader over the blurred strip, so nothing more is
+     * read back from the video. Read on each draw.
+     */
+    public static final BooleanSetting GLASS_REFRACTION = new BooleanSetting(
+            "glass_refraction", FALSE, false, Setting.parent(GLASS_VIDEO_BLUR));
+    public static final BooleanSetting HIDE_INBOX_SUGGESTED_ACCOUNTS =
+            new BooleanSetting("hide_inbox_suggested_accounts", FALSE, true);
+    /** A profile's own Suggested accounts panel stays while Hide suggested accounts is on (#462). */
+    public static final BooleanSetting KEEP_PROFILE_SUGGESTED_ACCOUNTS = new BooleanSetting(
+            "keep_profile_suggested_accounts", FALSE, false, Setting.parent(HIDE_INBOX_SUGGESTED_ACCOUNTS));
+    /** The time played and the video's length at the end of the progress bar (#90). */
+    public static final BooleanSetting SEEKBAR_TIME = new BooleanSetting("seekbar_time", FALSE);
 }
