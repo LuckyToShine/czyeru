@@ -22,6 +22,8 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.favoritePlaylistSearchEnabled
                 || SettingsStatus.likedVideosSearchEnabled
                 || SettingsStatus.chooseCollectionSearchEnabled
+                || SettingsStatus.collectionCardCountEnabled
+                || SettingsStatus.quickSaveTenEnabled
                 || SettingsStatus.keepCollectionsLoadedEnabled
                 || SettingsStatus.collectionSortEnabled
                 || SettingsStatus.collectionVideosSearchEnabled
@@ -65,7 +67,9 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                     Settings.CHOOSE_COLLECTION_SEARCH
             ));
         }
-        if (SettingsStatus.keepCollectionsLoadedEnabled
+        if (SettingsStatus.collectionCardCountEnabled
+                || SettingsStatus.quickSaveTenEnabled
+                || SettingsStatus.keepCollectionsLoadedEnabled
                 || SettingsStatus.collectionSortEnabled
                 || SettingsStatus.collectionVideosSearchEnabled) {
             addCollectionPreferences(context);
@@ -94,6 +98,22 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
 
     private void addCollectionPreferences(Context context) {
         addPreference(group(context, "Collections"));
+        if (SettingsStatus.collectionCardCountEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Video count on collection cards",
+                    "Show how many videos a collection has in the top corner of its card.",
+                    Settings.COLLECTION_CARD_COUNT
+            ));
+        }
+        if (SettingsStatus.quickSaveTenEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Ten quick-save collections",
+                    "Show up to 10 collections instead of 3 when you hold the Favorites button.",
+                    Settings.QUICK_SAVE_TEN
+            ));
+        }
         if (SettingsStatus.keepCollectionsLoadedEnabled) {
             addPreference(new TogglePreference(
                     context,

@@ -42,6 +42,8 @@ public class SettingsStatus {
     public static boolean likedVideosSearchEnabled = false;
     public static boolean likedVideosServerSearchEnabled = false;
     public static boolean chooseCollectionSearchEnabled = false;
+    public static boolean collectionCardCountEnabled = false;
+    public static boolean quickSaveTenEnabled = false;
     public static boolean keepCollectionsLoadedEnabled = false;
     public static boolean collectionSortEnabled = false;
     public static boolean collectionVideosSearchEnabled = false;
@@ -204,6 +206,14 @@ public class SettingsStatus {
 
     public static void enableChooseCollectionSearch() {
         chooseCollectionSearchEnabled = true;
+    }
+
+    public static void enableCollectionCardCount() {
+        collectionCardCountEnabled = true;
+    }
+
+    public static void enableQuickSaveTen() {
+        quickSaveTenEnabled = true;
     }
 
     public static void enableKeepCollectionsLoaded() {

@@ -202,6 +202,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting LIKED_VIDEOS_SEARCH = new BooleanSetting("liked_videos_search", FALSE, true);
     public static final BooleanSetting LIKED_VIDEOS_SERVER_SEARCH = new BooleanSetting("liked_videos_server_search", TRUE, true);
     public static final BooleanSetting CHOOSE_COLLECTION_SEARCH = new BooleanSetting("choose_collection_search", FALSE, true);
+    public static final BooleanSetting COLLECTION_CARD_COUNT = new BooleanSetting("collection_card_count", TRUE);
+    public static final BooleanSetting QUICK_SAVE_TEN = new BooleanSetting("quick_save_ten", TRUE);
     public static final BooleanSetting KEEP_COLLECTIONS_LOADED = new BooleanSetting("keep_collections_loaded", FALSE);
     public static final StringSetting COLLECTION_SORT = new StringSetting("collection_sort", "normal");
     public static final BooleanSetting COLLECTION_VIDEOS_SEARCH = new BooleanSetting("collection_videos_search", FALSE, true);
