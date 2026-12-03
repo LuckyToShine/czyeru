@@ -203,6 +203,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting LIKED_VIDEOS_SERVER_SEARCH = new BooleanSetting("liked_videos_server_search", TRUE, true);
     public static final BooleanSetting CHOOSE_COLLECTION_SEARCH = new BooleanSetting("choose_collection_search", FALSE, true);
     public static final BooleanSetting COLLECTION_CARD_COUNT = new BooleanSetting("collection_card_count", TRUE);
+    public static final BooleanSetting COLLECTION_TOTALS = new BooleanSetting("collection_totals", TRUE);
+    public static final BooleanSetting ALREADY_SAVED = new BooleanSetting("already_saved", TRUE);
     public static final BooleanSetting COLLECTION_COVERS = new BooleanSetting("collection_covers", TRUE);
     /** Off at first: it changes what the Favorites button saves. */
     public static final BooleanSetting DEFAULT_COLLECTION = new BooleanSetting("default_collection", FALSE);

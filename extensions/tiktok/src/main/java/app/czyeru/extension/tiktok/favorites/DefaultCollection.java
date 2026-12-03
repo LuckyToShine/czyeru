@@ -94,6 +94,7 @@ public final class DefaultCollection {
         String name = chosen.optString("name");
         try {
             CollectionRequests.add(uid, chosen.optString("id"), chosen.optInt("type"), aid);
+            AlreadySaved.saved(uid, chosen.optString("id"), aid);
             Utils.showToastShort("Also saved to " + name);
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not save to the default collection", failure);

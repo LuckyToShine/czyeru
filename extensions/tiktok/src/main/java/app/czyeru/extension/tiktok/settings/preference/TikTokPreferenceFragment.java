@@ -340,6 +340,10 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
                 || SettingsStatus.removeUnavailableEnabled
                 || SettingsStatus.favoritesSearchEnabled
                 || SettingsStatus.favoritesLibraryEnabled
+                || SettingsStatus.collectionTotalsEnabled
+                || SettingsStatus.alreadySavedEnabled
+                || SettingsStatus.exportFavoritesEnabled
+                || SettingsStatus.findDuplicatesEnabled
                 || SettingsStatus.collectionVideoSortEnabled
                 || SettingsStatus.randomCollectionVideoEnabled
                 || SettingsStatus.pinCollectionsEnabled
@@ -356,6 +360,8 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
                     SettingsStatus.likedVideosServerSearchEnabled && Settings.LIKED_VIDEOS_SERVER_SEARCH.get(),
                     SettingsStatus.chooseCollectionSearchEnabled && Settings.CHOOSE_COLLECTION_SEARCH.get(),
                     SettingsStatus.collectionCardCountEnabled && Settings.COLLECTION_CARD_COUNT.get(),
+                    SettingsStatus.collectionTotalsEnabled && Settings.COLLECTION_TOTALS.get(),
+                    SettingsStatus.alreadySavedEnabled && Settings.ALREADY_SAVED.get(),
                     SettingsStatus.collectionCoversEnabled && Settings.COLLECTION_COVERS.get(),
                     SettingsStatus.defaultCollectionEnabled && Settings.DEFAULT_COLLECTION.get(),
                     SettingsStatus.downloadCollectionEnabled && Settings.DOWNLOAD_COLLECTION.get(),

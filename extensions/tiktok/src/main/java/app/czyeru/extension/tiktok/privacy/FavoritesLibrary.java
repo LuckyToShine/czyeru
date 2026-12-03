@@ -73,8 +73,74 @@ public final class FavoritesLibrary {
         pacer.wake();
     }
 
+    /** A change made in the app, applied to the saved scan. */
+    public interface Change {
+        void apply(Index index);
+    }
+
+    /** The last index read, so a lookup does not parse the file again. Guarded by the class. */
+    private static Index cached;
+    private static String cachedUid;
+    /** Changes made while a scan runs, which may have read past them. Null without a scan. */
+    private static List<Change> duringScan;
+
+    private static synchronized Index current(Context context, String uid) {
+        if (uid == null) return null;
+        if (cached == null || !uid.equals(cachedUid)) {
+            cached = read(context, uid);
+            cachedUid = uid;
+        }
+        return cached;
+    }
+
+    /** The collections the last scan and later changes put this video in. Not for the main thread. */
+    public static synchronized Set<String> collectionsOf(Context context, String video) {
+        Index index = current(context, SignedInUser.id());
+        Video found = index == null ? null : index.videos.get(video);
+        return found == null ? new LinkedHashSet<>() : new LinkedHashSet<>(found.collections);
+    }
+
+    /** Does nothing for an account without a scan. Not for the main thread. */
+    public static synchronized void change(Context context, String uid, Change change) throws IOException {
+        if (duringScan != null) duringScan.add(change);
+        Index index = current(context, uid);
+        if (index == null) return;
+        change.apply(index);
+        save(context, uid, index);
+    }
+
+    /** Adds the video to a collection, or only to the favorites with a null collection. */
+    public static void put(Index index, String video, String collection) {
+        Video found = index.videos.get(video);
+        if (found == null) {
+            // shortcut: creator and description stay empty until the next scan, read them here if the export needs them.
+            found = new Video();
+            found.id = video;
+            index.videos.put(video, found);
+        }
+        if (collection != null) found.collections.add(collection);
+    }
+
+    public static void take(Index index, String video, String collection) {
+        Video found = index.videos.get(video);
+        if (found != null) found.collections.remove(collection);
+    }
+
     /** Reads everything, then saves it. A scan that stops or fails leaves the last saved one alone. */
     public Index scan(Context context, Progress progress) throws Failure, IOException {
+        synchronized (FavoritesLibrary.class) {
+            duringScan = new ArrayList<>();
+        }
+        try {
+            return readAll(context, progress);
+        } finally {
+            synchronized (FavoritesLibrary.class) {
+                duringScan = null;
+            }
+        }
+    }
+
+    private Index readAll(Context context, Progress progress) throws Failure, IOException {
         uid = SignedInUser.id();
         if (uid == null) throw new Failure(End.STOPPED, "signed out");
         Object service = AccountCleanupSources.favoritesService();
@@ -117,7 +183,11 @@ public final class FavoritesLibrary {
         }
 
         index.time = System.currentTimeMillis();
-        save(context, uid, index);
+        synchronized (FavoritesLibrary.class) {
+            for (Change change : duringScan) change.apply(index);
+            save(context, uid, index);
+            cached = null;
+        }
         return index;
     }
 
@@ -211,7 +281,10 @@ public final class FavoritesLibrary {
     /** The last scan of the account signed in now, or null. Reads a file, so not for the main thread. */
     public static Index load(Context context) {
         String uid = SignedInUser.id();
-        if (uid == null) return null;
+        return uid == null ? null : read(context, uid);
+    }
+
+    private static synchronized Index read(Context context, String uid) {
         try {
             return fromJson(new JSONObject(new String(file(context, uid).readFully(), StandardCharsets.UTF_8)));
         } catch (IOException | JSONException none) {

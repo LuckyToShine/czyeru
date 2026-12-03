@@ -124,6 +124,7 @@ public final class CollectionListPatch {
                 PinnedCollections.apply(items, previousSize == 0,
                         Boolean.TRUE.equals(readField(response, "hasMore")));
             }
+            CollectionTotals.onLoaded(items, Boolean.TRUE.equals(readField(response, "hasMore")));
         } catch (Throwable throwable) {
             Logger.printException(() -> "Collections list hook failed", throwable);
         }
