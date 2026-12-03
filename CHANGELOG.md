@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.12.0...v1.13.0-dev.1) (2026-12-03)
+
+### ✨ New Features
+
+* **battlecats:** add patches for The Battle Cats EN 15.7.0 ([a30a6c6](https://github.com/LuckyToShine/czyeru/commit/a30a6c67b4f79daea826b0b538305124fd32537f))
+
 ## [1.12.0](https://github.com/LuckyToShine/czyeru/compare/v1.11.0...v1.12.0) (2026-12-03)
 
 ### ✨ New Features
