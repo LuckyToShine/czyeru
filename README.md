@@ -15,9 +15,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.11.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;178 patches total
+> **[v1.12.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;182 patches total
 <details open>
-<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;167 patches</summary>
+<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;171 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -32,6 +32,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Account cleanup](#account-cleanup) | Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, Remove selected comments and Unfollow accounts that don't follow you back to Hushfeed settings > Privacy. Each one takes items off your account one at a time through TikTok's own requests, with a pause between them, and stops on the first error. A switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts. |  |
 | [Advanced downloads](#advanced-downloads) | Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story, a video's cover or a mini drama's episodes from the share sheet, put a save button on the video, and pick videos on a profile grid to save in one run (or delete your own picked posts). Starts off. Turn it on in Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons on videos. |  |
 | [Allow Duet and Stitch](#allow-duet-and-stitch) | Shows the Duet and Stitch buttons on videos whose creator turned them off, so you can still make one, and Add to Story in the share sheet and on stories when the creator turned off content reuse. TikTok may still refuse some videos or the upload. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
+| [Already saved marks](#already-saved-marks) | Puts a check mark on collections that already hold the video, in the save sheet and the quick-save popup. Uses your last favorites scan. On by default. Turn it off in Erudite settings > Collections. |  |
 | [Always show publish date](#always-show-publish-date) | Always shows the publish date in video author information. Thanks to lyyako for the original implementation. |  |
 | [Always upload in HD](#always-upload-in-hd) | Posts every video you upload in HD, as if you'd turned on TikTok's own HD upload setting each time. Videos TikTok doesn't count as high quality post as usual. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
 | [App lock](#app-lock) | Asks for your fingerprint, face or PIN before TikTok opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in Hushfeed settings > Privacy. |  |
@@ -73,6 +74,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Enable non-personalized search](#enable-non-personalized-search) | Uses TikTok's non-personalized search mode instead of its saved account choice. |  |
 | [Enable voice comments](#enable-voice-comments) | Enables TikTok's native voice-comment recording and publishing entry points. |  |
 | [Expand activity list](#expand-activity-list) | Shows the whole Activity and New followers lists in the Inbox, so you don't have to tap View all. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
+| [Export your favorites](#export-your-favorites) | Adds a button in Erudite settings > Collections that saves your scanned favorites to Downloads as a CSV or JSON file. |  |
 | [Favorite playlists grid](#favorite-playlists-grid) | Adds an option to show favorite playlists in a 3-column 8pt grid with square covers. |  |
 | [Favorite playlists search V1](#favorite-playlists-search-v1) | Adds an option to show a search bar on the favorite playlists page that instantly filters your playlists by name, loading the remaining pages in the background while you search. |  |
 | [Favorites rate limit retry](#favorites-rate-limit-retry) | Adds an option to queue favorites TikTok refuses with "You're adding to Favorites too fast" and save them automatically once TikTok allows it, also after the app is restarted. |  |
@@ -81,6 +83,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Feed filter](#feed-filter) | Hides feed ads, TikTok Shop items, livestreams, stories, photo posts, and videos outside configured view or like ranges. |  |
 | [Feed tab navigation](#feed-tab-navigation) | Controls which loaded top and bottom navigation tabs remain visible, blocks newly added tabs when requested, and can hide the Tako AI bubble. |  |
 | [Feed text sizes](#feed-text-sizes) | Lets you make video descriptions, creator names and post dates bigger or smaller, or give them a color and a backdrop, so they're easier to read. Starts off. Pick them in Hushfeed settings > Feed screen. |  |
+| [Find duplicates](#find-duplicates) | Adds a button in Erudite settings > Collections that lists scanned videos that are in two or more collections. It never removes anything. |  |
 | [Fit the video to the screen](#fit-the-video-to-the-screen) | Shows the whole video instead of cutting off its sides on folding phones, squarer screens and split screen, and fits photo slideshows whole on squarer screens. Four more switches cover the whole screen instead. One crops the video, one stretches it, one does a little of each and one keeps the middle at its own shape and stretches only the top and bottom. Starts off. Turn it on in Hushfeed settings > Playback. |  |
 | [Fix Google login](#fix-google-login) | Restores Google account sign-in after patching. |  |
 | [Fix Spotify login](#fix-spotify-login) | Makes Add to Spotify work in the patched app. The Spotify app turns down a patched TikTok, so you sign in on Spotify's own page instead. Works as soon as you patch it in, with no switch. |  |
@@ -188,6 +191,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Subtitle tools](#subtitle-tools) | Lets you make captions bigger, change their background and keep them in clear display, bring back TikTok's captions switch where it's missing, skip the part of a video whose caption has a promo word you list, and save subtitle files with downloaded videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo words, and Downloads for subtitle files. |  |
 | [Swipe-left controls](#swipe-left-controls) | Lets a left swipe on a video open its comments, open the popup that saves it to one of your collections, or do nothing, instead of opening the creator's profile. Starts off. Pick an action in Hushfeed settings > Feed screen. |  |
 | [Ten quick-save collections](#ten-quick-save-collections) | Shows up to 10 recent collections instead of 3 when you hold the Favorites button, or any number from 3 to 15. On by default. Turn it off in Erudite settings > Collections. |  |
+| [Total saved count](#total-saved-count) | Shows how many collections and videos you have at the top of the Collections page. On by default. Turn it off in Erudite settings > Collections. |  |
 | [Translate comments](#translate-comments) | Adds comment translation controls using TikTok's translation system, with selectable language exclusions. |  |
 | [Trust user certificates](#trust-user-certificates) | Lets TikTok trust security certificates you install yourself, so a tool like mitmproxy can show what the app sends. The risk: anyone who gets a certificate onto your phone can read TikTok's traffic too. Use it only on a test phone. |  |
 | [Turn off haptics](#turn-off-haptics) | Stops the little vibrations TikTok makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
