@@ -74,14 +74,25 @@ private fun Method.seeAllCompare(): Int {
     }.singleOrNull() ?: throw PatchException("$NAME: no single compare picks the panel's last row.")
 }
 
+/** Passes the popup's collections through the extension. Shared with the pin patch, so it is added once. */
+internal val quickSaveListHookPatch = bytecodePatch {
+    dependsOn(sharedExtensionPatch)
+
+    execute {
+        QuickSaveShowFingerprint.method.replaceTakes(2)
+        QuickSaveCoverPreloadFingerprint.method.replaceTakes(1)
+    }
+}
+
 @Suppress("unused")
 val quickSaveTenPatch = bytecodePatch(
     name = NAME,
-    description = "Shows up to 10 recent collections instead of 3 when you hold the Favorites button. " +
+    description = "Shows up to 10 recent collections instead of 3 when you hold the Favorites button, or any number " +
+        "from 3 to 15. " +
         "On by default. Turn it off in Erudite settings > Collections.",
     default = true,
 ) {
-    dependsOn(sharedExtensionPatch)
+    dependsOn(quickSaveListHookPatch)
 
     compatibleWith(*AppCompatibilities.tiktok48())
 
@@ -93,9 +104,6 @@ val quickSaveTenPatch = bytecodePatch(
         val touch = mutableClassDefBy(panel.type).methods.singleOrNull {
             it.returnType == "Z" && it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/MotionEvent;")
         } ?: throw PatchException("$NAME: the popup's touch handling was not found.")
-
-        show.replaceTakes(2)
-        QuickSaveCoverPreloadFingerprint.method.replaceTakes(1)
 
         val compare = show.seeAllCompare()
         val size = (show.implementation!!.instructions.elementAt(compare) as TwoRegisterInstruction).registerA

@@ -5,8 +5,11 @@ import android.preference.PreferenceScreen;
 
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
+import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
 import app.czyeru.extension.tiktok.settings.preference.ClearCollectionsCachePreference;
 import app.czyeru.extension.tiktok.settings.preference.CollectionSortPreference;
+import app.czyeru.extension.tiktok.settings.preference.FavoritesScanPreference;
+import app.czyeru.extension.tiktok.settings.preference.RemoveUnavailablePreference;
 import app.czyeru.extension.tiktok.settings.preference.TogglePreference;
 
 @SuppressWarnings("deprecation")
@@ -23,6 +26,15 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.likedVideosSearchEnabled
                 || SettingsStatus.chooseCollectionSearchEnabled
                 || SettingsStatus.collectionCardCountEnabled
+                || SettingsStatus.collectionCoversEnabled
+                || SettingsStatus.defaultCollectionEnabled
+                || SettingsStatus.downloadCollectionEnabled
+                || SettingsStatus.removeUnavailableEnabled
+                || SettingsStatus.favoritesSearchEnabled
+                || SettingsStatus.favoritesLibraryEnabled
+                || SettingsStatus.collectionVideoSortEnabled
+                || SettingsStatus.randomCollectionVideoEnabled
+                || SettingsStatus.pinCollectionsEnabled
                 || SettingsStatus.quickSaveTenEnabled
                 || SettingsStatus.keepCollectionsLoadedEnabled
                 || SettingsStatus.collectionSortEnabled
@@ -68,6 +80,15 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
             ));
         }
         if (SettingsStatus.collectionCardCountEnabled
+                || SettingsStatus.collectionCoversEnabled
+                || SettingsStatus.defaultCollectionEnabled
+                || SettingsStatus.downloadCollectionEnabled
+                || SettingsStatus.removeUnavailableEnabled
+                || SettingsStatus.favoritesSearchEnabled
+                || SettingsStatus.favoritesLibraryEnabled
+                || SettingsStatus.collectionVideoSortEnabled
+                || SettingsStatus.randomCollectionVideoEnabled
+                || SettingsStatus.pinCollectionsEnabled
                 || SettingsStatus.quickSaveTenEnabled
                 || SettingsStatus.keepCollectionsLoadedEnabled
                 || SettingsStatus.collectionSortEnabled
@@ -106,13 +127,80 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                     Settings.COLLECTION_CARD_COUNT
             ));
         }
+        if (SettingsStatus.collectionCoversEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Custom collection covers",
+                    "Hold a collection's card to put your own picture on it.",
+                    Settings.COLLECTION_COVERS
+            ));
+        }
+        if (SettingsStatus.defaultCollectionEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Default collection",
+                    "Hold one of your collections and choose Save new favorites here. Each new favorite is then saved there too.",
+                    Settings.DEFAULT_COLLECTION
+            ));
+        }
+        if (SettingsStatus.downloadCollectionEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Download collection button",
+                    "Show a button inside a collection that downloads its videos.",
+                    Settings.DOWNLOAD_COLLECTION
+            ));
+        }
+        if (SettingsStatus.removeUnavailableEnabled) {
+            addPreference(new RemoveUnavailablePreference(context));
+        }
+        if (SettingsStatus.favoritesSearchEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Favorites search",
+                    "Show TikTok's own search box on the Favorites videos tab. Requires restart.",
+                    Settings.FAVORITES_SEARCH
+            ));
+        }
+        if (SettingsStatus.favoritesLibraryEnabled) {
+            addPreference(new FavoritesScanPreference(context));
+        }
+        if (SettingsStatus.collectionVideoSortEnabled) {
+            addPreference(new ChoicePreference(context, "Sort videos inside a collection",
+                    Settings.COLLECTION_VIDEO_SORT,
+                    new String[]{"TikTok's order", "Oldest first", "Most liked first", "Longest first", "Creator A–Z"},
+                    new String[]{"normal", "oldest", "liked", "longest", "creator"}));
+        }
+        if (SettingsStatus.randomCollectionVideoEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Random video button",
+                    "Show a button inside a collection that opens a random loaded video.",
+                    Settings.RANDOM_COLLECTION_VIDEO
+            ));
+        }
+        if (SettingsStatus.pinCollectionsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Pin collections",
+                    "Hold a collection's card to pin or unpin it. Pinned collections come first on the "
+                            + "collections page, the save sheet and the quick-save popup.",
+                    Settings.PIN_COLLECTIONS
+            ));
+        }
         if (SettingsStatus.quickSaveTenEnabled) {
             addPreference(new TogglePreference(
                     context,
-                    "Ten quick-save collections",
-                    "Show up to 10 collections instead of 3 when you hold the Favorites button.",
+                    "More quick-save collections",
+                    "Show more than 3 collections when you hold the Favorites button.",
                     Settings.QUICK_SAVE_TEN
             ));
+            String[] counts = new String[13];
+            for (int index = 0; index < counts.length; index++) {
+                counts[index] = String.valueOf(index + 3);
+            }
+            addPreference(new ChoicePreference(context, "Quick-save collections to show",
+                    Settings.QUICK_SAVE_COUNT, counts, counts));
         }
         if (SettingsStatus.keepCollectionsLoadedEnabled) {
             addPreference(new TogglePreference(
@@ -144,8 +232,7 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
             addPreference(new TogglePreference(
                     context,
                     "3-column playlist grid",
-                    "Show favorite playlists in a 3-column 8pt grid with square covers, "
-                            + "title and video count below. Requires restart.",
+                    "Show favorite playlists in a 3-column 8pt grid with square covers. Requires restart.",
                     Settings.FAVORITE_PLAYLIST_GRID
             ));
         }

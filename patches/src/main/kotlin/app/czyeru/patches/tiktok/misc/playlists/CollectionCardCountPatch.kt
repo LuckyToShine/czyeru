@@ -9,6 +9,19 @@ import app.morphe.patcher.patch.bytecodePatch
 private const val EXTENSION_CLASS_DESCRIPTOR =
     "Lapp/czyeru/extension/tiktok/playlists/CollectionCardCountPatch;"
 
+/** Shows the corner label on every card. Shared by the count and pin patches, so it is added once. */
+internal val collectionCardLabelPatch = bytecodePatch {
+    dependsOn(sharedExtensionPatch)
+
+    execute {
+        CollectionListBindViewHolderFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range {p0 .. p2}, $EXTENSION_CLASS_DESCRIPTOR->" +
+                "onBindCell(Ljava/lang/Object;Ljava/lang/Object;I)V",
+        )
+    }
+}
+
 @Suppress("unused")
 val collectionCardCountPatch = bytecodePatch(
     name = "Collection card video count",
@@ -17,7 +30,7 @@ val collectionCardCountPatch = bytecodePatch(
         "Erudite settings > Collections.",
     default = true,
 ) {
-    dependsOn(sharedExtensionPatch)
+    dependsOn(collectionCardLabelPatch)
 
     compatibleWith(*AppCompatibilities.tiktok48())
 
@@ -26,12 +39,6 @@ val collectionCardCountPatch = bytecodePatch(
             0,
             "invoke-static {}, " +
                 "Lapp/czyeru/extension/tiktok/settings/SettingsStatus;->enableCollectionCardCount()V",
-        )
-
-        CollectionListBindViewHolderFingerprint.method.addInstruction(
-            0,
-            "invoke-static/range {p0 .. p2}, $EXTENSION_CLASS_DESCRIPTOR->" +
-                "onBindCell(Ljava/lang/Object;Ljava/lang/Object;I)V",
         )
     }
 }

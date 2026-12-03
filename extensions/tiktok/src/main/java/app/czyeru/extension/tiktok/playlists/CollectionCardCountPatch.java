@@ -12,9 +12,10 @@ import java.util.Locale;
 
 import app.czyeru.extension.shared.Logger;
 import app.czyeru.extension.tiktok.settings.Settings;
+import app.czyeru.extension.tiktok.settings.SettingsStatus;
 
 /**
- * Video count in the top end corner of every collection card (Favorites > Collections).
+ * Video count and pin mark in the top end corner of every collection card (Favorites > Collections).
  * <p>
  * Two and three column grids bind the same card, layout c71: a CardView, which is a FrameLayout,
  * with the name as its only text.
@@ -26,6 +27,8 @@ public final class CollectionCardCountPatch {
 
     /** The card's own inset for its name and icons. */
     private static final int INSET_DP = 8;
+
+    private static final String PIN = "\uD83D\uDCCC";
 
     private CollectionCardCountPatch() {
     }
@@ -46,9 +49,27 @@ public final class CollectionCardCountPatch {
             }
 
             Object item = FavoritePlaylistsPatch.getItem(adapter, position);
-            Long total = Settings.COLLECTION_CARD_COUNT.get()
-                    && FavoritePlaylistsPatch.getViewType(item) == COLLECTION_VIEW_TYPE
-                    ? FavoritePlaylistsPatch.getVideoCount(item) : null;
+            boolean collection = FavoritePlaylistsPatch.getViewType(item) == COLLECTION_VIEW_TYPE;
+            Object detail = collection ? FavoritePlaylistsPatch.getCollectionDetail(item) : null;
+            String id = detail == null ? null : CollectionListPatch.getId(detail);
+            if (detail != null && CollectionCardMenu.enabled()) {
+                itemView.setOnLongClickListener(view -> CollectionCardMenu.open(view, detail, () -> {
+                    show(card, item, detail);
+                    CollectionCovers.show(card, id);
+                }));
+            }
+            show(card, item, detail);
+            CollectionCovers.show(card, id);
+        } catch (Throwable throwable) {
+            Logger.printException(() -> "Collection card count failed", throwable);
+        }
+    }
+
+    private static void show(FrameLayout card, Object item, Object detail) {
+        try {
+            boolean pinned = detail != null && PinnedCollections.enabled() && PinnedCollections.isPinned(detail);
+            Long total = detail != null && SettingsStatus.collectionCardCountEnabled
+                    && Settings.COLLECTION_CARD_COUNT.get() ? FavoritePlaylistsPatch.getVideoCount(item) : null;
 
             CountView count = null;
             for (int index = 0; index < card.getChildCount(); index++) {
@@ -56,7 +77,7 @@ public final class CollectionCardCountPatch {
                     count = (CountView) card.getChildAt(index);
                 }
             }
-            if (total == null) {
+            if (total == null && !pinned) {
                 if (count != null) {
                     count.setText("");
                     count.setVisibility(View.GONE);
@@ -71,8 +92,10 @@ public final class CollectionCardCountPatch {
                 }
                 count = create(card, name);
             }
-            count.setText(format(total));
-            count.setContentDescription(total == 1 ? "1 video" : total + " videos");
+            String number = total == null ? "" : format(total);
+            String spoken = total == null ? "" : total == 1 ? "1 video" : total + " videos";
+            count.setText(!pinned ? number : number.isEmpty() ? PIN : PIN + " " + number);
+            count.setContentDescription(!pinned ? spoken : spoken.isEmpty() ? "Pinned" : "Pinned, " + spoken);
             count.setVisibility(View.VISIBLE);
         } catch (Throwable throwable) {
             Logger.printException(() -> "Collection card count failed", throwable);
@@ -114,7 +137,7 @@ public final class CollectionCardCountPatch {
         return number + (unit == 1000 ? "K" : "M");
     }
 
-    private static FrameLayout findCard(View view) {
+    static FrameLayout findCard(View view) {
         if (view instanceof FrameLayout && view.getClass().getName().endsWith(".CardView")) {
             return (FrameLayout) view;
         }
