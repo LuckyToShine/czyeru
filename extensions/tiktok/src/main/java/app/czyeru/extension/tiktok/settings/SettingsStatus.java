@@ -49,6 +49,10 @@ public class SettingsStatus {
     public static boolean removeUnavailableEnabled = false;
     public static boolean favoritesSearchEnabled = false;
     public static boolean favoritesLibraryEnabled = false;
+    public static boolean collectionTotalsEnabled = false;
+    public static boolean alreadySavedEnabled = false;
+    public static boolean exportFavoritesEnabled = false;
+    public static boolean findDuplicatesEnabled = false;
     public static boolean collectionVideoSortEnabled = false;
     public static boolean randomCollectionVideoEnabled = false;
     public static boolean pinCollectionsEnabled = false;
@@ -239,6 +243,22 @@ public class SettingsStatus {
 
     public static void enableFavoritesSearch() {
         favoritesSearchEnabled = true;
+    }
+
+    public static void enableCollectionTotals() {
+        collectionTotalsEnabled = true;
+    }
+
+    public static void enableAlreadySaved() {
+        alreadySavedEnabled = true;
+    }
+
+    public static void enableExportFavorites() {
+        exportFavoritesEnabled = true;
+    }
+
+    public static void enableFindDuplicates() {
+        findDuplicatesEnabled = true;
     }
 
     public static void enableFavoritesLibrary() {

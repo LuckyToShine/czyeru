@@ -3,6 +3,8 @@ package app.czyeru.extension.tiktok.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import app.czyeru.extension.tiktok.playlists.ExportFavoritesPreference;
+import app.czyeru.extension.tiktok.playlists.FindDuplicatesPreference;
 import app.czyeru.extension.tiktok.settings.Settings;
 import app.czyeru.extension.tiktok.settings.SettingsStatus;
 import app.czyeru.extension.tiktok.settings.preference.ChoicePreference;
@@ -32,6 +34,10 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.removeUnavailableEnabled
                 || SettingsStatus.favoritesSearchEnabled
                 || SettingsStatus.favoritesLibraryEnabled
+                || SettingsStatus.collectionTotalsEnabled
+                || SettingsStatus.alreadySavedEnabled
+                || SettingsStatus.exportFavoritesEnabled
+                || SettingsStatus.findDuplicatesEnabled
                 || SettingsStatus.collectionVideoSortEnabled
                 || SettingsStatus.randomCollectionVideoEnabled
                 || SettingsStatus.pinCollectionsEnabled
@@ -86,6 +92,10 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
                 || SettingsStatus.removeUnavailableEnabled
                 || SettingsStatus.favoritesSearchEnabled
                 || SettingsStatus.favoritesLibraryEnabled
+                || SettingsStatus.collectionTotalsEnabled
+                || SettingsStatus.alreadySavedEnabled
+                || SettingsStatus.exportFavoritesEnabled
+                || SettingsStatus.findDuplicatesEnabled
                 || SettingsStatus.collectionVideoSortEnabled
                 || SettingsStatus.randomCollectionVideoEnabled
                 || SettingsStatus.pinCollectionsEnabled
@@ -164,6 +174,28 @@ public final class EruditePreferenceCategory extends ConditionalPreferenceCatego
         }
         if (SettingsStatus.favoritesLibraryEnabled) {
             addPreference(new FavoritesScanPreference(context));
+        }
+        if (SettingsStatus.exportFavoritesEnabled) {
+            addPreference(new ExportFavoritesPreference(context));
+        }
+        if (SettingsStatus.findDuplicatesEnabled) {
+            addPreference(new FindDuplicatesPreference(context));
+        }
+        if (SettingsStatus.alreadySavedEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Already saved marks",
+                    "Put a check mark on collections that already hold the video, in the save sheet and the quick-save popup. Needs a favorites scan.",
+                    Settings.ALREADY_SAVED
+            ));
+        }
+        if (SettingsStatus.collectionTotalsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Total saved count",
+                    "Show how many collections and videos you have at the top of the collections page.",
+                    Settings.COLLECTION_TOTALS
+            ));
         }
         if (SettingsStatus.collectionVideoSortEnabled) {
             addPreference(new ChoicePreference(context, "Sort videos inside a collection",

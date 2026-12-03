@@ -23,7 +23,7 @@ private const val EXTENSION = "Lapp/czyeru/extension/tiktok/favorites/QuickSaveT
 private const val NAME = "Ten quick-save collections"
 
 /** Builds and shows the popup from the loaded collections (`X.1RCX.accept`). */
-private object QuickSaveShowFingerprint : Fingerprint(
+internal object QuickSaveShowFingerprint : Fingerprint(
     name = "accept",
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
