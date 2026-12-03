@@ -67,4 +67,17 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_BATTLE_CATS = Compatibility(
+        name = "The Battle Cats",
+        packageName = "jp.co.ponos.battlecatsen",
+        // The native library and the asset packs are in splits, so base.apk alone is not enough.
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFFCC00,
+        targets = listOf(
+            AppTarget(
+                version = "15.7.0"
+            )
+        )
+    )
 }
