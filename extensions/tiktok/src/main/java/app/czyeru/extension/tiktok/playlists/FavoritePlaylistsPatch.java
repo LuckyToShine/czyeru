@@ -495,12 +495,12 @@ public final class FavoritePlaylistsPatch {
 
     // region Reflection helpers
 
-    private static View getItemView(Object holder) {
+    static View getItemView(Object holder) {
         Object view = readField(holder, "itemView");
         return view instanceof View ? (View) view : null;
     }
 
-    private static Object getItem(Object adapter, int position) {
+    static Object getItem(Object adapter, int position) {
         Object data = invoke(adapter, "getData");
         if (!(data instanceof List)) {
             return null;
@@ -509,7 +509,7 @@ public final class FavoritePlaylistsPatch {
         return position >= 0 && position < list.size() ? list.get(position) : null;
     }
 
-    private static Long getVideoCount(Object item) {
+    static Long getVideoCount(Object item) {
         Object detail = getCollectionDetail(item);
         Object statistic = detail == null ? null : readField(detail, "statistic");
         Object total = statistic == null ? null : readField(statistic, "total");
@@ -533,7 +533,7 @@ public final class FavoritePlaylistsPatch {
         return null;
     }
 
-    private static int getViewType(Object item) {
+    static int getViewType(Object item) {
         if (item == null) {
             return -1;
         }
