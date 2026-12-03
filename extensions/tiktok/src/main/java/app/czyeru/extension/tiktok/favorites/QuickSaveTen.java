@@ -17,13 +17,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.czyeru.extension.shared.Logger;
+import app.czyeru.extension.tiktok.playlists.PinnedCollections;
 import app.czyeru.extension.tiktok.settings.Settings;
+import app.czyeru.extension.tiktok.settings.SettingsStatus;
 
-/** The collections popup from holding the Favorites button: up to 10 rows, scrolling when they don't fit. */
+/** The collections popup from holding the Favorites button: up to 15 rows, scrolling when they don't fit. */
 @SuppressWarnings("unused")
 public final class QuickSaveTen {
     private static final int TIKTOK_LIMIT = 3;
-    private static final int LIMIT = 10;
+    private static final int DEFAULT_LIMIT = 10;
+    private static final int MAX_LIMIT = 15;
     /** Kept clear of the panel: system bars and a margin. */
     private static final int SCREEN_RESERVE_DP = 96;
     private static final int MARGIN_DP = 8;
@@ -36,14 +39,21 @@ public final class QuickSaveTen {
     }
 
     private static int limit() {
-        return Settings.QUICK_SAVE_TEN.get() ? LIMIT : TIKTOK_LIMIT;
+        if (!SettingsStatus.quickSaveTenEnabled || !Settings.QUICK_SAVE_TEN.get()) {
+            return TIKTOK_LIMIT;
+        }
+        try {
+            return Math.max(TIKTOK_LIMIT, Math.min(MAX_LIMIT, Integer.parseInt(Settings.QUICK_SAVE_COUNT.get())));
+        } catch (NumberFormatException ignored) {
+            return DEFAULT_LIMIT;
+        }
     }
 
     /** In place of TikTok's take(3). */
     public static List<Object> first(Iterable<?> collections) {
         int limit = limit();
         List<Object> result = new ArrayList<>(limit);
-        for (Object collection : collections) {
+        for (Object collection : PinnedCollections.orderDetails(collections)) {
             if (result.size() == limit) {
                 break;
             }
