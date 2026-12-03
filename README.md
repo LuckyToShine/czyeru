@@ -15,9 +15,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.10.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;167 patches total
+> **[v1.10.1](https://github.com/LuckyToShine/czyeru/releases/tag/v1.10.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;169 patches total
 <details open>
-<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;156 patches</summary>
+<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;158 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -45,6 +45,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Block suggested video notifications](#block-suggested-video-notifications) | Stops TikTok's "Videos you might like" notifications about popular videos it picked for you. Messages, comments, likes and posts from people you follow still come through. On by default. Turn it off in Erudite settings > Inbox. |  |
 | [Camera and microphone indicator](#camera-and-microphone-indicator) | Shows a small mark in the top corner while TikTok is using the camera or microphone, so you always know when it is. Starts off. Turn it on in Erudite settings > Privacy. |  |
 | [Change app name](#change-app-name) | Shows a name you choose under the app icon, so the patched TikTok is easy to tell apart from another copy. Type the name in this patch's options. Inside the app it still says TikTok. | • App name |
+| [Collection card video count](#collection-card-video-count) | Shows how many videos a collection has in the top corner of its card on the Collections page, in two and three column grids. On by default. Turn it off in Erudite settings > Collections. |  |
 | [Collection picker search](#collection-picker-search) | Adds an option to show a search bar on the sheet where you pick the collection for a saved video, so you do not have to scroll through every collection. |  |
 | [Collection videos search](#collection-videos-search) | Adds an option to show a search bar inside a collection that filters loaded videos by description or creator. |  |
 | [Comment send fix](#comment-send-fix) | Fixes comments that TikTok sometimes drops without any message, so the comment you send actually posts. Works as soon as you patch it in, with no switch. |  |
@@ -177,6 +178,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Story controls](#story-controls) | Lets a story replay when it ends instead of moving on, and keeps a photo story on screen until you tap or swipe. Starts off. Turn it on in Hushfeed settings > Playback. |  |
 | [Subtitle tools](#subtitle-tools) | Lets you make captions bigger, change their background and keep them in clear display, bring back TikTok's captions switch where it's missing, skip the part of a video whose caption has a promo word you list, and save subtitle files with downloaded videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo words, and Downloads for subtitle files. |  |
 | [Swipe-left controls](#swipe-left-controls) | Lets a left swipe on a video open its comments, open the popup that saves it to one of your collections, or do nothing, instead of opening the creator's profile. Starts off. Pick an action in Hushfeed settings > Feed screen. |  |
+| [Ten quick-save collections](#ten-quick-save-collections) | Shows up to 10 recent collections instead of 3 when you hold the Favorites button. On by default. Turn it off in Erudite settings > Collections. |  |
 | [Translate comments](#translate-comments) | Adds comment translation controls using TikTok's translation system, with selectable language exclusions. |  |
 | [Trust user certificates](#trust-user-certificates) | Lets TikTok trust security certificates you install yourself, so a tool like mitmproxy can show what the app sends. The risk: anyone who gets a certificate onto your phone can read TikTok's traffic too. Use it only on a test phone. |  |
 | [Turn off haptics](#turn-off-haptics) | Stops the little vibrations TikTok makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
