@@ -31,11 +31,15 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * Draws the user's pictures into the Officers' Club sheet (img061_00_nyankoClub.png) as the game
- * decodes it. Pictures chosen in the game win over the ones added while patching.
+ * Puts the user's pictures into the Officers' Club textures as the game decodes them. Pictures
+ * chosen in the game win over the ones added while patching.
+ * <p>
+ * MyApplication::initNyankoClub (native) loads img061_00_nyankoClub.png, then img001.png, then
+ * uni_nyankoClub_0.png. Every PNG reaches Java only through MyActivity.newBitmap(ByteBuffer), with
+ * no file name. So the sheet is found by its size and its pixels, and the avatar is the next small
+ * landscape bitmap. The avatar is its own texture, drawn on top of the sheet's icon frame.
  * <p>
  * The sheet's exact size is not known: it is downloaded by the game, only its imgcut is in the APK.
- * So a bitmap counts as the sheet only if it can hold every region and its pixels fit the regions.
  */
 @SuppressWarnings("unused")
 public final class ClubCardManager implements BattleCatsBridge.Listener {
@@ -50,12 +54,16 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     private static final int MAX_IMPORT_BYTES = 16 * 1024 * 1024;
     private static final int MAX_SIDE = 1024;
 
-    // Regions of img061_00_nyankoClub.imgcut as x, y, width, height. None of the two overlaps
-    // another region.
+    // Regions of img061_00_nyankoClub.imgcut as x, y, width, height. Neither overlaps another
+    // region. CARD is the card's multiply layer ("カード乗算"): the game multiplies it over the
+    // rank-coloured card base, so the picture is shown tinted by the rank colour.
     private static final int[] CARD = {2, 270, 388, 240};
     private static final int[] ICON_FRAME = {393, 272, 166, 128};
-    /** Keeps the frame's border free. */
-    private static final int FRAME_INSET = 8;
+
+    /** Scene markers of the club screen: "NyankoClubInit_S" (loading) and "_E" (ready). */
+    private static final String CLUB_SCENE = "NyankoClubInit_";
+    /** uni_nyankoClub_0.png is a unit icon (uni.imgcut), wider than high. */
+    private static final int MAX_AVATAR_SIDE = 512;
 
     /** Every region with an area, used to recognise the sheet. */
     static final int[][] REGIONS = {
@@ -97,7 +105,12 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     private static Bitmap background;
     private static Bitmap avatar;
 
-    private static volatile boolean sheetSeen;
+    /** Set when the sheet is decoded on the club screen. The avatar icon comes next. */
+    private static volatile boolean avatarNext;
+    /** One sheet per visit, so img006, img008 and img001 (loaded with it) are never drawn on. */
+    private static volatile boolean sheetMatched;
+    private static volatile String sheetStatus = "not found yet";
+    private static volatile String avatarStatus = "not found yet";
 
     /** UI thread only. */
     private View button;
@@ -115,31 +128,78 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
 
     // Sheet.
 
-    /** Textures can load before any club scene marker, so the scene is not part of the match. */
     @Override
     public Bitmap onBitmap(Bitmap b) {
         int w = b.getWidth();
         int h = b.getHeight();
-        if (!sizeFits(w, h) || b.getConfig() != Bitmap.Config.ARGB_8888) return b;
+        boolean club = BattleCatsBridge.scene().startsWith(CLUB_SCENE);
+        if (!club) {
+            avatarNext = false;
+            sheetMatched = false;
+        }
+        if (sizeFits(w, h)) return club && sheetMatched ? b : onSheet(b, club);
+        if (club && avatarNext && w > h && w <= MAX_AVATAR_SIDE) {
+            avatarNext = false;
+            return onAvatar(b);
+        }
+        return b;
+    }
+
+    private static Bitmap onSheet(Bitmap b, boolean club) {
+        int w = b.getWidth();
+        int h = b.getHeight();
+        // BitmapFactory gives ARGB_8888 here, but a HARDWARE bitmap could not be read.
+        Bitmap src = b.getConfig() == Bitmap.Config.ARGB_8888 ? b
+                : b.copy(Bitmap.Config.ARGB_8888, false);
+        if (src == null) {
+            Log.w(TAG, "Sheet candidate " + w + "x" + h + " " + b.getConfig() + " is unreadable");
+            return b;
+        }
         int[] px = new int[w * h];
-        b.getPixels(px, 0, w, 0, 0, w, h);
-        if (!looksLikeSheet(px, w, h)) return b;
-        sheetSeen = true;
+        src.getPixels(px, 0, w, 0, 0, w, h);
+        int[] s = sheetStats(px, w, h);
+        // shortcut: the real sheet was never seen (downloaded at runtime), so on the club screen
+        // up to 10% of the space between sprites may be visible, elsewhere 2%. Tune from logcat.
+        boolean match = s[0] <= 3 && s[2] > 0 && s[1] * (club ? 10L : 50L) < s[2];
+        Log.d(TAG, "Sheet candidate " + w + "x" + h + " " + b.getConfig() + " club=" + club
+                + " emptySprites=" + s[0] + " dirty=" + s[1] + "/" + s[2] + " match=" + match);
+        if (!match) {
+            if (club) sheetStatus = "rejected " + w + "x" + h + ", " + s[0] + " empty sprites";
+            return b;
+        }
+        avatarNext = club;
+        sheetMatched = club;
 
         Bitmap card = picture(BACKGROUND);
-        Bitmap face = picture(AVATAR);
-        if (card == null && face == null) return b;
-        Bitmap copy = b.copy(Bitmap.Config.ARGB_8888, true);
-        if (copy == null) return b;
-        Canvas canvas = new Canvas(copy);
-        if (card != null) {
-            drawCropped(canvas, card, rect(CARD, 0), PorterDuff.Mode.SRC);
+        if (card == null) {
+            sheetStatus = "found, no background chosen";
+            return b;
         }
-        if (face != null) {
-            // Below the frame's own pixels, so the border stays.
-            drawCropped(canvas, face, rect(ICON_FRAME, FRAME_INSET), PorterDuff.Mode.DST_OVER);
+        Bitmap copy = src.copy(Bitmap.Config.ARGB_8888, true);
+        if (copy == null) {
+            sheetStatus = "found, out of memory";
+            return b;
         }
+        drawCropped(new Canvas(copy), card, rect(CARD), PorterDuff.Mode.SRC);
+        sheetStatus = "background drawn";
+        Log.d(TAG, "Background drawn into the sheet");
         return copy;
+    }
+
+    /** Replaces the whole icon: the game draws it on top of the sheet's frame. */
+    private static Bitmap onAvatar(Bitmap b) {
+        int w = b.getWidth();
+        int h = b.getHeight();
+        Bitmap face = picture(AVATAR);
+        Log.d(TAG, "Avatar icon " + w + "x" + h + " " + b.getConfig() + " custom=" + (face != null));
+        if (face == null) {
+            avatarStatus = "found " + w + "x" + h + ", no avatar chosen";
+            return b;
+        }
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        drawCropped(new Canvas(out), face, new Rect(0, 0, w, h), PorterDuff.Mode.SRC);
+        avatarStatus = "replaced " + w + "x" + h;
+        return out;
     }
 
     static boolean sizeFits(int w, int h) {
@@ -147,10 +207,10 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     }
 
     /**
-     * Nearly every sprite must contain something, and the space between sprites must be empty.
-     * The game's other sheets have up to 3 empty sprites.
+     * Returns the sprites that are nearly empty, the visible pixels between sprites and the
+     * pixels between sprites. The game's other sheets have up to 3 empty sprites.
      */
-    static boolean looksLikeSheet(int[] px, int w, int h) {
+    static int[] sheetStats(int[] px, int w, int h) {
         boolean[] used = new boolean[w * h];
         int empty = 0;
         for (int[] r : REGIONS) {
@@ -174,11 +234,11 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
             gap++;
             if ((px[i] >>> 24) > 16) dirty++;
         }
-        return empty <= 3 && gap > 0 && dirty * 50L < gap;
+        return new int[] {empty, dirty, gap};
     }
 
-    private static Rect rect(int[] r, int inset) {
-        return new Rect(r[0] + inset, r[1] + inset, r[0] + r[2] - inset, r[1] + r[3] - inset);
+    private static Rect rect(int[] r) {
+        return new Rect(r[0], r[1], r[0] + r[2], r[1] + r[3]);
     }
 
     /** Fills {@code dst} without stretching and never draws outside it. */
@@ -330,7 +390,7 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         String[] items = {"Card preview", "Choose background", "Choose avatar",
                 "Remove chosen pictures", "Hide this button"};
         new AlertDialog.Builder(a)
-                .setTitle(sheetSeen ? "Club card: sheet found" : "Club card: sheet not found yet")
+                .setTitle("Card: " + sheetStatus + ". Avatar: " + avatarStatus + ".")
                 .setItems(items, (d, which) -> guarded(() -> {
                     if (which == 0) preview(a);
                     else if (which == 1) pick(a, REQUEST_BACKGROUND);
