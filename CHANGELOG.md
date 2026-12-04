@@ -1,3 +1,9 @@
+## [1.13.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-04)
+
+### 🚀 Updated App Support
+
+* **stickerly:** support Sticker.ly 3.43.0 ([084ccfa](https://github.com/LuckyToShine/czyeru/commit/084ccfac6d4733ecd552bb7e7b99612a02beba6c))
+
 ## [1.13.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-04)
 
 ### 🐛 Bug Fixes
