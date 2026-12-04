@@ -1,3 +1,9 @@
+## [1.13.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **battlecats:** show custom Officers' Club card background and avatar ([9e87cd4](https://github.com/LuckyToShine/czyeru/commit/9e87cd4e59d1ccd0f8ec5c3b09ce817e42170582))
+
 ## [1.13.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.12.0...v1.13.0-dev.1) (2026-12-03)
 
 ### ✨ New Features
