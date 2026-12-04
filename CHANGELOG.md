@@ -1,3 +1,9 @@
+## [1.13.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **battlecats:** match the Officers' Club sheet outside the club screen ([11fd5e4](https://github.com/LuckyToShine/czyeru/commit/11fd5e4917c8b5832a21e2d2ddbd3960b5d51cd0))
+
 ## [1.13.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-04)
 
 ### 🐛 Bug Fixes
