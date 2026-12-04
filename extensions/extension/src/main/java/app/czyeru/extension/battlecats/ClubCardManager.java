@@ -29,15 +29,17 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayDeque;
 
 /**
  * Puts the user's pictures into the Officers' Club textures as the game decodes them. Pictures
  * chosen in the game win over the ones added while patching.
  * <p>
  * MyApplication::initNyankoClub (native) loads img061_00_nyankoClub.png, then img001.png, then
- * uni_nyankoClub_0.png. Every PNG reaches Java only through MyActivity.newBitmap(ByteBuffer), with
- * no file name. So the sheet is found by its size and its pixels, and the avatar is the next small
- * landscape bitmap. The avatar is its own texture, drawn on top of the sheet's icon frame.
+ * uni_nyankoClub_0.png. It can run outside the club screen, so the scene is not part of the match.
+ * Every PNG reaches Java only through MyActivity.newBitmap(ByteBuffer), with no file name. So the
+ * sheet is found by its size and its pixels, and the avatar is the next small landscape bitmap.
+ * The avatar is its own texture, drawn on top of the sheet's icon frame.
  * <p>
  * The sheet's exact size is not known: it is downloaded by the game, only its imgcut is in the APK.
  */
@@ -50,6 +52,7 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     private static final int REQUEST_BACKGROUND = BattleCatsBridge.REQUEST_BASE;
     private static final int REQUEST_AVATAR = BattleCatsBridge.REQUEST_BASE + 1;
     private static final int REQUEST_EXPORT = BattleCatsBridge.REQUEST_BASE + 2;
+    private static final int REQUEST_EXPORT_SHEETS = BattleCatsBridge.REQUEST_BASE + 3;
 
     private static final int MAX_IMPORT_BYTES = 16 * 1024 * 1024;
     private static final int MAX_SIDE = 1024;
@@ -60,10 +63,12 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     private static final int[] CARD = {2, 270, 388, 240};
     private static final int[] ICON_FRAME = {393, 272, 166, 128};
 
-    /** Scene markers of the club screen: "NyankoClubInit_S" (loading) and "_E" (ready). */
-    private static final String CLUB_SCENE = "NyankoClubInit_";
     /** uni_nyankoClub_0.png is a unit icon (uni.imgcut), wider than high. */
     private static final int MAX_AVATAR_SIDE = 512;
+    /** img001.png may be decoded between the sheet and the avatar icon. */
+    private static final int AVATAR_WINDOW = 3;
+    private static final int MAX_DIAGNOSTICS = 16;
+    private static final int MAX_KEPT_SHEETS = 3;
 
     /** Every region with an area, used to recognise the sheet. */
     static final int[][] REGIONS = {
@@ -105,10 +110,12 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     private static Bitmap background;
     private static Bitmap avatar;
 
-    /** Set when the sheet is decoded on the club screen. The avatar icon comes next. */
-    private static volatile boolean avatarNext;
-    /** One sheet per visit, so img006, img008 and img001 (loaded with it) are never drawn on. */
-    private static volatile boolean sheetMatched;
+    /** Decodes left in which the avatar icon may come, after the sheet. */
+    private static volatile int avatarWindow;
+    /** Guarded by itself. Recent decisions, shown in the Diagnostics dialog. */
+    private static final ArrayDeque<String> DIAGNOSTICS = new ArrayDeque<>();
+    /** Guarded by DIAGNOSTICS. Copies of recent sheet-sized bitmaps, for export. */
+    private static final ArrayDeque<Bitmap> KEPT_SHEETS = new ArrayDeque<>();
     private static volatile String sheetStatus = "not found yet";
     private static volatile String avatarStatus = "not found yet";
 
@@ -132,20 +139,19 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
     public Bitmap onBitmap(Bitmap b) {
         int w = b.getWidth();
         int h = b.getHeight();
-        boolean club = BattleCatsBridge.scene().startsWith(CLUB_SCENE);
-        if (!club) {
-            avatarNext = false;
-            sheetMatched = false;
-        }
-        if (sizeFits(w, h)) return club && sheetMatched ? b : onSheet(b, club);
-        if (club && avatarNext && w > h && w <= MAX_AVATAR_SIDE) {
-            avatarNext = false;
+        if (sizeFits(w, h)) return onSheet(b);
+        int left = avatarWindow;
+        if (left <= 0) return b;
+        avatarWindow = left - 1;
+        if (w > h && w <= MAX_AVATAR_SIDE) {
+            avatarWindow = 0;
             return onAvatar(b);
         }
+        diagnose("after sheet, skipped " + w + "x" + h);
         return b;
     }
 
-    private static Bitmap onSheet(Bitmap b, boolean club) {
+    private static Bitmap onSheet(Bitmap b) {
         int w = b.getWidth();
         int h = b.getHeight();
         // BitmapFactory gives ARGB_8888 here, but a HARDWARE bitmap could not be read.
@@ -158,17 +164,18 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         int[] px = new int[w * h];
         src.getPixels(px, 0, w, 0, 0, w, h);
         int[] s = sheetStats(px, w, h);
-        // shortcut: the real sheet was never seen (downloaded at runtime), so on the club screen
-        // up to 10% of the space between sprites may be visible, elsewhere 2%. Tune from logcat.
-        boolean match = s[0] <= 3 && s[2] > 0 && s[1] * (club ? 10L : 50L) < s[2];
-        Log.d(TAG, "Sheet candidate " + w + "x" + h + " " + b.getConfig() + " club=" + club
-                + " emptySprites=" + s[0] + " dirty=" + s[1] + "/" + s[2] + " match=" + match);
+        // shortcut: the real sheet was never seen (downloaded at runtime), so up to 10% of the
+        // space between sprites may be visible. Tune with Diagnostics > Export sheets.
+        boolean match = s[0] <= 3 && s[2] > 0 && s[1] * 10L < s[2];
+        keep(src);
+        diagnose("sheet? " + w + "x" + h + " " + b.getConfig() + " scene=" + BattleCatsBridge.scene()
+                + " empty=" + s[0] + " dirty=" + s[1] + "/" + s[2] + (match ? " MATCH" : " no"));
         if (!match) {
-            if (club) sheetStatus = "rejected " + w + "x" + h + ", " + s[0] + " empty sprites";
+            sheetStatus = "rejected " + w + "x" + h + ", " + s[0] + " empty sprites, dirty "
+                    + (s[2] == 0 ? 100 : s[1] * 100L / s[2]) + "%";
             return b;
         }
-        avatarNext = club;
-        sheetMatched = club;
+        avatarWindow = AVATAR_WINDOW;
 
         Bitmap card = picture(BACKGROUND);
         if (card == null) {
@@ -191,7 +198,7 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         int w = b.getWidth();
         int h = b.getHeight();
         Bitmap face = picture(AVATAR);
-        Log.d(TAG, "Avatar icon " + w + "x" + h + " " + b.getConfig() + " custom=" + (face != null));
+        diagnose("avatar icon " + w + "x" + h + " " + b.getConfig() + " custom=" + (face != null));
         if (face == null) {
             avatarStatus = "found " + w + "x" + h + ", no avatar chosen";
             return b;
@@ -200,6 +207,23 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         drawCropped(new Canvas(out), face, new Rect(0, 0, w, h), PorterDuff.Mode.SRC);
         avatarStatus = "replaced " + w + "x" + h;
         return out;
+    }
+
+    private static void diagnose(String line) {
+        Log.d(TAG, line);
+        synchronized (DIAGNOSTICS) {
+            if (DIAGNOSTICS.size() >= MAX_DIAGNOSTICS) DIAGNOSTICS.removeFirst();
+            DIAGNOSTICS.addLast(line);
+        }
+    }
+
+    private static void keep(Bitmap sheet) {
+        Bitmap copy = sheet.copy(Bitmap.Config.ARGB_8888, false);
+        if (copy == null) return;
+        synchronized (DIAGNOSTICS) {
+            if (KEPT_SHEETS.size() >= MAX_KEPT_SHEETS) KEPT_SHEETS.removeFirst();
+            KEPT_SHEETS.addLast(copy);
+        }
     }
 
     static boolean sizeFits(int w, int h) {
@@ -388,7 +412,7 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         Activity a = BattleCatsBridge.activity();
         if (a == null) return;
         String[] items = {"Card preview", "Choose background", "Choose avatar",
-                "Remove chosen pictures", "Hide this button"};
+                "Remove chosen pictures", "Diagnostics", "Hide this button"};
         new AlertDialog.Builder(a)
                 .setTitle("Card: " + sheetStatus + ". Avatar: " + avatarStatus + ".")
                 .setItems(items, (d, which) -> guarded(() -> {
@@ -396,6 +420,7 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
                     else if (which == 1) pick(a, REQUEST_BACKGROUND);
                     else if (which == 2) pick(a, REQUEST_AVATAR);
                     else if (which == 3) confirmReset(a);
+                    else if (which == 4) diagnostics(a);
                     else remove();
                 }))
                 .setNegativeButton("Close", null)
@@ -460,6 +485,53 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         return out;
     }
 
+    private static void diagnostics(Activity a) {
+        StringBuilder text = new StringBuilder();
+        synchronized (DIAGNOSTICS) {
+            for (String line : DIAGNOSTICS) text.append(line).append('\n');
+        }
+        if (text.length() == 0) text.append("No sheet-sized picture decoded since the game started.");
+        TextView view = new TextView(a);
+        view.setText(text);
+        view.setTextIsSelectable(true);
+        int pad = dp(a, 16);
+        view.setPadding(pad, pad, pad, pad);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
+        scroll.addView(view);
+        new AlertDialog.Builder(a)
+                .setTitle("Club card diagnostics")
+                .setView(scroll)
+                .setPositiveButton("Export sheets", (d, w) -> guarded(() -> a.startActivityForResult(
+                        new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                                .addCategory(Intent.CATEGORY_OPENABLE)
+                                .setType("image/png")
+                                .putExtra(Intent.EXTRA_TITLE, "club_sheets.png"),
+                        REQUEST_EXPORT_SHEETS)))
+                .setNegativeButton("Close", null)
+                .show();
+    }
+
+    /** The kept sheet-sized pictures, one below the other. */
+    private static Bitmap renderSheets() {
+        synchronized (DIAGNOSTICS) {
+            int w = 1;
+            int h = 0;
+            for (Bitmap b : KEPT_SHEETS) {
+                w = Math.max(w, b.getWidth());
+                h += b.getHeight();
+            }
+            if (h == 0) return null;
+            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(out);
+            int y = 0;
+            for (Bitmap b : KEPT_SHEETS) {
+                canvas.drawBitmap(b, 0, y, null);
+                y += b.getHeight();
+            }
+            return out;
+        }
+    }
+
     @Override
     public void onActivityResult(int req, int res, Intent data) {
         if (res != Activity.RESULT_OK || data == null || data.getData() == null) return;
@@ -468,13 +540,16 @@ public final class ClubCardManager implements BattleCatsBridge.Listener {
         Uri uri = data.getData();
         if (req == REQUEST_BACKGROUND) importPicture(a, uri, BACKGROUND);
         else if (req == REQUEST_AVATAR) importPicture(a, uri, AVATAR);
-        else if (req == REQUEST_EXPORT) export(a, uri);
+        else if (req == REQUEST_EXPORT) export(a, uri, false);
+        else if (req == REQUEST_EXPORT_SHEETS) export(a, uri, true);
     }
 
-    private static void export(final Activity a, final Uri uri) {
+    private static void export(final Activity a, final Uri uri, final boolean sheets) {
         new Thread(() -> {
             try (OutputStream out = a.getContentResolver().openOutputStream(uri, "wt")) {
-                if (out == null || !renderPreview().compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                Bitmap image = sheets ? renderSheets() : renderPreview();
+                if (image == null) throw new Exception("No sheet-sized picture was decoded");
+                if (out == null || !image.compress(Bitmap.CompressFormat.PNG, 100, out)) {
                     throw new Exception("The file could not be written");
                 }
                 toast("Exported");
