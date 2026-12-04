@@ -20,11 +20,11 @@ object Constants {
     val COMPATIBILITY_STICKERLY = Compatibility(
         name = "Sticker.ly",
         packageName = "com.snowcorp.stickerly.android",
-        apkFileType = ApkFileType.APKM,
+        apkFileType = ApkFileType.XAPK,
         appIconColor = 0x2E5FFF,
         targets = listOf(
             AppTarget(
-                version = "3.37.0"
+                version = "3.43.0"
             )
         )
     )
