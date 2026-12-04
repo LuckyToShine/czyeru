@@ -15,7 +15,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.12.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;182 patches total
+> **[v1.13.0-dev.4](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;190 patches total
 <details open>
 <summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;171 patches</summary>
 <br>
@@ -226,12 +226,34 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 **🎯 Supported versions:**
 
-| 3.37.0 |
+| 3.43.0 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [AMOLED theme](#amoled-theme) | Forces a true black AMOLED theme across all Stickerly screens, Jetpack Compose UI, dialogs, and bottom sheets. |  |
+
+</details>
+
+<details open>
+<summary>📦 The Battle Cats&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 15.7.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Ad blocker](#ad-blocker) | Stops the banner ads and the ironSource and Tapjoy ad services from starting. Rewarded ads and Tapjoy offers stop working unless you keep them. | • Block ads<br>• Keep rewarded ads |
+| [Battle pillarbox HUD](#battle-pillarbox-hud) | Adds a time and frame counter, a cannon timer you start yourself, and repeated deploy taps at positions you choose. Any touch stops the taps. |  |
+| [Bulk Normal Ticket roller](#bulk-normal-ticket-roller) | Adds a button to the Normal Capsule and storage screens that repeats taps at positions you choose. Any touch stops it. |  |
+| [Custom Officer's Club card](#custom-officer-s-club-card) | Uses your own pictures for the card background and avatar of the Officers' Club. Choose them here or later inside the game, on the club screen. | • Card background (PNG)<br>• Avatar (PNG) |
+| [Custom audio and logo](#custom-audio-and-logo) | Replaces the startup logo and the music files stored inside the app. Music that the game downloads is not affected. | • Logo<br>• snd000.ogg<br>• snd034.ogg<br>• snd062.ogg<br>• snd164.ogg<br>• snd165.ogg<br>• snd166.ogg<br>• snd171.ogg<br>• snd172.ogg<br>• snd173.ogg<br>• snd174.ogg<br>• snd175.ogg<br>• snd176.ogg<br>• snd177.ogg<br>• snd178.ogg<br>• snd179.ogg<br>• snd180.ogg<br>• snd181.ogg<br>• snd182.ogg<br>• snd183.ogg<br>• snd184.ogg<br>• snd185.ogg<br>• snd186.ogg<br>• snd187.ogg<br>• snd193.ogg<br>• snd195.ogg |
+| [Deck screenshot and presets](#deck-screenshot-and-presets) | Adds a screenshot button and named deck notes to the Equip screen. Notes are plain text on this phone. They do not read or change your real deck. |  |
+| [Inline stat inspector](#inline-stat-inspector) | Adds a searchable window with cat, enemy and stage stats, read from the game files. |  |
+| [Upgrade MAX button](#upgrade-max-button) | Adds +10 and MAX buttons to the upgrade screen. They tap the game's own Level Up button at a normal speed. Drag a marker onto Level Up once before the first use. |  |
 
 </details>
 
