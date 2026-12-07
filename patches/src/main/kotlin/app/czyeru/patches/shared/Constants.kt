@@ -61,7 +61,10 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x2196F3,
         targets = listOf(
-            // Class and method names are not obfuscated, but the code was only checked in this build.
+            // Class and method names are not obfuscated; verified on 1.60 and 1.62.
+            AppTarget(
+                version = "1.62"
+            ),
             AppTarget(
                 version = "1.60"
             )
