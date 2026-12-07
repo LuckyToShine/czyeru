@@ -1,7 +1,69 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.6",
+  "version": "1.13.0-dev.7",
   "patches": [
+    {
+      "name": "AMOLED dark theme",
+      "description": "Replaces dark-mode grey backgrounds, dialogs, bottom sheets, and system bar scrims with true AMOLED black.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.razeeman.util.simpletimetracker",
+          "name": "Simple Time Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.62",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.60",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "surfaceColor",
+          "title": "Card and dialog surface color",
+          "description": "Color for dark-mode cards, dialogs, and bottom sheets over the #000000 background.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "#000000",
+          "values": {
+            "Pure black (#000000)": "#000000",
+            "Subtle cards & sheets (#0A0A0A)": "#0A0A0A"
+          }
+        },
+        {
+          "key": "cardDimming",
+          "title": "Activity card brightness in dark mode",
+          "description": "Brightness multiplier applied to activity card colors when dark mode is active.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "0.8",
+          "values": {
+            "Default (80%)": "0.8",
+            "Vibrant full brightness (100%)": "1.0",
+            "Deep OLED (65%)": "0.65"
+          }
+        }
+      ]
+    },
     {
       "name": "AMOLED dark theme",
       "description": "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick in this patch's options. Black lets OLED screens switch those pixels off. Light mode doesn't change.",
@@ -1661,7 +1723,7 @@
     },
     {
       "name": "Custom icons",
-      "description": "Adds your own vector icons (.xml files) to the icon picker. Put the files in Android/data/com.razeeman.util.simpletimetracker/files/custom_icons, then open the icon picker. They are at the end of the list and show in your activity color.",
+      "description": "Adds custom vector (.xml, .svg) and full-color image (.png, .webp) icons from Android/data/com.razeeman.util.simpletimetracker/files/custom_icons to the icon picker with filename search.",
       "default": true,
       "category": null,
       "dependencies": [],
@@ -1674,6 +1736,13 @@
           "appIconColor": "#2196F3",
           "signatures": null,
           "targets": [
+            {
+              "version": "1.62",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "1.60",
               "versionCodes": null,
@@ -2688,6 +2757,40 @@
       "options": []
     },
     {
+      "name": "Expanded activity palette",
+      "description": "Adds 12 OLED neon, pastel, and dark slate swatches to the activity color picker.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.razeeman.util.simpletimetracker",
+          "name": "Simple Time Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.62",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.60",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Export a collection",
       "description": "Adds Export to the menu you get by holding a collection card. It saves that collection to Downloads as a CSV or JSON file, read live, or from the last favorites scan when TikTok does not answer.",
       "default": true,
@@ -3601,6 +3704,40 @@
           "targets": [
             {
               "version": "48.0.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Rate Us",
+      "description": "Removes the Rate Us Play Store row from Settings while keeping version and feedback entries.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.razeeman.util.simpletimetracker",
+          "name": "Simple Time Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.62",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.60",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -7426,6 +7563,42 @@
               "version": "15.7.0",
               "versionCodes": null,
               "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Use system emojis",
+      "description": "Removes the bundled 10.8 MB Noto Color Emoji font and uses your phone's system emojis.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.razeeman.util.simpletimetracker",
+          "name": "Simple Time Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.62",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.60",
+              "versionCodes": null,
+              "isExperimental": false,
               "minSdk": null,
               "description": null
             }

@@ -1,3 +1,14 @@
+## [1.13.0-dev.7](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.6...v1.13.0-dev.7) (2026-12-07)
+
+### ✨ New Features
+
+* **simpletimetracker:** add AMOLED theme, system emojis, palette and Rate Us patches ([6f9cd7b](https://github.com/LuckyToShine/czyeru/commit/6f9cd7bd8ea436d59b445c7473615d432a5c5286))
+* **simpletimetracker:** add SVG, PNG, WebP and search to custom icons ([b9e8636](https://github.com/LuckyToShine/czyeru/commit/b9e8636029c2763df609ce9879bc45edc2eb9ffe))
+
+### 🚀 Updated App Support
+
+* **simpletimetracker:** support Simple Time Tracker 1.62 ([cd336e1](https://github.com/LuckyToShine/czyeru/commit/cd336e14a19f4b035fe828d113b3a880c80c3c99))
+
 ## [1.13.0-dev.6](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-07)
 
 ### ✨ New Features

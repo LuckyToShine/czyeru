@@ -15,7 +15,26 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0-dev.6](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;193 patches total
+> **[v1.13.0-dev.7](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;197 patches total
+<details open>
+<summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.62 | 1.60 |
+| :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AMOLED dark theme](#amoled-dark-theme) | Replaces dark-mode grey backgrounds, dialogs, bottom sheets, and system bar scrims with true AMOLED black. | • Card and dialog surface color<br>• Activity card brightness in dark mode |
+| [Custom icons](#custom-icons) | Adds custom vector (.xml, .svg) and full-color image (.png, .webp) icons from Android/data/com.razeeman.util.simpletimetracker/files/custom_icons to the icon picker with filename search. |  |
+| [Expanded activity palette](#expanded-activity-palette) | Adds 12 OLED neon, pastel, and dark slate swatches to the activity color picker. |  |
+| [Hide Rate Us](#hide-rate-us) | Removes the Rate Us Play Store row from Settings while keeping version and feedback entries. |  |
+| [Use system emojis](#use-system-emojis) | Removes the bundled 10.8 MB Noto Color Emoji font and uses your phone's system emojis. |  |
+
+</details>
+
 <details open>
 <summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;172 patches</summary>
 <br>
@@ -257,21 +276,6 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Deck screenshot and presets](#deck-screenshot-and-presets) | Adds a screenshot button and named deck notes to the Equip screen. Notes are plain text on this phone. They do not read or change your real deck. |  |
 | [Inline stat inspector](#inline-stat-inspector) | Adds a searchable window with cat, enemy and stage stats, read from the game files. |  |
 | [Upgrade MAX button](#upgrade-max-button) | Adds +10 and MAX buttons to the upgrade screen. They tap the game's own Level Up button at a normal speed. Drag a marker onto Level Up once before the first use. |  |
-
-</details>
-
-<details open>
-<summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 1.60 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Custom icons](#custom-icons) | Adds your own vector icons (.xml files) to the icon picker. Put the files in Android/data/com.razeeman.util.simpletimetracker/files/custom_icons, then open the icon picker. They are at the end of the list and show in your activity color. |  |
 
 </details>
 
