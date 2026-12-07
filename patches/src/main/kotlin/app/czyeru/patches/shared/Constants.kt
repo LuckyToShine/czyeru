@@ -75,8 +75,10 @@ object Constants {
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0xFFCC00,
         targets = listOf(
+            // Not yet tested enough on phones.
             AppTarget(
-                version = "15.7.0"
+                version = "15.7.0",
+                isExperimental = true
             )
         )
     )
