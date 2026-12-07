@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.4",
+  "version": "1.13.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -254,7 +254,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -562,7 +562,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -821,7 +821,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -1340,7 +1340,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -1386,7 +1386,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -1912,7 +1912,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -2290,6 +2290,33 @@
             },
             {
               "version": "47.2.41",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable screen transitions",
+      "description": "Opens every screen at once, without the sliding or fading animation between screens.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "edu.uvmnet.servicio_alumno",
+          "name": "Conexión Lince UVM",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#D7282F",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.63",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -4413,7 +4440,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }
@@ -6633,6 +6660,33 @@
       "options": []
     },
     {
+      "name": "Skip splash animation",
+      "description": "Ends the logo animation at start-up after its first frame instead of 2.4 seconds. The app still checks your session before it opens.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "edu.uvmnet.servicio_alumno",
+          "name": "Conexión Lince UVM",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#D7282F",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.63",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip the splash ad",
       "description": "Lets you stop the full-screen ad TikTok can show while it starts up. Starts off. Turn it on in Erudite settings > Hushfeed features.",
       "default": true,
@@ -7341,7 +7395,7 @@
             {
               "version": "15.7.0",
               "versionCodes": null,
-              "isExperimental": false,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }

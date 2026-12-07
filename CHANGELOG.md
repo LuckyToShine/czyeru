@@ -1,3 +1,9 @@
+## [1.13.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-07)
+
+### ✨ New Features
+
+* **uvm:** add screen transition and splash patches ([a710ccd](https://github.com/LuckyToShine/czyeru/commit/a710ccd5890fbec3058b03920aec9955df9baf27))
+
 ## [1.13.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-04)
 
 ### 🚀 Updated App Support
