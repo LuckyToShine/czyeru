@@ -15,7 +15,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0-dev.7](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;197 patches total
+> **[v1.13.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;197 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
