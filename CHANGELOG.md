@@ -1,3 +1,5 @@
+## [1.14.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.14.0-dev.1...v1.14.0-dev.2) (2026-12-07)
+
 ## [1.14.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.13.0...v1.14.0-dev.1) (2026-12-07)
 
 ### ✨ New Features
