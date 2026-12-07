@@ -1,3 +1,9 @@
+## [1.13.0-dev.6](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-07)
+
+### ✨ New Features
+
+* **tiktok:** export a single collection from its card menu ([1ba0deb](https://github.com/LuckyToShine/czyeru/commit/1ba0deb32a8ed27eeacae57a7eb35ffa2c422596))
+
 ## [1.13.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-07)
 
 ### ✨ New Features

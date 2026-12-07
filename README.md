@@ -15,9 +15,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0-dev.5](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;192 patches total
+> **[v1.13.0-dev.6](https://github.com/LuckyToShine/czyeru/releases/tag/v1.13.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;193 patches total
 <details open>
-<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;171 patches</summary>
+<summary>📦 TikTok&nbsp;&nbsp;•&nbsp;&nbsp;172 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -74,6 +74,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Enable non-personalized search](#enable-non-personalized-search) | Uses TikTok's non-personalized search mode instead of its saved account choice. |  |
 | [Enable voice comments](#enable-voice-comments) | Enables TikTok's native voice-comment recording and publishing entry points. |  |
 | [Expand activity list](#expand-activity-list) | Shows the whole Activity and New followers lists in the Inbox, so you don't have to tap View all. Starts off. Turn it on in Erudite settings > Hushfeed features. |  |
+| [Export a collection](#export-a-collection) | Adds Export to the menu you get by holding a collection card. It saves that collection to Downloads as a CSV or JSON file, read live, or from the last favorites scan when TikTok does not answer. |  |
 | [Export your favorites](#export-your-favorites) | Adds a button in Erudite settings > Collections that saves your scanned favorites to Downloads as a CSV or JSON file. |  |
 | [Favorite playlists grid](#favorite-playlists-grid) | Adds an option to show favorite playlists in a 3-column 8pt grid with square covers. |  |
 | [Favorite playlists search V1](#favorite-playlists-search-v1) | Adds an option to show a search bar on the favorite playlists page that instantly filters your playlists by name, loading the remaining pages in the background while you search. |  |
