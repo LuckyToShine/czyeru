@@ -1,3 +1,50 @@
+## [1.13.0-dev.7](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.6...v1.13.0-dev.7) (2026-12-07)
+
+### ✨ New Features
+
+* **simpletimetracker:** add AMOLED theme, system emojis, palette and Rate Us patches ([6f9cd7b](https://github.com/LuckyToShine/czyeru/commit/6f9cd7bd8ea436d59b445c7473615d432a5c5286))
+* **simpletimetracker:** add SVG, PNG, WebP and search to custom icons ([b9e8636](https://github.com/LuckyToShine/czyeru/commit/b9e8636029c2763df609ce9879bc45edc2eb9ffe))
+
+### 🚀 Updated App Support
+
+* **simpletimetracker:** support Simple Time Tracker 1.62 ([cd336e1](https://github.com/LuckyToShine/czyeru/commit/cd336e14a19f4b035fe828d113b3a880c80c3c99))
+
+## [1.13.0-dev.6](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-07)
+
+### ✨ New Features
+
+* **tiktok:** export a single collection from its card menu ([1ba0deb](https://github.com/LuckyToShine/czyeru/commit/1ba0deb32a8ed27eeacae57a7eb35ffa2c422596))
+
+## [1.13.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-07)
+
+### ✨ New Features
+
+* **uvm:** add screen transition and splash patches ([a710ccd](https://github.com/LuckyToShine/czyeru/commit/a710ccd5890fbec3058b03920aec9955df9baf27))
+
+## [1.13.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-04)
+
+### 🚀 Updated App Support
+
+* **stickerly:** support Sticker.ly 3.43.0 ([084ccfa](https://github.com/LuckyToShine/czyeru/commit/084ccfac6d4733ecd552bb7e7b99612a02beba6c))
+
+## [1.13.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **battlecats:** match the Officers' Club sheet outside the club screen ([11fd5e4](https://github.com/LuckyToShine/czyeru/commit/11fd5e4917c8b5832a21e2d2ddbd3960b5d51cd0))
+
+## [1.13.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **battlecats:** show custom Officers' Club card background and avatar ([9e87cd4](https://github.com/LuckyToShine/czyeru/commit/9e87cd4e59d1ccd0f8ec5c3b09ce817e42170582))
+
+## [1.13.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.12.0...v1.13.0-dev.1) (2026-12-03)
+
+### ✨ New Features
+
+* **battlecats:** add patches for The Battle Cats EN 15.7.0 ([a30a6c6](https://github.com/LuckyToShine/czyeru/commit/a30a6c67b4f79daea826b0b538305124fd32537f))
+
 ## [1.12.0](https://github.com/LuckyToShine/czyeru/compare/v1.11.0...v1.12.0) (2026-12-03)
 
 ### ✨ New Features
