@@ -1,3 +1,9 @@
+## [1.14.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.13.0...v1.14.0-dev.1) (2026-12-07)
+
+### ✨ New Features
+
+* **simpletimetracker:** add true colors, readable card text and custom font patches ([6dba67d](https://github.com/LuckyToShine/czyeru/commit/6dba67d32de36d455fb70ada5c1567f48e38bb30))
+
 ## [1.13.0](https://github.com/LuckyToShine/czyeru/compare/v1.12.0...v1.13.0) (2026-12-07)
 
 ### 🐛 Bug Fixes
