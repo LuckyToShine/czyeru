@@ -110,3 +110,31 @@ object ColorMapperClinitFingerprint : Fingerprint(
     returnType = "V",
     parameters = emptyList()
 )
+
+private const val FEATURE_VIEWS = "Lcom/example/util/simpletimetracker/feature_views/"
+
+/** setItemColor(I)V of the card views that keep their text colors in layout XML. */
+class SetCardColorFingerprint(view: String) : Fingerprint(
+    definingClass = "$FEATURE_VIEWS$view;",
+    name = "setItemColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I")
+)
+
+object RecordTypeSetItemColorFingerprint : Fingerprint(
+    definingClass = "${FEATURE_VIEWS}RecordTypeView;",
+    name = "setItemColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("${FEATURE_VIEWS}viewData/ColorStyle;")
+)
+
+/** setItemIconColor(I)V tints both the name text and the icon of RecordTypeView and CategoryView. */
+class SetItemIconColorFingerprint(view: String) : Fingerprint(
+    definingClass = "$FEATURE_VIEWS$view;",
+    name = "setItemIconColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I")
+)
