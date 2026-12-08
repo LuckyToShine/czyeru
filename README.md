@@ -15,9 +15,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0-dev.2](https://github.com/LuckyToShine/czyeru/releases/tag/v1.14.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;200 patches total
+> **[v1.14.0-dev.3](https://github.com/LuckyToShine/czyeru/releases/tag/v1.14.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;202 patches total
 <details open>
-<summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -32,6 +32,8 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | [Custom icons](#custom-icons) | Adds custom vector (.xml, .svg) and full-color image (.png, .webp) icons from Android/data/com.razeeman.util.simpletimetracker/files/custom_icons to the icon picker with filename search. |  |
 | [Expanded activity palette](#expanded-activity-palette) | Adds 12 OLED neon, pastel, and dark slate swatches to the activity color picker. |  |
 | [Hide Rate Us](#hide-rate-us) | Removes the Rate Us Play Store row from Settings while keeping version and feedback entries. |  |
+| [Material You](#material-you) | Wallpaper colors on Android 12+, Material 3 components and expressive shapes. Each part can be turned off in Settings > Morphe. |  |
+| [Morphe settings](#morphe-settings) | Adds a Morphe row to Settings, in place of Rate Us, to turn the theme patches on and off. |  |
 | [Readable text on bright colors](#readable-text-on-bright-colors) | Turns activity card text black when the card color is too bright for white text. |  |
 | [True activity colors](#true-activity-colors) | Shows activity colors exactly as picked in dark mode instead of dimming them to 80% brightness. |  |
 | [Use system emojis](#use-system-emojis) | Removes the bundled 10.8 MB Noto Color Emoji font and uses your phone's system emojis. |  |
