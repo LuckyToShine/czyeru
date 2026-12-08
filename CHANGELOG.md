@@ -1,3 +1,10 @@
+## [1.14.0](https://github.com/LuckyToShine/czyeru/compare/v1.13.0...v1.14.0) (2026-12-08)
+
+### ✨ New Features
+
+* **simpletimetracker:** add Material You theme and Morphe settings patches ([a836c0b](https://github.com/LuckyToShine/czyeru/commit/a836c0b668c80d0561d311ca310b9c499d476e06))
+* **simpletimetracker:** add true colors, readable card text and custom font patches ([6dba67d](https://github.com/LuckyToShine/czyeru/commit/6dba67d32de36d455fb70ada5c1567f48e38bb30))
+
 ## [1.14.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.14.0-dev.2...v1.14.0-dev.3) (2026-12-08)
 
 ### ✨ New Features
