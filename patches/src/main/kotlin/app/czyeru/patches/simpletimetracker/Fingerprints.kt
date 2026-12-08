@@ -138,3 +138,27 @@ class SetItemIconColorFingerprint(view: String) : Fingerprint(
     returnType = "V",
     parameters = listOf("I")
 )
+
+object ThemeManagerSetThemeFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/core/manager/ThemeManager;",
+    name = "setTheme",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroidx/activity/ComponentActivity;")
+)
+
+object ResourceRepoGetThemedAttrFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/core/repo/ResourceRepo;",
+    name = "getThemedAttr",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = listOf("I", "Z")
+)
+
+object SettingsRatingOnRateClickFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/feature_settings/viewModel/delegate/SettingsRatingViewModelDelegate;",
+    name = "onRateClick",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList()
+)
