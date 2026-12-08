@@ -51,7 +51,9 @@ private val DYNAMIC_OVERLAYS = mapOf(
         "appTabSelectedColor" to "accent1_600",
         "appTabUnselectedColor" to "neutral2_400",
         "appInactiveColor" to "neutral2_300",
+        "appUntrackedColor" to "neutral2_300",
         "appControlColor" to "neutral2_300",
+        "morpheDialogButtonColor" to "accent2_600",
     ),
     "MorpheYouAccentDark" to mapOf(
         "colorPrimary" to "accent1_200",
@@ -64,7 +66,9 @@ private val DYNAMIC_OVERLAYS = mapOf(
         "appTabSelectedColor" to "accent1_200",
         "appTabUnselectedColor" to "neutral2_500",
         "appInactiveColor" to "neutral2_700",
+        "appUntrackedColor" to "neutral2_700",
         "appControlColor" to "neutral2_700",
+        "morpheDialogButtonColor" to "accent2_200",
     ),
     "MorpheYouSurfaceLight" to mapOf(
         "android:colorBackground" to "neutral1_10",
@@ -73,6 +77,9 @@ private val DYNAMIC_OVERLAYS = mapOf(
         "appCardBackgroundColor" to "neutral2_50",
         "appButtonOnCardBackgroundColor" to "neutral1_10",
         "appDividerColor" to "neutral2_100",
+        "appLegendColor" to "neutral2_200",
+        "appLegendSecondaryColor" to "neutral2_100",
+        "appPieChartDividerColor" to "neutral1_50",
     ),
     "MorpheYouSurfaceDark" to mapOf(
         "android:colorBackground" to "neutral1_900",
@@ -80,8 +87,28 @@ private val DYNAMIC_OVERLAYS = mapOf(
         "appBackgroundDialogColor" to "neutral1_800",
         "appCardBackgroundColor" to "neutral1_800",
         "appButtonOnCardBackgroundColor" to "neutral1_900",
+        "appLegendColor" to "neutral1_800",
+        "appLegendSecondaryColor" to "neutral2_900",
+        "appPieChartDividerColor" to "neutral1_900",
     ),
 )
+
+/** Starting window color per values dir. The system draws it before app code runs, so no switch can reach it. */
+private val SPLASH_COLORS = mapOf(
+    "res/values-v31/colors.xml" to "neutral1_10",
+    "res/values-night-v31/colors.xml" to "neutral1_900",
+)
+
+/** Notification managers that inflate views through ContextThemeWrapper(context, AppTheme), with call counts. */
+private val NOTIFICATION_MANAGERS = mapOf(
+    "activity/manager/NotificationActivityManager" to 1,
+    "inactivity/manager/NotificationInactivityManager" to 1,
+    "pomodoro/manager/NotificationPomodoroManager" to 1,
+    "activitySwitch/manager/NotificationControlsManager" to 2,
+    "activitySwitch/manager/NotificationActivitySwitchManager" to 1,
+    "recordType/manager/NotificationTypeManager" to 1,
+    "goalTime/manager/NotificationGoalTimeManager" to 2,
+).mapKeys { "Lcom/example/util/simpletimetracker/feature_notification/${it.key};" }
 
 private fun Document.styles() = getElementsByTagName("style").let { nodes ->
     (0 until nodes.length).map { nodes.item(it) as Element }
@@ -107,6 +134,14 @@ private fun Document.addStyle(name: String, items: Map<String, String>) {
 
 private val materialYouResourcePatch = resourcePatch {
     execute {
+        fun ensureValues(path: String) {
+            if (get(path, false).exists()) return
+            get(path).apply {
+                parentFile.mkdirs()
+                writeText("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n</resources>\n")
+            }
+        }
+
         document("res/values/attrs.xml").use { doc ->
             CORNERS.keys.forEach { name ->
                 doc.documentElement.appendChild(doc.createElement("attr").apply {
@@ -114,11 +149,16 @@ private val materialYouResourcePatch = resourcePatch {
                     setAttribute("format", "dimension")
                 })
             }
+            doc.documentElement.appendChild(doc.createElement("attr").apply {
+                setAttribute("name", "morpheDialogButtonColor")
+                setAttribute("format", "color")
+            })
         }
 
         // Stock corner values on every theme a layout can be inflated with (AppThemeStarting is the application
         // theme, used by widgets), then Material 3 clones of the two activity themes.
         var themes = 0
+        var dialogButtons = 0
         for (path in listOf("res/values/styles.xml", "res/values-v29/styles.xml")) {
             if (!get(path, false).exists()) continue
             document(path).use { doc ->
@@ -128,6 +168,7 @@ private val materialYouResourcePatch = resourcePatch {
                     CORNERS.forEach { (attr, values) -> style.setItem(attr, values.first) }
                     if (name == "AppThemeStarting") continue
                     themes++
+                    style.setItem("morpheDialogButtonColor", "@color/colorSecondary")
 
                     val clone = style.cloneNode(true) as Element
                     val dark = name == "AppThemeDark"
@@ -144,8 +185,14 @@ private val materialYouResourcePatch = resourcePatch {
                 }
 
                 for (style in doc.styles()) {
-                    if (style.getAttribute("name") == "SettingsCard") {
-                        style.setItem("cardCornerRadius", "?attr/morpheCornerSettings")
+                    when (style.getAttribute("name")) {
+                        "SettingsCard" -> style.setItem("cardCornerRadius", "?attr/morpheCornerSettings")
+                        // The dialog theme's MDC parent resets colorSecondary to teal, so the buttons read an attr
+                        // only the activity theme and the accent overlay set.
+                        "AppTheme.DialogButton", "AppTheme.DialogButton.Dark" -> {
+                            style.setItem("android:textColor", "?attr/morpheDialogButtonColor")
+                            dialogButtons++
+                        }
                     }
                 }
 
@@ -157,17 +204,23 @@ private val materialYouResourcePatch = resourcePatch {
             }
         }
         if (themes < 2) throw PatchException("AppTheme and AppThemeDark not found in res/values/styles.xml.")
+        if (dialogButtons != 2) throw PatchException("Expected 2 AppTheme.DialogButton styles, found $dialogButtons.")
 
         val v31 = "res/values-v31/styles.xml"
-        if (!get(v31, false).exists()) {
-            get(v31).apply {
-                parentFile.mkdirs()
-                writeText("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n</resources>\n")
-            }
-        }
+        ensureValues(v31)
         document(v31).use { doc ->
             DYNAMIC_OVERLAYS.forEach { (name, items) ->
                 doc.addStyle(name, items.mapValues { "@android:color/system_${it.value}" })
+            }
+        }
+
+        SPLASH_COLORS.forEach { (path, tone) ->
+            ensureValues(path)
+            document(path).use { doc ->
+                doc.documentElement.appendChild(doc.createElement("color").apply {
+                    setAttribute("name", "colorSplashBackground")
+                    textContent = "@android:color/system_$tone"
+                })
             }
         }
 
@@ -221,8 +274,9 @@ val morpheSettingsPatch = bytecodePatch(
 @Suppress("unused")
 val materialYouPatch = bytecodePatch(
     name = "Material You",
-    description = "Wallpaper colors on Android 12+, Material 3 components and expressive shapes. " +
-        "Each part can be turned off in Settings > Morphe.",
+    description = "Wallpaper colors on Android 12+ (including dialogs, charts, notifications and the splash screen), " +
+        "Material 3 components and expressive shapes. Each part except the splash color can be turned off " +
+        "in Settings > Morphe.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_SIMPLE_TIME_TRACKER)
@@ -260,6 +314,29 @@ val materialYouPatch = bytecodePatch(
                 index,
                 "invoke-static {v$wrapper}, $MATERIAL_YOU->prepareThemedContext(Landroid/content/Context;)V"
             )
+        }
+
+        // Notification icons are drawn by views built on ContextThemeWrapper(context, AppTheme): theme them like
+        // ResourceRepo does, right after each wrapper is constructed and before the view reads it.
+        NOTIFICATION_MANAGERS.forEach { (type, expected) ->
+            val classDef = mutableClassDefBy(type)
+            var found = 0
+            classDef.methods.forEach { method ->
+                method.instructions.withIndex().filter { (_, insn) ->
+                    insn.opcode == Opcode.INVOKE_DIRECT &&
+                        ((insn as ReferenceInstruction).reference as? MethodReference).let {
+                            it?.definingClass == "Landroid/view/ContextThemeWrapper;" && it.name == "<init>"
+                        }
+                }.reversed().forEach { (index, insn) ->
+                    val wrapper = (insn as FiveRegisterInstruction).registerC
+                    method.addInstruction(
+                        index + 1,
+                        "invoke-static {v$wrapper}, $MATERIAL_YOU->prepareThemedContext(Landroid/content/Context;)V"
+                    )
+                    found++
+                }
+            }
+            if (found != expected) throw PatchException("Expected $expected ContextThemeWrapper in $type, found $found.")
         }
     }
 }
