@@ -1,3 +1,11 @@
+## [1.15.0](https://github.com/LuckyToShine/czyeru/compare/v1.14.0...v1.15.0) (2026-12-08)
+
+### ✨ New Features
+
+* **simpletimetracker:** extend Material You to dialogs, notifications, widgets and sheets ([221cf6f](https://github.com/LuckyToShine/czyeru/commit/221cf6f15e24feed783460c8fe8c3e222379b412))
+* **tiktok:** restyle settings to match TikTok ([0a667a0](https://github.com/LuckyToShine/czyeru/commit/0a667a0f7a8ae5af8ab87ea4656f7060b89e922b))
+* **tiktok:** support TikTok 48.1.3 ([36e3217](https://github.com/LuckyToShine/czyeru/commit/36e321737758424e69806dc9e328fe2d95254b94))
+
 ## [1.15.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.14.0...v1.15.0-dev.1) (2026-12-08)
 
 ### ✨ New Features
