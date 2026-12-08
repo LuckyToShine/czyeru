@@ -110,3 +110,55 @@ object ColorMapperClinitFingerprint : Fingerprint(
     returnType = "V",
     parameters = emptyList()
 )
+
+private const val FEATURE_VIEWS = "Lcom/example/util/simpletimetracker/feature_views/"
+
+/** setItemColor(I)V of the card views that keep their text colors in layout XML. */
+class SetCardColorFingerprint(view: String) : Fingerprint(
+    definingClass = "$FEATURE_VIEWS$view;",
+    name = "setItemColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I")
+)
+
+object RecordTypeSetItemColorFingerprint : Fingerprint(
+    definingClass = "${FEATURE_VIEWS}RecordTypeView;",
+    name = "setItemColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("${FEATURE_VIEWS}viewData/ColorStyle;")
+)
+
+/** setItemIconColor(I)V tints both the name text and the icon of RecordTypeView and CategoryView. */
+class SetItemIconColorFingerprint(view: String) : Fingerprint(
+    definingClass = "$FEATURE_VIEWS$view;",
+    name = "setItemIconColor",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I")
+)
+
+object ThemeManagerSetThemeFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/core/manager/ThemeManager;",
+    name = "setTheme",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroidx/activity/ComponentActivity;")
+)
+
+object ResourceRepoGetThemedAttrFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/core/repo/ResourceRepo;",
+    name = "getThemedAttr",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = listOf("I", "Z")
+)
+
+object SettingsRatingOnRateClickFingerprint : Fingerprint(
+    definingClass = "Lcom/example/util/simpletimetracker/feature_settings/viewModel/delegate/SettingsRatingViewModelDelegate;",
+    name = "onRateClick",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList()
+)
