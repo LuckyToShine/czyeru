@@ -55,6 +55,26 @@ for mode, c in SCHEMES.items():
     b.append(f'<text x="72" y="340" font-family="{FONT}" font-size="24" font-weight="500" fill="{c["onVar"]}">Patches for apps I like: TikTok, Simple Time Tracker and more</text>')
     write(f"banner-{mode}.svg", svg(W, H, "".join(b), "Crazy Erudite Patches"))
 
+    # compact banner for phones: taller card, shapes on top, bigger type
+    W, H = 720, 520
+    b = []
+    b.append(f'<defs><clipPath id="card"><rect width="{W}" height="{H}" rx="48"/></clipPath></defs>')
+    b.append(f'<g clip-path="url(#card)"><rect width="{W}" height="{H}" fill="{c["surf"]}"/>')
+    b.append(f'<path d="{cookie(600, 92, 150, 12)}" fill="{c["pc"]}"/>')
+    b.append(f'<path d="{clover(415, -8, 86, math.radians(20))}" fill="{c["tc"]}"/>')
+    b.append(f'<path d="{burst(706, 262, 70, 0.2)}" fill="{c["burst"]}"/>')
+    b.append(f'<rect x="512" y="10" width="112" height="42" rx="21" fill="{c["primary"]}" transform="rotate(-18 568 31)"/>')
+    b.append(f'<circle cx="600" cy="110" r="48" fill="{c["primary"]}"/>')
+    b.append(f'<path d="M600 90 V130 M580 110 H620" stroke="{c["onPrimary"]}" stroke-width="10" stroke-linecap="round"/>')
+    b.append('</g>')
+    b.append(f'<rect x="56" y="56" width="252" height="48" rx="24" fill="{c["sc"]}"/>')
+    b.append(f'<text x="182" y="88" text-anchor="middle" font-family="{FONT}" font-size="20" font-weight="700" letter-spacing="2" fill="{c["onSc"]}">MORPHE PATCHES</text>')
+    b.append(f'<text x="52" y="292" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-1.5" fill="{c["on"]}">Crazy Erudite</text>')
+    b.append(f'<text x="52" y="378" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-1.5" fill="{c["primary"]}">Patches</text>')
+    b.append(f'<text x="56" y="436" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">Patches for apps I like: TikTok,</text>')
+    b.append(f'<text x="56" y="474" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">Simple Time Tracker and more</text>')
+    write(f"banner-compact-{mode}.svg", svg(W, H, "".join(b), "Crazy Erudite Patches"))
+
     # buttons
     def button(name, label, w, fill, fg, icon, outline=None):
         h = 64

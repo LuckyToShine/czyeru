@@ -1,17 +1,15 @@
 <div align="center">
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset=".github/assets/banner-compact-dark.svg">
+  <source media="(max-width: 600px)" srcset=".github/assets/banner-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
   <img src=".github/assets/banner-light.svg" alt="Crazy Erudite Patches" width="100%">
 </picture>
 
-<br><br>
-
-<a href="https://morphe.software/add-source?github=LuckyToShine/czyeru"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-add-dark.svg"><img src=".github/assets/btn-add-light.svg" alt="Add to Morphe" height="52"></picture></a>
-&nbsp;
-<a href="https://github.com/LuckyToShine/czyeru/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-releases-dark.svg"><img src=".github/assets/btn-releases-light.svg" alt="Download .mpp" height="52"></picture></a>
-&nbsp;
-<a href="https://github.com/LuckyToShine/czyeru/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-issue-dark.svg"><img src=".github/assets/btn-issue-light.svg" alt="Report a bug" height="52"></picture></a>
+<a href="https://morphe.software/add-source?github=LuckyToShine/czyeru"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-add-dark.svg"><img src=".github/assets/btn-add-light.svg" alt="Add to Morphe" height="36"></picture></a>&nbsp;
+<a href="https://github.com/LuckyToShine/czyeru/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-releases-dark.svg"><img src=".github/assets/btn-releases-light.svg" alt="Download .mpp" height="36"></picture></a>&nbsp;
+<a href="https://github.com/LuckyToShine/czyeru/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-issue-dark.svg"><img src=".github/assets/btn-issue-light.svg" alt="Report a bug" height="36"></picture></a>
 
 </div>
 
@@ -370,7 +368,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 - In Simple Time Tracker, each part of the Material You theme can be turned off in **Settings > Morphe**.
 - When you report a bug, include the app version and the list of patches you applied.
 - The TikTok patches build on [icysymmetra/tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe), which builds on the ReVanced and Morphe patch sources. Hide suggested accounts started from tymmesyde's version.
-- The banner, buttons and heading shapes are SVG files in `.github/assets`. To change their colors, edit the schemes in `.github/scripts/readme_art.py` and run `python3 .github/scripts/readme_art.py .github/assets`.
+- The banner (with a taller version for phones), buttons and heading shapes are SVG files in `.github/assets`. To change their colors, edit the schemes in `.github/scripts/readme_art.py` and run `python3 .github/scripts/readme_art.py .github/assets`.
 
 ## <img src=".github/assets/icon-build.svg" width="28" height="28" align="top" alt=""> Building locally
 
