@@ -1,11 +1,13 @@
 <div align="center">
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset=".github/assets/banner-compact-dark.svg">
   <source media="(max-width: 600px)" srcset=".github/assets/banner-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
   <img src=".github/assets/banner-light.svg" alt="Crazy Erudite Patches" width="100%">
 </picture>
+</p>
 
 <a href="https://morphe.software/add-source?github=LuckyToShine/czyeru"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-add-dark.svg"><img src=".github/assets/btn-add-light.svg" alt="Add to Morphe" height="36"></picture></a>&nbsp;
 <a href="https://github.com/LuckyToShine/czyeru/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-releases-dark.svg"><img src=".github/assets/btn-releases-light.svg" alt="Download .mpp" height="36"></picture></a>&nbsp;
