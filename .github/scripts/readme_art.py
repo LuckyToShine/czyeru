@@ -52,7 +52,7 @@ for mode, c in SCHEMES.items():
     b.append(f'<text x="190" y="99" text-anchor="middle" font-family="{FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="{c["onSc"]}">MORPHE PATCHES</text>')
     b.append(f'<text x="68" y="200" font-family="{FONT}" font-size="80" font-weight="800" letter-spacing="-1.5" fill="{c["on"]}">Crazy Erudite</text>')
     b.append(f'<text x="68" y="282" font-family="{FONT}" font-size="80" font-weight="800" letter-spacing="-1.5" fill="{c["primary"]}">Patches</text>')
-    b.append(f'<text x="72" y="340" font-family="{FONT}" font-size="24" font-weight="500" fill="{c["onVar"]}">Patches for apps I like: TikTok, Simple Time Tracker and more</text>')
+    b.append(f'<text x="72" y="340" font-family="{FONT}" font-size="24" font-weight="500" fill="{c["onVar"]}">TikTok is bloated. Settings is full. Morphe is fuel.</text>')
     write(f"banner-{mode}.svg", svg(W, H, "".join(b), "Crazy Erudite Patches"))
 
     # compact banner for phones: taller card, shapes on top, bigger type
@@ -71,8 +71,8 @@ for mode, c in SCHEMES.items():
     b.append(f'<text x="182" y="88" text-anchor="middle" font-family="{FONT}" font-size="20" font-weight="700" letter-spacing="2" fill="{c["onSc"]}">MORPHE PATCHES</text>')
     b.append(f'<text x="52" y="292" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-1.5" fill="{c["on"]}">Crazy Erudite</text>')
     b.append(f'<text x="52" y="378" font-family="{FONT}" font-size="84" font-weight="800" letter-spacing="-1.5" fill="{c["primary"]}">Patches</text>')
-    b.append(f'<text x="56" y="436" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">Patches for apps I like: TikTok,</text>')
-    b.append(f'<text x="56" y="474" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">Simple Time Tracker and more</text>')
+    b.append(f'<text x="56" y="436" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">TikTok is bloated. Settings is full.</text>')
+    b.append(f'<text x="56" y="474" font-family="{FONT}" font-size="30" font-weight="500" fill="{c["onVar"]}">Morphe is fuel.</text>')
     write(f"banner-compact-{mode}.svg", svg(W, H, "".join(b), "Crazy Erudite Patches"))
 
     # buttons
