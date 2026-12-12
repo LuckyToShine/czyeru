@@ -1,3 +1,9 @@
+## [1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.15.0...v1.16.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* add universal AMOLED dark theme patch ([0016c5c](https://github.com/LuckyToShine/czyeru/commit/0016c5c49d915ec7af750eb72b659d2b09f64ec7))
+
 ## [1.15.0](https://github.com/LuckyToShine/czyeru/compare/v1.14.0...v1.15.0) (2026-12-08)
 
 ### ✨ New Features

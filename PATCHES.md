@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.15.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.15.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;206 patches total
+> **[v1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;207 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -312,6 +312,16 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Move to Secure Folder](#move-to-secure-folder) | Adds Samsung Secure Folder as a destination when moving items to Locked. Only active on devices where Secure Folder is available. |  |
+
+</details>
+
+<details open>
+<summary>🌐 Universal&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [AMOLED dark theme (universal)](#amoled-dark-theme-universal) | Makes any app's dark mode backgrounds pure black, or a dark color you pick in this patch's options. Only backgrounds that are already near black change. Light mode, text, accents and icons don't change. | • Dark background color |
 
 </details>
 

@@ -35,7 +35,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 
 <!-- The release workflow rewrites everything between PATCHES_SUMMARY_START and PATCHES_SUMMARY_END from patches-list.json. The full list is in PATCHES.md. -->
 <!-- PATCHES_SUMMARY_START -->
-> **[v1.15.0](https://github.com/LuckyToShine/czyeru/releases/tag/v1.15.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;206 patches total
+> **[v1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;207 patches total
 
 | App | Patches | Supported versions |
 |-----|:-------:|--------------------|
@@ -46,6 +46,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 | 📦 The Battle Cats | 8 | 🧪&nbsp;15.7.0 |
 | 📦 Cinevi | 3 | 4.0.0 |
 | 📦 Iris Gallery | 1 | 0.8.0 |
+| 🌐 Universal | 1 | Any |
 
 **[See every patch with its description and options](PATCHES.md)**
 <!-- PATCHES_SUMMARY_END -->
