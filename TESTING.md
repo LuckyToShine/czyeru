@@ -4,6 +4,10 @@ Goal: try every patch on the phone by **December 31, 2026**. Tick a box by editi
 
 206 patches, from v1.15.0. Each app lists the versions its patches support; a patch that also supports other versions says so after its name.
 
+## Universal
+
+- [ ] AMOLED dark theme (universal)
+
 ## TikTok
 
 Supported versions: 48.1.3, 48.0.2  
