@@ -1,3 +1,9 @@
+## [1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.4...v1.16.0-dev.5) (2026-12-13)
+
+### ✨ New Features
+
+* **wattpad:** add Clean share links patch for Wattpad ([#21](https://github.com/LuckyToShine/czyeru/issues/21)) ([3123e73](https://github.com/LuckyToShine/czyeru/commit/3123e735796f0be5304b7caa0383f8240be96e76))
+
 ## [1.16.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.3...v1.16.0-dev.4) (2026-12-13)
 
 ### ✨ New Features

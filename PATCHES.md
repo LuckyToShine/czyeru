@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0-dev.4](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;213 patches total
+> **[v1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;214 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -296,6 +296,21 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 |----------|----------------|-----------|
 | [Clean share links](#clean-share-links) | Removes tracking parameters, like utm_ ones, from Threads links when you share or copy them. |  |
 | [Hide ads](#hide-ads) | Hides sponsored posts in the feed. |  |
+
+</details>
+
+<details open>
+<summary>📦 Wattpad&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;11.28.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Clean share links](#clean-share-links) | Removes tracking parameters, like utm_ ones, from Wattpad links when you share or copy them. |  |
 
 </details>
 
