@@ -215,12 +215,32 @@ Supported versions: 1.0.63
 - [ ] Keep session open
 - [ ] Skip splash animation
 
+## Etar
+
+Supported versions: 1.0.59  
+2 patches
+
+Written against the 1.0.59 source code, not tried on an APK yet. Etar already has Material You colors and a pure black night mode in its settings, so it needs no theme patch.
+
+- [ ] Custom font
+- [ ] Rounded event chips (day, week and month views)
+
 ## Iris Gallery
 
 Supported versions: 0.8.0  
 1 patch
 
 - [ ] Move to Secure Folder
+
+## Loop Habit Tracker
+
+Supported versions: 2.3.2  
+2 patches
+
+Written against the 2.3.2 source code, not tried on an APK yet. Loop already has "Use pure black in dark theme" in its settings, so it needs no AMOLED patch.
+
+- [ ] Material You (Android 12+)
+- [ ] Rounded cards
 
 ## Simple Time Tracker
 
@@ -262,6 +282,16 @@ Supported versions: 15.7.0
 - [ ] Deck screenshot and presets
 - [ ] Inline stat inspector
 - [ ] Upgrade MAX button
+
+## Threads
+
+Supported versions: 382.0.0.51.85  
+2 patches
+
+Written without the APK. Hide ads uses ReVanced's fingerprint for this version; Clean share links hooks Android's share and copy calls. Both are [sin verificar] until tried on the phone. For a black theme, use AMOLED dark theme (universal).
+
+- [ ] Clean share links [sin verificar]: share and copy a post, then check the link has no `xmt` or `slof`
+- [ ] Hide ads [sin verificar]
 
 ## Wattpad
 
