@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T20:53:37",
-  "description": "## [1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.2...v1.16.0-dev.3) (2026-12-13)\n\n### ✨ New Features\n\n* **etar:** Rounded event chips and Custom font for Etar ([#19](https://github.com/LuckyToShine/czyeru/issues/19)) ([39c78a1](https://github.com/LuckyToShine/czyeru/commit/39c78a1443285c8a22a66cfef69aa5c6be65f905))",
-  "download_url": "https://github.com/LuckyToShine/czyeru/releases/download/v1.16.0-dev.3/patches-1.16.0-dev.3.mpp",
+  "created_at": "2026-12-13T21:01:22",
+  "description": "## [1.16.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.3...v1.16.0-dev.4) (2026-12-13)\n\n### ✨ New Features\n\n* **threads:** Hide ads and Clean share links for Threads ([#20](https://github.com/LuckyToShine/czyeru/issues/20)) ([a8f9a43](https://github.com/LuckyToShine/czyeru/commit/a8f9a43c7e5d93704e17a40da195bdfd2e911ca4))",
+  "download_url": "https://github.com/LuckyToShine/czyeru/releases/download/v1.16.0-dev.4/patches-1.16.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.16.0-dev.3"
+  "version": "1.16.0-dev.4"
 }

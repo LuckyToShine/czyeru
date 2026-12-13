@@ -1,3 +1,9 @@
+## [1.16.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.3...v1.16.0-dev.4) (2026-12-13)
+
+### ✨ New Features
+
+* **threads:** Hide ads and Clean share links for Threads ([#20](https://github.com/LuckyToShine/czyeru/issues/20)) ([a8f9a43](https://github.com/LuckyToShine/czyeru/commit/a8f9a43c7e5d93704e17a40da195bdfd2e911ca4))
+
 ## [1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.2...v1.16.0-dev.3) (2026-12-13)
 
 ### ✨ New Features
