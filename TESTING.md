@@ -222,6 +222,13 @@ Supported versions: 0.8.0
 
 - [ ] Move to Secure Folder
 
+## Shazam
+
+Supported versions: 17.3.0-261203 (experimental: written without the APK, not tried yet)  
+1 patch. AMOLED dark theme (universal) also works on Shazam.
+
+- [ ] Clean share links: share a song and copy its link, then check that the shazam.com link has no `?referrer=` or other parameters
+
 ## Simple Time Tracker
 
 Supported versions: 1.62, 1.60  

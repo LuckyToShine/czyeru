@@ -55,6 +55,20 @@ object Constants {
         )
     )
 
+    val COMPATIBILITY_SHAZAM = Compatibility(
+        name = "Shazam",
+        packageName = "com.shazam.android",
+        appIconColor = 0x0088FF,
+        targets = listOf(
+            // Written without the APK: the patch finds Android's share calls instead of
+            // obfuscated Shazam code, so it should work on other builds too, but no build is tested yet.
+            AppTarget(
+                version = "17.3.0-261203",
+                isExperimental = true
+            )
+        )
+    )
+
     val COMPATIBILITY_SIMPLE_TIME_TRACKER = Compatibility(
         name = "Simple Time Tracker",
         packageName = "com.razeeman.util.simpletimetracker",
