@@ -242,6 +242,15 @@ Written against the 2.3.2 source code, not tried on an APK yet. Loop already has
 - [ ] Material You (Android 12+)
 - [ ] Rounded cards
 
+## Mercado Libre
+
+Supported versions: 10.391.1  
+1 patch
+
+Written without the APK, so it's [sin verificar] until tried on the phone. It never changes Mercado Pago, checkout or payment code. If the app shares meli.la short links, there's nothing to remove and links stay as they were.
+
+- [ ] Clean share links [sin verificar]: share and copy a product, then check the link has no `tracking_id`, `position` or `search_layout` (also after the #)
+
 ## Simple Time Tracker
 
 Supported versions: 1.62, 1.60  

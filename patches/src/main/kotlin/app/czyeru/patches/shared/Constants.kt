@@ -144,4 +144,18 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_MERCADO_LIBRE = Compatibility(
+        name = "Mercado Libre",
+        packageName = "com.mercadolibre",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFFE600,
+        targets = listOf(
+            // [sin verificar] The newest version found in a public Exodus Privacy report; there was no APK to check it against.
+            AppTarget(
+                version = "10.391.1",
+                isExperimental = true
+            )
+        )
+    )
 }
