@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0-dev.1",
+  "version": "1.16.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1116,6 +1116,60 @@
       ]
     },
     {
+      "name": "Clean share links",
+      "description": "Removes tracking parameters, like utm_ ones, from Threads links when you share or copy them.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "382.0.0.51.85",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean share links",
+      "description": "Removes tracking parameters, like utm_ ones, from Wattpad links when you share or copy them.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "wp.wattpad",
+          "name": "Wattpad",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF6122",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "11.28.1",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Collection card video count",
       "description": "Shows how many videos a collection has in the top corner of its card on the Collections page, in two and three column grids. On by default. Turn it off in Erudite settings > Collections.",
       "default": true,
@@ -1953,6 +2007,43 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Custom font",
+      "description": "Replaces the font of Etar's menus, lists, dialogs and event screens with your own .ttf or .otf file. The calendar grid itself keeps the system font.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ws.xsoh.etar",
+          "name": "Etar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#41C3B1",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.59",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "fontPath",
+          "title": "Font file",
+          "description": "A .ttf or .otf font. It is stored inside the app.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Custom font",
@@ -4306,6 +4397,33 @@
       "options": []
     },
     {
+      "name": "Hide ads",
+      "description": "Hides sponsored posts in the feed.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.barcelona",
+          "name": "Threads",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "382.0.0.51.85",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide already seen videos",
       "description": "Remembers the videos you've watched and hides them when the feed sends them again, so you only see new ones. It can also keep a watch history you can search and reopen videos from. Both stay on your phone. Starts off. Turn them on in Hushfeed settings > Feed filter.",
       "default": true,
@@ -6205,6 +6323,33 @@
     },
     {
       "name": "Material You",
+      "description": "Uses your wallpaper colors on Android 12 and newer for the toolbar, backgrounds and habit cards. Habit colors don't change, and pure black dark mode stays black. Older Android versions keep the stock colors.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.isoron.uhabits",
+          "name": "Loop Habit Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1976D2",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.3.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You",
       "description": "Wallpaper colors on Android 12+ (including dialogs, charts, notifications and the splash screen), Material 3 components and expressive shapes. Each part except the splash color can be turned off in Settings > Morphe.",
       "default": true,
       "category": null,
@@ -7506,6 +7651,74 @@
               "version": "47.2.41",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Rounded cards",
+      "description": "Rounds the corners of habit cards, the cards on a habit's screen and the widgets, in the style of Material 3 Expressive.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.isoron.uhabits",
+          "name": "Loop Habit Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1976D2",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.3.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "cornerRadius",
+          "title": "Corner radius",
+          "description": "How round the card corners are, from 1dp to 48dp.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "16dp",
+          "values": {
+            "Soft (8dp)": "8dp",
+            "Rounded (16dp)": "16dp",
+            "Expressive (24dp)": "24dp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rounded event chips",
+      "description": "Draws events in the day, week and month views with rounded corners, in the style of Material 3 Expressive.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ws.xsoh.etar",
+          "name": "Etar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#41C3B1",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.59",
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
               "description": null
             }

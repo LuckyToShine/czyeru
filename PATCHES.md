@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;207 patches total
+> **[v1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;214 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -284,6 +284,53 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 </details>
 
 <details open>
+<summary>📦 Threads&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;382.0.0.51.85 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Clean share links](#clean-share-links) | Removes tracking parameters, like utm_ ones, from Threads links when you share or copy them. |  |
+| [Hide ads](#hide-ads) | Hides sponsored posts in the feed. |  |
+
+</details>
+
+<details open>
+<summary>📦 Wattpad&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;11.28.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Clean share links](#clean-share-links) | Removes tracking parameters, like utm_ ones, from Wattpad links when you share or copy them. |  |
+
+</details>
+
+<details open>
+<summary>📦 Etar&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;1.0.59 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Custom font](#custom-font) | Replaces the font of Etar's menus, lists, dialogs and event screens with your own .ttf or .otf file. The calendar grid itself keeps the system font. | • Font file |
+| [Rounded event chips](#rounded-event-chips) | Draws events in the day, week and month views with rounded corners, in the style of Material 3 Expressive. |  |
+
+</details>
+
+<details open>
 <summary>📦 Cinevi&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
@@ -297,6 +344,22 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 | [Custom loading video](#custom-loading-video) | Replaces the loading screen shown when a video starts with your own video. WebM (VP9 or AV1) or MP4 (H.265/HEVC). | • Video file<br>• Scaling<br>• Loop<br>• Mute<br>• Hide the original loading screen<br>• Background color<br>• Only accept WebM (VP9/AV1) and MP4 (H.265) |
 | [Disable ads](#disable-ads) | Removes ads (splash, banners, popups, interstitials and native ads). |  |
 | [Purple theme](#purple-theme) | Recolors the app's accent (selected tabs, buttons, highlights, progress) from the stock orange to a purple gradient. Does not change the layout of any screen. | • Accent color (gradient start)<br>• Accent color (gradient end) |
+
+</details>
+
+<details open>
+<summary>📦 Loop Habit Tracker&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;2.3.2 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Material You](#material-you) | Uses your wallpaper colors on Android 12 and newer for the toolbar, backgrounds and habit cards. Habit colors don't change, and pure black dark mode stays black. Older Android versions keep the stock colors. |  |
+| [Rounded cards](#rounded-cards) | Rounds the corners of habit cards, the cards on a habit's screen and the widgets, in the style of Material 3 Expressive. | • Corner radius |
 
 </details>
 

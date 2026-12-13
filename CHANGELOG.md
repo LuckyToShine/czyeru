@@ -1,3 +1,27 @@
+## [1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.4...v1.16.0-dev.5) (2026-12-13)
+
+### ✨ New Features
+
+* **wattpad:** add Clean share links patch for Wattpad ([#21](https://github.com/LuckyToShine/czyeru/issues/21)) ([3123e73](https://github.com/LuckyToShine/czyeru/commit/3123e735796f0be5304b7caa0383f8240be96e76))
+
+## [1.16.0-dev.4](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.3...v1.16.0-dev.4) (2026-12-13)
+
+### ✨ New Features
+
+* **threads:** Hide ads and Clean share links for Threads ([#20](https://github.com/LuckyToShine/czyeru/issues/20)) ([a8f9a43](https://github.com/LuckyToShine/czyeru/commit/a8f9a43c7e5d93704e17a40da195bdfd2e911ca4))
+
+## [1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.2...v1.16.0-dev.3) (2026-12-13)
+
+### ✨ New Features
+
+* **etar:** Rounded event chips and Custom font for Etar ([#19](https://github.com/LuckyToShine/czyeru/issues/19)) ([39c78a1](https://github.com/LuckyToShine/czyeru/commit/39c78a1443285c8a22a66cfef69aa5c6be65f905))
+
+## [1.16.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* **loop:** Material You and Rounded cards for Loop Habit Tracker ([#18](https://github.com/LuckyToShine/czyeru/issues/18)) ([719913a](https://github.com/LuckyToShine/czyeru/commit/719913a2a1f83421b57a84078b54d64fec3033e6))
+
 ## [1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.15.0...v1.16.0-dev.1) (2026-12-12)
 
 ### ✨ New Features

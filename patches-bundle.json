@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T22:35:11",
-  "description": "## [1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.15.0...v1.16.0-dev.1) (2026-12-12)\n\n### ✨ New Features\n\n* add universal AMOLED dark theme patch ([0016c5c](https://github.com/LuckyToShine/czyeru/commit/0016c5c49d915ec7af750eb72b659d2b09f64ec7))",
-  "download_url": "https://github.com/LuckyToShine/czyeru/releases/download/v1.16.0-dev.1/patches-1.16.0-dev.1.mpp",
+  "created_at": "2026-12-13T21:07:22",
+  "description": "## [1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.4...v1.16.0-dev.5) (2026-12-13)\n\n### ✨ New Features\n\n* **wattpad:** add Clean share links patch for Wattpad ([#21](https://github.com/LuckyToShine/czyeru/issues/21)) ([3123e73](https://github.com/LuckyToShine/czyeru/commit/3123e735796f0be5304b7caa0383f8240be96e76))",
+  "download_url": "https://github.com/LuckyToShine/czyeru/releases/download/v1.16.0-dev.5/patches-1.16.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.16.0-dev.1"
+  "version": "1.16.0-dev.5"
 }
