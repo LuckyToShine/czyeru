@@ -85,4 +85,19 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_LOOP_HABIT_TRACKER = Compatibility(
+        name = "Loop Habit Tracker",
+        packageName = "org.isoron.uhabits",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x1976D2,
+        targets = listOf(
+            // Resource patches only: the release is minified, but resource names are kept. Checked against
+            // the v2.3.2 source; not yet tried on a real APK.
+            AppTarget(
+                version = "2.3.2",
+                isExperimental = true
+            )
+        )
+    )
 }
