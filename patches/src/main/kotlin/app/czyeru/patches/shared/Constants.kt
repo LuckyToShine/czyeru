@@ -86,6 +86,36 @@ object Constants {
         )
     )
 
+    val COMPATIBILITY_LOOP_HABIT_TRACKER = Compatibility(
+        name = "Loop Habit Tracker",
+        packageName = "org.isoron.uhabits",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x1976D2,
+        targets = listOf(
+            // Resource patches only: the release is minified, but resource names are kept. Checked against
+            // the v2.3.2 source; not yet tried on a real APK.
+            AppTarget(
+                version = "2.3.2",
+                isExperimental = true
+            )
+        )
+    )
+
+    val COMPATIBILITY_ETAR = Compatibility(
+        name = "Etar",
+        packageName = "ws.xsoh.etar",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x41C3B1,
+        targets = listOf(
+            // The release is not minified, so the fingerprints match the class and method names of the
+            // v1.0.59 source. Not yet tried on a real APK.
+            AppTarget(
+                version = "1.0.59",
+                isExperimental = true
+            )
+        )
+    )
+
     val COMPATIBILITY_THREADS = Compatibility(
         name = "Threads",
         packageName = "com.instagram.barcelona",
