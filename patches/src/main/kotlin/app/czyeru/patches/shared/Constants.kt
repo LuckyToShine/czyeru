@@ -130,4 +130,18 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_WATTPAD = Compatibility(
+        name = "Wattpad",
+        packageName = "wp.wattpad",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFF6122,
+        targets = listOf(
+            // [sin verificar] Latest version seen in search results; there was no APK to check it against.
+            AppTarget(
+                version = "11.28.1",
+                isExperimental = true
+            )
+        )
+    )
 }

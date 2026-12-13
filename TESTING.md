@@ -292,3 +292,12 @@ Written without the APK. Hide ads uses ReVanced's fingerprint for this version; 
 
 - [ ] Clean share links [sin verificar]: share and copy a post, then check the link has no `xmt` or `slof`
 - [ ] Hide ads [sin verificar]
+
+## Wattpad
+
+Supported versions: 11.28.1  
+1 patch
+
+Written without the APK, so it's [sin verificar] until tried on the phone. For a black theme, use AMOLED dark theme (universal).
+
+- [ ] Clean share links [sin verificar]: share and copy a story, then check the link has no `utm_`, `wp_page` or `wp_uname`
