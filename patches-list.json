@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0-dev.5",
+  "version": "1.16.0-dev.6",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1114,6 +1114,33 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Clean share links",
+      "description": "Removes tracking parameters, like utm_ ones, from Mercado Libre links when you share or copy them.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.mercadolibre",
+          "name": "Mercado Libre",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFE600",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "10.391.1",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Clean share links",

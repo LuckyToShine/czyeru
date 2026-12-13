@@ -1,3 +1,9 @@
+## [1.16.0-dev.6](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.5...v1.16.0-dev.6) (2026-12-13)
+
+### ✨ New Features
+
+* **mercadolibre:** add Clean share links patch for Mercado Libre ([#22](https://github.com/LuckyToShine/czyeru/issues/22)) ([b96c004](https://github.com/LuckyToShine/czyeru/commit/b96c0048fece7dfc8d6ab1d9947a500de80915c9))
+
 ## [1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.4...v1.16.0-dev.5) (2026-12-13)
 
 ### ✨ New Features

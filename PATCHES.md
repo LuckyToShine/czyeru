@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0-dev.5](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;214 patches total
+> **[v1.16.0-dev.6](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;215 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -280,6 +280,21 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 | [Deck screenshot and presets](#deck-screenshot-and-presets) | Adds a screenshot button and named deck notes to the Equip screen. Notes are plain text on this phone. They do not read or change your real deck. |  |
 | [Inline stat inspector](#inline-stat-inspector) | Adds a searchable window with cat, enemy and stage stats, read from the game files. |  |
 | [Upgrade MAX button](#upgrade-max-button) | Adds +10 and MAX buttons to the upgrade screen. They tap the game's own Level Up button at a normal speed. Drag a marker onto Level Up once before the first use. |  |
+
+</details>
+
+<details open>
+<summary>📦 Mercado Libre&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;10.391.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Clean share links](#clean-share-links) | Removes tracking parameters, like utm_ ones, from Mercado Libre links when you share or copy them. |  |
 
 </details>
 
