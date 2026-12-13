@@ -262,3 +262,13 @@ Supported versions: 15.7.0
 - [ ] Deck screenshot and presets
 - [ ] Inline stat inspector
 - [ ] Upgrade MAX button
+
+## Threads
+
+Supported versions: 382.0.0.51.85  
+2 patches
+
+Written without the APK. Hide ads uses ReVanced's fingerprint for this version; Clean share links hooks Android's share and copy calls. Both are [sin verificar] until tried on the phone. For a black theme, use AMOLED dark theme (universal).
+
+- [ ] Clean share links [sin verificar]: share and copy a post, then check the link has no `xmt` or `slof`
+- [ ] Hide ads [sin verificar]

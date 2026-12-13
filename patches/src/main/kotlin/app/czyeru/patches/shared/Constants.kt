@@ -85,4 +85,19 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_THREADS = Compatibility(
+        name = "Threads",
+        packageName = "com.instagram.barcelona",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x000000,
+        targets = listOf(
+            // [sin verificar] The version ReVanced's Threads "Hide ads" patch targets. These patches were
+            // written without the APK; only the ad fingerprint comes from a patch tested on this build.
+            AppTarget(
+                version = "382.0.0.51.85",
+                isExperimental = true
+            )
+        )
+    )
 }
