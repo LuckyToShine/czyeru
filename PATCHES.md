@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0-dev.2](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;209 patches total
+> **[v1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;211 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -280,6 +280,22 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 | [Deck screenshot and presets](#deck-screenshot-and-presets) | Adds a screenshot button and named deck notes to the Equip screen. Notes are plain text on this phone. They do not read or change your real deck. |  |
 | [Inline stat inspector](#inline-stat-inspector) | Adds a searchable window with cat, enemy and stage stats, read from the game files. |  |
 | [Upgrade MAX button](#upgrade-max-button) | Adds +10 and MAX buttons to the upgrade screen. They tap the game's own Level Up button at a normal speed. Drag a marker onto Level Up once before the first use. |  |
+
+</details>
+
+<details open>
+<summary>📦 Etar&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 🧪&nbsp;1.0.59 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Custom font](#custom-font) | Replaces the font of Etar's menus, lists, dialogs and event screens with your own .ttf or .otf file. The calendar grid itself keeps the system font. | • Font file |
+| [Rounded event chips](#rounded-event-chips) | Draws events in the day, week and month views with rounded corners, in the style of Material 3 Expressive. |  |
 
 </details>
 

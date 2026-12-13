@@ -35,7 +35,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 
 <!-- The release workflow rewrites everything between PATCHES_SUMMARY_START and PATCHES_SUMMARY_END from patches-list.json. The full list is in PATCHES.md. -->
 <!-- PATCHES_SUMMARY_START -->
-> **[v1.16.0-dev.2](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;209 patches total
+> **[v1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;211 patches total
 
 | App | Patches | Supported versions |
 |-----|:-------:|--------------------|
@@ -44,6 +44,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 | 📦 Conexión Lince UVM | 7 | 1.0.63 |
 | 📦 Sticker.ly | 1 | 3.43.0 |
 | 📦 The Battle Cats | 8 | 🧪&nbsp;15.7.0 |
+| 📦 Etar | 2 | 🧪&nbsp;1.0.59 |
 | 📦 Cinevi | 3 | 4.0.0 |
 | 📦 Loop Habit Tracker | 2 | 🧪&nbsp;2.3.2 |
 | 📦 Iris Gallery | 1 | 0.8.0 |

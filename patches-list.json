@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0-dev.2",
+  "version": "1.16.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1953,6 +1953,43 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Custom font",
+      "description": "Replaces the font of Etar's menus, lists, dialogs and event screens with your own .ttf or .otf file. The calendar grid itself keeps the system font.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ws.xsoh.etar",
+          "name": "Etar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#41C3B1",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.59",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "fontPath",
+          "title": "Font file",
+          "description": "A .ttf or .otf font. It is stored inside the app.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Custom font",
@@ -7581,6 +7618,33 @@
           }
         }
       ]
+    },
+    {
+      "name": "Rounded event chips",
+      "description": "Draws events in the day, week and month views with rounded corners, in the style of Material 3 Expressive.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ws.xsoh.etar",
+          "name": "Etar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#41C3B1",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.59",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Run beside the store app",

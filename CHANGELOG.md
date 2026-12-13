@@ -1,3 +1,9 @@
+## [1.16.0-dev.3](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.2...v1.16.0-dev.3) (2026-12-13)
+
+### ✨ New Features
+
+* **etar:** Rounded event chips and Custom font for Etar ([#19](https://github.com/LuckyToShine/czyeru/issues/19)) ([39c78a1](https://github.com/LuckyToShine/czyeru/commit/39c78a1443285c8a22a66cfef69aa5c6be65f905))
+
 ## [1.16.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-13)
 
 ### ✨ New Features
