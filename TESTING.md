@@ -222,6 +222,16 @@ Supported versions: 0.8.0
 
 - [ ] Move to Secure Folder
 
+## Loop Habit Tracker
+
+Supported versions: 2.3.2  
+2 patches
+
+Written against the 2.3.2 source code, not tried on an APK yet. Loop already has "Use pure black in dark theme" in its settings, so it needs no AMOLED patch.
+
+- [ ] Material You (Android 12+)
+- [ ] Rounded cards
+
 ## Simple Time Tracker
 
 Supported versions: 1.62, 1.60  
