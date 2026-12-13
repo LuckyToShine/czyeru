@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0-dev.1",
+  "version": "1.16.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -6205,6 +6205,33 @@
     },
     {
       "name": "Material You",
+      "description": "Uses your wallpaper colors on Android 12 and newer for the toolbar, backgrounds and habit cards. Habit colors don't change, and pure black dark mode stays black. Older Android versions keep the stock colors.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.isoron.uhabits",
+          "name": "Loop Habit Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1976D2",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.3.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You",
       "description": "Wallpaper colors on Android 12+ (including dialogs, charts, notifications and the splash screen), Material 3 components and expressive shapes. Each part except the splash color can be turned off in Settings > Morphe.",
       "default": true,
       "category": null,
@@ -7513,6 +7540,47 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Rounded cards",
+      "description": "Rounds the corners of habit cards, the cards on a habit's screen and the widgets, in the style of Material 3 Expressive.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "org.isoron.uhabits",
+          "name": "Loop Habit Tracker",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1976D2",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.3.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "cornerRadius",
+          "title": "Corner radius",
+          "description": "How round the card corners are, from 1dp to 48dp.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "16dp",
+          "values": {
+            "Soft (8dp)": "8dp",
+            "Rounded (16dp)": "16dp",
+            "Expressive (24dp)": "24dp"
+          }
+        }
+      ]
     },
     {
       "name": "Run beside the store app",

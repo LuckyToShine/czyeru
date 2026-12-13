@@ -1,3 +1,9 @@
+## [1.16.0-dev.2](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* **loop:** Material You and Rounded cards for Loop Habit Tracker ([#18](https://github.com/LuckyToShine/czyeru/issues/18)) ([719913a](https://github.com/LuckyToShine/czyeru/commit/719913a2a1f83421b57a84078b54d64fec3033e6))
+
 ## [1.16.0-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.15.0...v1.16.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
