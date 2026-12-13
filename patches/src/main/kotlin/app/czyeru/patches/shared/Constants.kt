@@ -85,4 +85,19 @@ object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_ETAR = Compatibility(
+        name = "Etar",
+        packageName = "ws.xsoh.etar",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x41C3B1,
+        targets = listOf(
+            // The release is not minified, so the fingerprints match the class and method names of the
+            // v1.0.59 source. Not yet tried on a real APK.
+            AppTarget(
+                version = "1.0.59",
+                isExperimental = true
+            )
+        )
+    )
 }
