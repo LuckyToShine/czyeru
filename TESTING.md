@@ -262,3 +262,12 @@ Supported versions: 15.7.0
 - [ ] Deck screenshot and presets
 - [ ] Inline stat inspector
 - [ ] Upgrade MAX button
+
+## Wattpad
+
+Supported versions: 11.28.1  
+1 patch
+
+Written without the APK, so it's [sin verificar] until tried on the phone. For a black theme, use AMOLED dark theme (universal).
+
+- [ ] Clean share links [sin verificar]: share and copy a story, then check the link has no `utm_`, `wp_page` or `wp_uname`
