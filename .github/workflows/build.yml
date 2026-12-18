@@ -38,7 +38,13 @@ jobs:
 
       # Same Gradle build the release runs. GITHUB_TOKEN reads the Morphe
       # plugin from GitHub Packages (see settings.gradle.kts).
+      # Package hosts sometimes answer "not found" for a minute, so a failed
+      # build is tried once more after a short wait before the job fails.
       - name: Build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: |
+          ./gradlew :patches:buildAndroid --no-daemon && exit 0
+          echo "::warning::Build failed, retrying once in 30 seconds"
+          sleep 30
+          ./gradlew :patches:buildAndroid --no-daemon --refresh-dependencies
