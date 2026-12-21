@@ -118,13 +118,6 @@ public final class SettingsHeaderPreference extends Preference {
         titleParams.leftMargin = SettingsUi.dp(context, 8);
         titleParams.topMargin = SettingsUi.dp(context, 2);
         container.addView(title, titleParams);
-
-        TextView menuLabel = SettingsUi.text(context, "MENUS", 13, SettingsUi.textSecondary(), 0);
-        menuLabel.setTypeface(SettingsUi.hostFont(context, "Medium"));
-        LinearLayout.LayoutParams menuLabelParams = new LinearLayout.LayoutParams(-1, -2);
-        menuLabelParams.leftMargin = SettingsUi.dp(context, 8);
-        menuLabelParams.topMargin = SettingsUi.dp(context, 18);
-        container.addView(menuLabel, menuLabelParams);
         return container;
     }
 
