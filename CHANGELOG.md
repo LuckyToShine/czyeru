@@ -1,3 +1,9 @@
+## [1.16.0-dev.8](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.7...v1.16.0-dev.8) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** keep Hide profile shortcuts applying on 48.3.2 ([8b7f12d](https://github.com/LuckyToShine/czyeru/commit/8b7f12dc62d50815dea4a9972e017cd5e65abea0))
+
 ## [1.16.0-dev.7](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.6...v1.16.0-dev.7) (2026-12-21)
 
 ### 🐛 Bug Fixes
