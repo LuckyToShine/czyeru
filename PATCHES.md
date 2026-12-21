@@ -10,7 +10,7 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 <!-- The release workflow rewrites everything between PATCHES_START and PATCHES_END from patches-list.json. Edit outside the markers. -->
 <!-- PATCHES_START EXPANDED -->
-> **[v1.16.0-dev.6](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;215 patches total
+> **[v1.16.0-dev.7](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;215 patches total
 <details open>
 <summary>📦 Simple Time Tracker&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -45,8 +45,8 @@ Every patch in Crazy Erudite Patches, by app, with its description and options. 
 
 **🎯 Supported versions:**
 
-| 48.1.3 | 48.0.2 |
-| :---: | :---: |
+| 48.3.2 | 48.1.3 | 48.0.2 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

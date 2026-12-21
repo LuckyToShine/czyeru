@@ -35,12 +35,12 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 
 <!-- The release workflow rewrites everything between PATCHES_SUMMARY_START and PATCHES_SUMMARY_END from patches-list.json. The full list is in PATCHES.md. -->
 <!-- PATCHES_SUMMARY_START -->
-> **[v1.16.0-dev.6](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;215 patches total
+> **[v1.16.0-dev.7](https://github.com/LuckyToShine/czyeru/releases/tag/v1.16.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;215 patches total
 
 | App | Patches | Supported versions |
 |-----|:-------:|--------------------|
 | 📦 Simple Time Tracker | 14 | 1.62, 1.60 |
-| 📦 TikTok | 172 | 48.1.3, 48.0.2 |
+| 📦 TikTok | 172 | 48.3.2, 48.1.3, 48.0.2 |
 | 📦 Conexión Lince UVM | 7 | 1.0.63 |
 | 📦 Sticker.ly | 1 | 3.43.0 |
 | 📦 The Battle Cats | 8 | 🧪&nbsp;15.7.0 |
