@@ -66,7 +66,7 @@ public final class SettingsMenuPreference extends Preference {
         this.activeCount = activeCount;
         setTitle(title);
         setSummary(summary);
-        setIcon(new MenuIconDrawable(icon));
+        if (icon != null) setIcon(new MenuIconDrawable(icon));
         setOnPreferenceClickListener(listener);
     }
 

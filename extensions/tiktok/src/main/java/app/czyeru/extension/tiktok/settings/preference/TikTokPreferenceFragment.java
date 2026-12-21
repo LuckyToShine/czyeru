@@ -19,8 +19,11 @@ import android.preference.PreferenceCategory;
 import android.preference.PreferenceScreen;
 import android.provider.DocumentsContract;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 
 import androidx.annotation.NonNull;
@@ -29,6 +32,7 @@ import app.czyeru.extension.shared.Utils;
 import app.czyeru.extension.shared.settings.Setting;
 import app.czyeru.extension.shared.settings.preference.AbstractPreferenceFragment;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -37,8 +41,17 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
     private static final int REQUEST_DOWNLOAD_PATH_FOLDER = 8841;
     private static final String ARG_MENU = "morphe_settings_menu";
     private static final String ARG_SUBMENU = "morphe_settings_submenu";
+    private static final String ARG_HIGHLIGHT = "morphe_settings_highlight";
     private static TikTokPreferenceFragment activeFragment;
     private static DownloadPathPreference pendingDownloadPathPreference;
+
+    private List<SettingsMenus.Entry> entries;
+    /** The rows the main screen shows while the search field is empty. */
+    private final List<Preference> menuRows = new ArrayList<>();
+    /** The rows the main screen shows now: the menu rows or the search results. */
+    private final List<Preference> shownRows = new ArrayList<>();
+    /** The option a search result opened this screen for, to bring into view once. */
+    private Preference highlight;
 
     private static boolean isDarkModeEnabled(Context context) {
         final int currentNightMode = context.getResources().getConfiguration().uiMode
@@ -160,7 +173,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         PreferenceScreen preferenceScreen = getPreferenceManager().createPreferenceScreen(context);
         setPreferenceScreen(preferenceScreen);
 
-        List<SettingsMenus.Entry> entries = SettingsMenus.build(context, getPreferenceManager());
+        entries = SettingsMenus.build(context, getPreferenceManager());
         SettingsMenus.Submenu submenu = argument(ARG_SUBMENU, SettingsMenus.Submenu.class);
         SettingsMenus.Menu menu = argument(ARG_MENU, SettingsMenus.Menu.class);
         if (submenu != null) {
@@ -169,6 +182,10 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             createMenu(context, preferenceScreen, entries, menu);
         } else {
             createMasterMenu(context, preferenceScreen, entries);
+        }
+        String highlightId = getArguments() == null ? null : getArguments().getString(ARG_HIGHLIGHT);
+        for (SettingsMenus.Entry entry : entries) {
+            if (entry.id().equals(highlightId)) highlight = entry.preference;
         }
     }
 
@@ -184,6 +201,8 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             list.setDividerHeight(1);
             list.setClipToPadding(false);
             list.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
+            // Lets the search field in the main screen's header keep the focus.
+            list.setItemsCanFocus(!menuRows.isEmpty());
         }
 
         Activity activity = getActivity();
@@ -224,22 +243,76 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
     }
 
     private void createMasterMenu(Context context, PreferenceScreen screen, List<SettingsMenus.Entry> entries) {
-        screen.addPreference(SettingsHeaderPreference.master(context, this::closeSettings));
+        screen.addPreference(SettingsHeaderPreference.master(context, this::closeSettings, this::search));
         for (SettingsMenus.Menu menu : SettingsMenus.Menu.values()) {
             if (!hasOptions(entries, menu)) continue;
-            screen.addPreference(new SettingsMenuPreference(
+            menuRows.add(new SettingsMenuPreference(
                     context,
                     menu.title,
                     null,
                     menu.icon,
                     SettingsMenus.countOn(entries, menu, null),
                     preference -> {
-                        open(ARG_MENU, menu.name());
+                        open(ARG_MENU, menu.name(), null);
                         return true;
                     }
             ));
         }
-        screen.addPreference(new MorpheTikTokAboutPreference(context));
+        menuRows.add(new MorpheTikTokAboutPreference(context));
+        show(screen, menuRows);
+    }
+
+    private void search(String query) {
+        Context context = getActivity();
+        PreferenceScreen screen = getPreferenceScreen();
+        if (context == null || screen == null) return;
+        if (query.trim().isEmpty()) {
+            show(screen, menuRows);
+            return;
+        }
+        List<Preference> results = new ArrayList<>();
+        for (SettingsMenus.Entry entry : SettingsMenus.search(entries, query)) {
+            results.add(new SettingsMenuPreference(
+                    context,
+                    String.valueOf(entry.preference.getTitle()),
+                    entry.submenu.path(),
+                    null,
+                    0,
+                    preference -> {
+                        openResult(entry);
+                        return true;
+                    }
+            ));
+        }
+        if (results.isEmpty()) {
+            results.add(SettingsHeaderPreference.caption(context, "No results"));
+        }
+        show(screen, results);
+    }
+
+    private void show(PreferenceScreen screen, List<Preference> rows) {
+        for (Preference row : shownRows) {
+            screen.removePreference(row);
+        }
+        shownRows.clear();
+        shownRows.addAll(rows);
+        for (Preference row : rows) {
+            screen.addPreference(row);
+        }
+    }
+
+    private void openResult(SettingsMenus.Entry entry) {
+        View view = getView();
+        if (view != null) {
+            InputMethodManager input = (InputMethodManager) view.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (input != null) input.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
+        SettingsMenus.Submenu submenu = entry.submenu;
+        if (SettingsMenus.of(entries, submenu).size() <= SettingsMenus.INLINE_MAX) {
+            open(ARG_MENU, submenu.menu.name(), entry.id());
+        } else {
+            open(ARG_SUBMENU, submenu.name(), entry.id());
+        }
     }
 
     private void createMenu(Context context, PreferenceScreen screen,
@@ -263,7 +336,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
                     submenu.icon,
                     SettingsMenus.countOn(entries, null, submenu),
                     preference -> {
-                        open(ARG_SUBMENU, submenu.name());
+                        open(ARG_SUBMENU, submenu.name(), null);
                         return true;
                     }
             ));
@@ -291,7 +364,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         return false;
     }
 
-    private void open(String argument, String value) {
+    private void open(String argument, String value, String highlightId) {
         FragmentManager manager = getFragmentManager();
         if (manager == null || getId() == 0) {
             Utils.showToastShort("Could not open settings section");
@@ -301,6 +374,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         TikTokPreferenceFragment fragment = new TikTokPreferenceFragment();
         Bundle arguments = new Bundle();
         arguments.putString(argument, value);
+        arguments.putString(ARG_HIGHLIGHT, highlightId);
         fragment.setArguments(arguments);
 
         manager.beginTransaction()
@@ -333,6 +407,32 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
     public void onResume() {
         super.onResume();
         activeFragment = this;
+        Preference target = highlight;
+        highlight = null;
+        View view = getView();
+        ListView list = view == null ? null : view.findViewById(android.R.id.list);
+        if (target != null && list != null) {
+            list.post(() -> bringIntoView(list, target));
+        }
+    }
+
+    private static void bringIntoView(ListView list, Preference target) {
+        ListAdapter adapter = list.getAdapter();
+        if (adapter == null) return;
+        int position = -1;
+        for (int index = 0; index < adapter.getCount(); index++) {
+            if (adapter.getItem(index) == target) position = index;
+        }
+        if (position < 0) return;
+        list.setSelectionFromTop(position, SettingsUi.dp(list.getContext(), 96));
+        final int row = position;
+        list.postDelayed(() -> {
+            View child = list.getChildAt(row - list.getFirstVisiblePosition());
+            if (child == null) return;
+            Drawable before = child.getBackground();
+            child.setBackgroundColor((SettingsUi.accent() & 0x00FFFFFF) | 0x33000000);
+            child.postDelayed(() -> child.setBackground(before), 1600);
+        }, 200);
     }
 
     @Override

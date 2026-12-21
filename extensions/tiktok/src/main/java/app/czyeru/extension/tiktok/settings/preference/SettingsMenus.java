@@ -7,12 +7,15 @@ import android.preference.PreferenceCategory;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import app.czyeru.extension.shared.Logger;
 import app.czyeru.extension.shared.settings.BooleanSetting;
@@ -256,6 +259,33 @@ public final class SettingsMenus {
             if (entry.submenu == submenu) result.add(entry);
         }
         return Collections.unmodifiableList(result);
+    }
+
+    private static final Pattern MARKS = Pattern.compile("\\p{M}+");
+
+    /** Lower case without accents, so "Cafe" finds "Café". */
+    static String fold(CharSequence text) {
+        if (text == null) return "";
+        return MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD))
+                .replaceAll("")
+                .toLowerCase(Locale.ROOT);
+    }
+
+    /** Options whose title or description has the query, in menu order. */
+    public static List<Entry> search(List<Entry> entries, String query) {
+        String needle = fold(query).trim();
+        List<Entry> matches = new ArrayList<>();
+        if (needle.isEmpty()) return matches;
+        for (Submenu submenu : Submenu.values()) {
+            for (Entry entry : entries) {
+                if (entry.submenu != submenu) continue;
+                if (fold(entry.preference.getTitle()).contains(needle)
+                        || fold(entry.preference.getSummary()).contains(needle)) {
+                    matches.add(entry);
+                }
+            }
+        }
+        return matches;
     }
 
     /** How many switches in the given options are on, for the "N on" badge. */
