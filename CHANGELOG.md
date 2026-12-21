@@ -1,3 +1,15 @@
+## [1.16.0-dev.9](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.8...v1.16.0-dev.9) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** apply Performance patches on the 48.3.2 split bundle ([e233b6e](https://github.com/LuckyToShine/czyeru/commit/e233b6e1cccd6566046d368d70978c566ea88444))
+
+### ✨ New Features
+
+* **tiktok:** draw clear icons for every settings menu and submenu ([308ca0b](https://github.com/LuckyToShine/czyeru/commit/308ca0b450998d350feaec67b2aec237ed3eb0ef))
+* **tiktok:** regroup settings into six menus with submenus ([d7ec142](https://github.com/LuckyToShine/czyeru/commit/d7ec142757cb6c25efd3be82b9f98161d4794054))
+* **tiktok:** search every setting from the main settings screen ([a1c97f0](https://github.com/LuckyToShine/czyeru/commit/a1c97f0664bbbf7cc480a2418b93130eab7ba6bc))
+
 ## [1.16.0-dev.8](https://github.com/LuckyToShine/czyeru/compare/v1.16.0-dev.7...v1.16.0-dev.8) (2026-12-21)
 
 ### 🐛 Bug Fixes
