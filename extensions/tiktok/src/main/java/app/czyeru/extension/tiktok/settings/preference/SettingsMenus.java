@@ -43,12 +43,12 @@ import app.czyeru.extension.tiktok.settings.preference.categories.SimSpoofPrefer
 @SuppressWarnings("deprecation")
 public final class SettingsMenus {
     public enum Menu {
-        FEED("Feed", Icon.FILTER),
-        CONTENT("Content", Icon.COMMENTS),
-        SAVE_SHARE("Save & share", Icon.SHARE),
-        APPEARANCE("Appearance", Icon.LAYOUT),
-        PRIVACY("Privacy", Icon.REGION),
-        ADVANCED("Advanced", Icon.BEHAVIOR);
+        FEED("Feed", Icon.FEED),
+        CONTENT("Content", Icon.ARTICLE),
+        SAVE_SHARE("Save & share", Icon.IOS_SHARE),
+        APPEARANCE("Appearance", Icon.PALETTE),
+        PRIVACY("Privacy", Icon.SHIELD),
+        ADVANCED("Advanced", Icon.TUNE);
 
         public final String title;
         public final Icon icon;
@@ -62,21 +62,21 @@ public final class SettingsMenus {
     public enum Submenu {
         FILTERS(Menu.FEED, "Filters", Icon.FILTER),
         TABS(Menu.FEED, "Tabs & navigation", Icon.TABS),
-        PLAYBACK(Menu.FEED, "Playback", Icon.BEHAVIOR),
-        GESTURES(Menu.FEED, "Gestures", Icon.LAYOUT),
+        PLAYBACK(Menu.FEED, "Playback", Icon.PLAY),
+        GESTURES(Menu.FEED, "Gestures", Icon.SWIPE),
         COMMENTS(Menu.CONTENT, "Comments", Icon.COMMENTS),
-        TRANSLATION(Menu.CONTENT, "Translation", Icon.REGION),
-        COLLECTIONS(Menu.CONTENT, "Collections & playlists", Icon.LAYOUT),
-        SEARCH(Menu.CONTENT, "Search", Icon.FILTER),
+        TRANSLATION(Menu.CONTENT, "Translation", Icon.TRANSLATE),
+        COLLECTIONS(Menu.CONTENT, "Collections & playlists", Icon.BOOKMARKS),
+        SEARCH(Menu.CONTENT, "Search", Icon.SEARCH),
         DOWNLOADS(Menu.SAVE_SHARE, "Downloads", Icon.DOWNLOADS),
         SHARE_SHEET(Menu.SAVE_SHARE, "Share sheet", Icon.SHARE),
-        THEME(Menu.APPEARANCE, "Theme & colors", Icon.LAYOUT),
-        INTERFACE(Menu.APPEARANCE, "Interface & popups", Icon.TABS),
-        PRIVACY(Menu.PRIVACY, "Privacy & tracking", Icon.FILTER),
-        INBOX(Menu.PRIVACY, "Inbox & notifications", Icon.COMMENTS),
+        THEME(Menu.APPEARANCE, "Theme & colors", Icon.CONTRAST),
+        INTERFACE(Menu.APPEARANCE, "Interface & popups", Icon.WEB_ASSET_OFF),
+        PRIVACY(Menu.PRIVACY, "Privacy & tracking", Icon.SHIELD),
+        INBOX(Menu.PRIVACY, "Inbox & notifications", Icon.NOTIFICATIONS),
         REGION(Menu.PRIVACY, "Region", Icon.REGION),
         FEATURE_GATE_LAB(Menu.ADVANCED, "Feature Gate Lab", Icon.LAB),
-        DIAGNOSTICS(Menu.ADVANCED, "Diagnostics", Icon.DIAGNOSTICS);
+        DIAGNOSTICS(Menu.ADVANCED, "Diagnostics", Icon.BUG);
 
         public final Menu menu;
         public final String title;
