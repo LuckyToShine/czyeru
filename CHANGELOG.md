@@ -1,3 +1,9 @@
+## [1.16.1-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.16.0...v1.16.1-dev.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** leave czyeru's own classes out of the notify and refresh-rate routing ([4129b16](https://github.com/LuckyToShine/czyeru/commit/4129b16748dd62a1d9d7af022fe883aa8de75d89))
+
 ## [1.16.0](https://github.com/LuckyToShine/czyeru/compare/v1.15.0...v1.16.0) (2026-12-21)
 
 ### 🐛 Bug Fixes
