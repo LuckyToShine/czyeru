@@ -76,7 +76,7 @@ val hideCaptchaPopupsPatch = bytecodePatch(
     description = "Adds a default-off setting to hide browsing and LIVE puzzle dialogs while preserving login and account verification.",
     default = true,
 ) {
-    dependsOn(sharedExtensionPatch)
+    dependsOn(sharedExtensionPatch, captchaRequestRecorderPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
     execute {

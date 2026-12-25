@@ -21,7 +21,8 @@ public final class FeatureControls {
     }
 
     public static boolean shouldHideCaptchaPopup() {
-        return Settings.HIDE_CAPTCHA_POPUPS.get() && isLoggedIn();
+        // A puzzle raised over the user's own follow, like or comment has to show, or the action fails.
+        return Settings.HIDE_CAPTCHA_POPUPS.get() && CaptchaGate.pendingWriteAction() == null && isLoggedIn();
     }
 
     public static boolean shouldHideCaptchaPopup(Activity activity) {
@@ -29,7 +30,7 @@ public final class FeatureControls {
     }
 
     public static boolean shouldHideCaptchaPopup(Activity activity, String riskInfo) {
-        if (!Settings.HIDE_CAPTCHA_POPUPS.get() || !isLoggedIn()) return false;
+        if (!shouldHideCaptchaPopup()) return false;
         if (activity == null) return !isAccountRoute(riskInfo);
 
         // Account flows must be able to present server-required verification.
@@ -41,7 +42,7 @@ public final class FeatureControls {
     }
 
     public static boolean shouldHideCaptchaPopup(Activity activity, Object verifyRequest) {
-        if (!Settings.HIDE_CAPTCHA_POPUPS.get() || !isLoggedIn()) return false;
+        if (!shouldHideCaptchaPopup()) return false;
         if (activity != null && activity.getClass().getName().startsWith(ACCOUNT_ACTIVITY_PREFIX)) {
             return false;
         }

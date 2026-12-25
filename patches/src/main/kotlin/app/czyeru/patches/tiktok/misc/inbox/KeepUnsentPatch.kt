@@ -186,6 +186,7 @@ val keepUnsentMessagesPatch = bytecodePatch(
         // without the unsent keys when the message is kept. Its own first read of the map is
         // the one replaced, so nothing it does afterwards sees the old one.
         MessageExtUpdateFingerprint.method.apply {
+            // The long parameter takes p3 and p4, so the message body is p5.
             addInstructions(
                 0,
                 callThroughLocals(
@@ -194,7 +195,7 @@ val keepUnsentMessagesPatch = bytecodePatch(
                     "$KEEP_UNSENT->keepExtUpdate(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;",
                     objectIn("p1"),
                     objectIn("p2"),
-                    objectIn("p4"),
+                    objectIn("p5"),
                 ) + "\nmove-result-object p1",
             )
         }

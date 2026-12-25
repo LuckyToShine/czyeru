@@ -199,7 +199,9 @@ public final class PlaybackQuality {
             Context context = Utils.getContext();
             ConnectivityManager manager = context == null ? null
                     : (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            metered = manager != null && manager.isActiveNetworkMetered();
+            // With no network at all Android answers metered, which would cap the next video.
+            metered = manager != null && manager.getActiveNetwork() != null
+                    && manager.isActiveNetworkMetered();
         } catch (Throwable ignored) {
             // No permission or no service: treat the connection as unmetered and change nothing.
         }

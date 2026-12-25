@@ -17,7 +17,7 @@
 
 ## <img src=".github/assets/icon-about.svg" width="28" height="28" align="top" alt=""> About
 
-These are the patches I write for apps I use every day. Most of the work goes into TikTok: hiding the clutter, keeping videos playing, and settings that look like TikTok's own. Simple Time Tracker gets Material You colors and expressive shapes. There are smaller sets for Conexión Lince UVM, Sticker.ly, The Battle Cats, Cinevi and Iris Gallery.
+These are the patches I write for apps I use every day. Most of the work goes into TikTok: hiding the clutter, keeping videos playing, and settings that look like TikTok's own. Simple Time Tracker gets Material You colors and expressive shapes. There are smaller sets for Tasks.org, The Battle Cats, Conexión Lince UVM, Cinevi, Threads, Etar, Loop Habit Tracker, Mercado Libre, Wattpad, Sticker.ly and Iris Gallery, and an AMOLED theme that works on any app.
 
 The patches work with [Morphe](https://morphe.software). This is my own project, not part of Morphe.
 
@@ -61,19 +61,26 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 
 ## <img src=".github/assets/icon-todo.svg" width="28" height="28" align="top" alt=""> TODO
 
+### v2.0 (not released yet)
+
+- [ ] Decide which patches to drop. The candidates are in [AUDIT_V2.md](AUDIT_V2.md), and my notes on the patches are in [PATCH_NOTES.md](PATCH_NOTES.md).
+- [ ] Test the patches on a phone with [TESTING.md](TESTING.md).
+- [ ] Finish the draft of what's new since v1.0 in [CHANGELOG_V2.md](CHANGELOG_V2.md).
+
 ### Repo
 
-- [ ] Add a `concurrency` group to `release.yml`, so two pushes to `dev` can't run a release at the same time. That is the likely cause of the release run that failed on Dec 7.
 - [ ] Point the bug report and feature request forms at this repo. They still link to the template's issues and contributing guide.
-- [ ] Decide on the semantic-release 26 update in PR #11.
 - [ ] Update the Gradle wrapper by hand once `app.morphe.patches` works with Gradle 9.9. Dependabot skips it until then, because 9.9.3 breaks the settings plugin.
 - [x] Write the About section.
+- [x] Add a `concurrency` group to `release.yml`, so two pushes to `dev` can't run a release at the same time.
+- [x] Decide on the semantic-release 26 update in PR #11. I'm staying on 25 until `gradle-semantic-release-plugin` supports 26.
 
 ### Patches
 
 - [ ] Add TikTok's next version once it's out and the patches pass on it.
 - [ ] `BytecodeUtils.kt`: make the helper work with objects and wide primitive values.
 - [ ] `FreeRegisterProvider.kt`: handle `packed-switch` and `sparse-switch`.
+- [x] Support TikTok 48.3.2 (v1.16.0).
 - [x] Support TikTok 48.1.3 (v1.15.0).
 - [x] Extend Material You in Simple Time Tracker to dialogs, notifications, widgets and sheets (v1.15.0).
 
@@ -83,6 +90,7 @@ Releases from `main` are stable. Releases from `dev` are pre-releases, with name
 
 - Many TikTok patches start off. Turn them on inside TikTok, in **Erudite settings** or **Hushfeed settings**, and restart TikTok when the patch says so.
 - In Simple Time Tracker, each part of the Material You theme can be turned off in **Settings > Morphe**.
+- Some TikTok patches also support 47.6.3, 47.4.3 and 47.2.41, which the table above leaves out.
 - When you report a bug, include the app version and the list of patches you applied.
 - The TikTok patches build on [icysymmetra/tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe), which builds on the ReVanced and Morphe patch sources. Hide suggested accounts started from tymmesyde's version.
 - The banner (with a taller version for phones), buttons and heading shapes are SVG files in `.github/assets`. To change their colors, edit the schemes in `.github/scripts/readme_art.py` and run `python3 .github/scripts/readme_art.py .github/assets`.

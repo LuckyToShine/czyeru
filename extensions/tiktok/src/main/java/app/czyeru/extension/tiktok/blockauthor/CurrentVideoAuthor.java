@@ -223,6 +223,9 @@ public final class CurrentVideoAuthor {
         String newId = item == null ? null : item.awemeId;
 
         if (!Objects.equals(previousId, newId)) {
+            app.czyeru.extension.tiktok.interaction.TapConfirmation.onVideoChanged();
+            app.czyeru.extension.tiktok.captions.CaptionTools.onVideoChanged(newId);
+            app.czyeru.extension.tiktok.feed.AuthorRegion.onVideoChanged();
             if (item != null && item.aweme != null) {
                 CurrentVideoSound.update(item.aweme);
             } else {
