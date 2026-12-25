@@ -98,9 +98,10 @@ val commentTranslationPatch = bytecodePatch(
                 "Translate comments: could not locate loaded comment list response.",
             )
 
+            val responseRegister = getInstruction<TwoRegisterInstruction>(responseReadyIndex).registerB
             addInstruction(
                 responseReadyIndex,
-                "invoke-static {v0}, $EXTENSION_CLASS_DESCRIPTOR->onCommentListLoaded(Ljava/lang/Object;)V",
+                "invoke-static/range {v$responseRegister .. v$responseRegister}, $EXTENSION_CLASS_DESCRIPTOR->onCommentListLoaded(Ljava/lang/Object;)V",
             )
         }
 

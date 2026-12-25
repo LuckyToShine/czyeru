@@ -312,7 +312,7 @@ public final class DownloadFilenameFormatter {
     }
 
     private static String trimToLength(String value, int maxLength) {
-        return value.length() <= maxLength ? value : value.substring(0, maxLength).trim();
+        return trimToLength(value, maxLength, MAX_BASENAME_BYTES);
     }
 
     private static void debug(String message) {

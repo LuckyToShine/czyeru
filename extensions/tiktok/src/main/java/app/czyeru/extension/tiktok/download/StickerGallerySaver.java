@@ -302,7 +302,9 @@ public final class StickerGallerySaver {
 
             ContentValues complete = new ContentValues();
             complete.put(MediaStore.Images.Media.IS_PENDING, 0);
-            resolver.update(uri, complete, null, null);
+            if (resolver.update(uri, complete, null, null) != 1) {
+                throw new IllegalStateException("Could not publish gallery entry");
+            }
             return uri;
         } catch (Throwable ex) {
             try {
@@ -339,7 +341,9 @@ public final class StickerGallerySaver {
             }
             ContentValues complete = new ContentValues();
             complete.put(MediaStore.MediaColumns.IS_PENDING, 0);
-            resolver.update(uri, complete, null, null);
+            if (resolver.update(uri, complete, null, null) != 1) {
+                throw new IllegalStateException("Could not publish gallery entry");
+            }
             return uri;
         } catch (Throwable ex) {
             try {
@@ -422,7 +426,9 @@ public final class StickerGallerySaver {
             }
             ContentValues complete = new ContentValues();
             complete.put(MediaStore.Video.Media.IS_PENDING, 0);
-            resolver.update(uri, complete, null, null);
+            if (resolver.update(uri, complete, null, null) != 1) {
+                throw new IllegalStateException("Could not publish gallery entry");
+            }
             return uri;
         } catch (Throwable ex) {
             try {

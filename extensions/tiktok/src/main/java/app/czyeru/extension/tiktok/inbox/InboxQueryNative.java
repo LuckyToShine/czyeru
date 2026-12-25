@@ -29,6 +29,8 @@ import java.util.concurrent.locks.Lock;
 
 /** Projects only the owned ListState publication. Backing models and native diff machinery stay native. */
 final class InboxQueryNative {
+    // The visible row helper's (List, Pair) method: read in 48.0.2 and 48.3.2, unchecked on 48.1.3.
+    private static final String INDEX_HELPER = "48.1.3".equals(BuildNames.runningBuild()) ? "LJFF" : "LIZLLL";
     private static final Map<InboxQueryOwners.Owner, Surface> SURFACES = Collections.synchronizedMap(new IdentityHashMap<>());
     private static final ThreadLocal<Emission> EMITTING = new ThreadLocal<>();
     interface RenderedReader { InboxRenderedModels.Result read(Object adapter) throws ReflectiveOperationException; }
@@ -208,8 +210,7 @@ final class InboxQueryNative {
             LoadedInboxQuery.Publication publication = surface.metadata.remove(metadata);
             if (publication == null) publication = surface.accepted;
             if (publication == null || !containsBody(aggregate, publication.models)) return;
-            Object generation = Reflect.readField(diff, "48.1.3".equals(BuildNames.runningBuild())
-                    || "48.3.2".equals(BuildNames.runningBuild()) ? "LJI" : "LJIIJ");
+            Object generation = Reflect.readField(diff, "LJI");
             if (!(generation instanceof Integer)) return;
             surface.claims.put(metadata, new Claim(publication, aggregate, (Integer) generation));
         }
@@ -262,7 +263,7 @@ final class InboxQueryNative {
         List<?> models;
         try { probe("loaded indices"); models = indexedModels(closure, helper, original, pair); }
         catch (Throwable failure) { contain("loaded indices", failure); models = original; }
-        if (models != null) call(helper, "LJFF", models, pair);
+        if (models != null) call(helper, INDEX_HELPER, models, pair);
     }
 
     /** The list to hand TikTok's helper now, or null when the callback is withheld or posted. */
@@ -439,7 +440,7 @@ final class InboxQueryNative {
         try {
             Class<?> pair = Class.forName("kotlin.Pair", false, list.getClass().getClassLoader());
             Object positions = pair.getConstructor(Object.class, Object.class).newInstance(first, last);
-            call(helper, "LJFF", alignment.models, positions);
+            call(helper, INDEX_HELPER, alignment.models, positions);
         } catch (ReflectiveOperationException failure) {
             Logger.printException(() -> "Could not align loaded Inbox positions", failure);
         }

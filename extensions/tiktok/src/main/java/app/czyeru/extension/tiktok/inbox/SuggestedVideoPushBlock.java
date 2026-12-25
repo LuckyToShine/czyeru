@@ -29,7 +29,7 @@ public final class SuggestedVideoPushBlock {
     private SuggestedVideoPushBlock() {
     }
 
-    // Hushfeed's push delivery report and Turn off push notifications are not in czyeru.
+    // Hushfeed's push delivery report is not in czyeru.
     public static void notify(NotificationManager manager, String tag, int id, Notification notification) {
         if (!shouldBlock(notification)) manager.notify(tag, id, notification);
     }
@@ -39,6 +39,7 @@ public final class SuggestedVideoPushBlock {
     }
 
     static boolean shouldBlock(Notification notification) {
+        if (PushShutoff.dropsFromDrawer(notification)) return true;
         // Android only has channels from 8.0, and TikTok posts none of these without one.
         if (notification == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
         if (!SettingsStatus.suggestedVideoPushBlockEnabled

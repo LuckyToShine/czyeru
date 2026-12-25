@@ -385,7 +385,7 @@ public final class SessionPlaybackHold {
         int shown = 0;
         for (StackTraceElement frame : new Throwable().getStackTrace()) {
             String type = frame.getClassName();
-            if (type.startsWith("app.morphe.") || type.startsWith("java.") || type.startsWith("dalvik.")) continue;
+            if (type.startsWith("app.czyeru.") || type.startsWith("java.") || type.startsWith("dalvik.")) continue;
             route.append(' ').append(type).append('.').append(frame.getMethodName());
             if (++shown == 5) break;
         }
