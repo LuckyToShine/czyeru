@@ -1,3 +1,9 @@
+## [1.17.1-dev.1](https://github.com/LuckyToShine/czyeru/compare/v1.17.0...v1.17.1-dev.1) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** captcha gate, comment translation, inbox search and download edge cases ([18a2061](https://github.com/LuckyToShine/czyeru/commit/18a2061355040c22fc06a2e7369de5f81de7f44c))
+
 ## [1.17.0](https://github.com/LuckyToShine/czyeru/compare/v1.16.0...v1.17.0) (2026-12-23)
 
 ### 🐛 Bug Fixes
